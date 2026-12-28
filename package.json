@@ -1,7 +1,7 @@
 {
   "name": "paraglide",
   "productName": "Paraglide",
-  "version": "0.9.17",
+  "version": "0.9.18",
   "private": true,
   "description": "Paraglide: control your desktop by voice or text (fork of Opensky, MIT)",
   "author": "Paraglide contributors; based on Opensky by Saad Kamal and contributors (MIT)",
