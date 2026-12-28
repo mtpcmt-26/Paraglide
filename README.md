@@ -12,7 +12,8 @@ Paraglide is a calm desktop butler for Windows, macOS and Linux. Talk or type; i
 
 ## Download
 
-Most people should not build from source. Grab the installer for your system from [Releases](https://github.com/mtpcmt-26/Paraglide/releases/latest):
+Grab the installer for your system from [Releases](https://github.com/mtpcmt-26/Paraglide/releases/latest):
+To build from source, look below.
 
 | System | File | Notes |
 | --- | --- | --- |
@@ -31,7 +32,7 @@ Prefer to build it yourself? See [Setup](#setup).
 - **Hard stops stay hard.** It never enters, reads aloud, copies or sends credentials, payment details or one-time codes — those fields are handed back to you. Downright-illegal requests are refused. **Stop** is always in reach, and taking over the mouse or keyboard stops it.
 - **Dry run is a toggle, off by default.** Settings → Agent permissions → *Dry run (preview only)* shows what it would do without touching anything, for when you want to rehearse.
 
-## Setup
+## Build from source
 
 Only if you want to build from source — the installers above need nothing. Paraglide requires **Node 22.13 or newer**.
 
