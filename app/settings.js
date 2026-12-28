@@ -1274,6 +1274,11 @@ pages.routines = function () {
     tr("What should Paraglide do?"),
     tr("Routine request"),
   );
+  const condition = textField(
+    "",
+    tr("Only if… (optional, e.g. my screen shows an error)"),
+    tr("Condition"),
+  );
   const time = textField("08:00", "08:00", tr("Daily at"), "time");
   const memText = textField("", tr("A fact or preference"), tr("Memory entry"));
   const memSearch = textField("", tr("Search memory"), tr("Search memory"));
@@ -1319,7 +1324,14 @@ pages.routines = function () {
               { role: "switch", "aria-checked": String(!!routine.enabled) },
               words(
                 routine.name,
-                `${routine.request} · ${
+                `${
+                  routine.condition
+                    ? tr("If {test}: {request}", {
+                        test: routine.condition,
+                        request: routine.request,
+                      })
+                    : routine.request
+                } · ${
                   routine.schedule.dailyAt
                     ? tr("Daily at {time}", { time: routine.schedule.dailyAt })
                     : tr("Every {count} minutes", {
@@ -1364,14 +1376,17 @@ pages.routines = function () {
         await sky.invoke("detail", "routineAdd", {
           name: name.value,
           request: request.value,
+          condition: condition.value,
           schedule: { dailyAt: time.value || "08:00" },
         });
-        name.value = request.value = "";
+        name.value = request.value = condition.value = "";
         name.removeAttribute("data-dirty");
         request.removeAttribute("data-dirty");
+        condition.removeAttribute("data-dirty");
         load(entriesOverride);
       }),
       request,
+      h(".fieldline", null, condition),
       h(".fieldline", null, time),
       h(".lab", null, tr("Memory")),
       ...profile.map((line) => tip(line)),

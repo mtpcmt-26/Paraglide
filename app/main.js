@@ -1498,6 +1498,7 @@ handle("detail", async (action, payload = {}) => {
         name: payload?.name,
         request: payload?.request,
         schedule: payload?.schedule,
+        condition: payload?.condition,
         enabled: payload?.enabled !== false,
       });
       return { routines: routines.list() };
@@ -4832,6 +4833,73 @@ async function run(input, command) {
     if (token === epoch) stop(e.message);
   }
 }
+// Whether a routine’s condition holds right now. The active engine answers a
+// strict yes/no. Hermes gets a clean text turn and stays out of the bar; the
+// built-in client has its one answer captured off the shared live client, with
+// the original callbacks restored after. Any error means “no”, so a broken
+// check skips the run instead of firing it blindly.
+function saysYes(text) {
+  const answer = String(text || "")
+    .trim()
+    .toLowerCase();
+  return /^(?:yes|y|true|yep|yeah|correct|sure)\b/.test(answer);
+}
+async function conditionMet(condition) {
+  const text = String(condition || "").trim();
+  if (!text) return true;
+  const prompt =
+    `A scheduled task carries this condition:\n\n“${text}”\n\n` +
+    `Decide whether it is true right now, using what you can see and know. ` +
+    `Answer with only yes or no.`;
+  try {
+    const mode = provider();
+    const base = hermes.endpoint(mode, config);
+    // Ollama has no key to hand over; its endpoint still travels with one.
+    const key = base ? apiKey() || (mode === "ollama" ? "ollama" : "") : "";
+    if (
+      base &&
+      key &&
+      config.agentEngine !== "builtin" &&
+      (await hermes.detect())
+    ) {
+      const result = await hermes.ask({
+        baseUrl: base,
+        model: modelSettings(config, providerEnv)[mode],
+        key,
+        prompt,
+        preamble: personaFor(config.assistantName),
+      }).promise;
+      return saysYes(result?.text);
+    }
+    const client = connect();
+    const { done, error } = client;
+    return await new Promise((resolve) => {
+      let timer,
+        settled = false;
+      const end = (value) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        client.done = done;
+        client.error = error;
+        resolve(value);
+      };
+      // Delegate, so a request the person types mid-check still reaches them.
+      client.done = (message) => {
+        end(saysYes(message));
+        done(message);
+      };
+      client.error = (message) => {
+        end(false);
+        error(message);
+      };
+      timer = setTimeout(() => end(false), 120000);
+      Promise.resolve(client.ask(prompt)).catch(() => end(false));
+    });
+  } catch {
+    return false;
+  }
+}
 function windowFor(file, options, glass) {
   const type = mac ? "panel" : driver.windowTypes?.[file];
   const win = new BrowserWindow({
@@ -5104,12 +5172,16 @@ else
     applyPresence();
     // Scheduled routines run with the same semantics as typing them in the
     // bar. A run missed while busy or unconfigured is consumed, not replayed.
+    // A routine with a condition only runs when the agent says it holds, so
+    // “if X do this, if no X do nothing” leaves the desktop untouched on a no.
     try {
-      stores().routines.start((routine) =>
-        busy || voice || waylandOnly || !configured()
-          ? undefined
-          : acceptCommand(routine.request),
-      );
+      const idle = () => !busy && !voice && !waylandOnly && configured();
+      stores().routines.start(async (routine) => {
+        if (!idle()) return undefined;
+        if (routine.condition && !(await conditionMet(routine.condition)))
+          return undefined;
+        return idle() ? acceptCommand(routine.request) : undefined;
+      });
     } catch {
       // An unreadable routines file must not keep the app from starting.
     }

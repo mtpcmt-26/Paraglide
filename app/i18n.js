@@ -217,6 +217,8 @@ const korean = {
   "Names start with a letter, then use only letters, spaces, apostrophes or hyphens.":
     "이름은 문자로 시작하고, 그 이후에는 문자, 공백, 아포스트로피 또는 하이픈만 사용할 수 있어요.",
   "{name} is ready": "{name}이(가) 준비되었습니다",
+  "You can also ask {name} to do things for you on a schedule — even only when something is true, like “if my screen shows an error.” It lives in Settings, under Routines.":
+    "{name}에게 일정을 걸어서 일을 시킬 수도 있어요 — 어떤 일이 참일 때만 실행하게 할 수도 있어요(예: “화면에 오류가 표시되면”). 설정에서 루틴을 찾아보세요.",
   "Press {keys} whenever you need it. It’s also in your menu bar and Dock.":
     "필요할 때 {keys}를 누르세요. 메뉴 막대와 Dock에도 있습니다.",
   "Press {keys} whenever you need it. It’s also in your tray and taskbar.":
@@ -1070,6 +1072,10 @@ const korean = {
   "Routine name": "루틴 이름",
   "What should Paraglide do?": "Paraglide가 무엇을 해야 하나요?",
   "Routine request": "루틴 요청",
+  "Only if… (optional, e.g. my screen shows an error)":
+    "…일 때만 실행 (선택 사항, 예: 화면에 오류가 표시되면)",
+  Condition: "조건",
+  "If {test}: {request}": "{test}라면: {request}",
   "Daily at": "매일",
   "A fact or preference": "사실 또는 선호",
   "Memory entry": "메모리 항목",
@@ -1394,6 +1400,8 @@ const simplifiedChinese = {
   "Names start with a letter, then use only letters, spaces, apostrophes or hyphens.":
     "名字以字母开头，之后只能使用字母、空格、撇号或连字符。",
   "{name} is ready": "{name} 已准备就绪",
+  "You can also ask {name} to do things for you on a schedule — even only when something is true, like “if my screen shows an error.” It lives in Settings, under Routines.":
+    "你也可以让 {name} 按日程为你做事——甚至只在某种情况成立时才做（例如“屏幕上显示错误时”）。在设置中找到“例程”。",
   "Press {keys} whenever you need it. It’s also in your menu bar and Dock.":
     "需要时按 {keys}。它也在菜单栏和程序坞中。",
   "Press {keys} whenever you need it. It’s also in your tray and taskbar.":
@@ -2267,6 +2275,10 @@ const simplifiedChinese = {
   "Routine name": "例程名称",
   "What should Paraglide do?": "Paraglide 应该做什么？",
   "Routine request": "例程请求",
+  "Only if… (optional, e.g. my screen shows an error)":
+    "仅当…时执行（可选，例如屏幕上显示错误时）",
+  Condition: "条件",
+  "If {test}: {request}": "如果{test}：{request}",
   "Daily at": "每天",
   "A fact or preference": "事实或偏好",
   "Memory entry": "记忆条目",
@@ -2588,6 +2600,8 @@ const traditionalChinese = {
   "Names start with a letter, then use only letters, spaces, apostrophes or hyphens.":
     "名字以字母開頭，之後只能使用字母、空格、撇號或連字號。",
   "{name} is ready": "{name} 已準備就緒",
+  "You can also ask {name} to do things for you on a schedule — even only when something is true, like “if my screen shows an error.” It lives in Settings, under Routines.":
+    "你也可以讓 {name} 按排程為你做事——甚至只在某種情況成立時才做（例如“螢幕上顯示錯誤時”）。在設定中找到“例行程序”。",
   "Press {keys} whenever you need it. It’s also in your menu bar and Dock.":
     "需要時按 {keys}。它也在選單列和 Dock 中。",
   "Press {keys} whenever you need it. It’s also in your tray and taskbar.":
@@ -3461,6 +3475,10 @@ const traditionalChinese = {
   "Routine name": "例行程序名稱",
   "What should Paraglide do?": "Paraglide 應該做什麼？",
   "Routine request": "例行程序請求",
+  "Only if… (optional, e.g. my screen shows an error)":
+    "僅當…時執行（可選，例如螢幕上顯示錯誤時）",
+  Condition: "條件",
+  "If {test}: {request}": "如果{test}：{request}",
   "Daily at": "每天",
   "A fact or preference": "事實或偏好",
   "Memory entry": "記憶條目",

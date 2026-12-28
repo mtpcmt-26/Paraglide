@@ -4,6 +4,11 @@
 // gated steps inside still ask the person, exactly as if typed. Missed
 // runs (computer asleep, app closed) are skipped rather than replayed in
 // a burst, and a routine never overlaps itself.
+//
+// A routine may also carry a condition: a plain-language test the agent
+// checks when the routine is due. Only when it holds does the request run,
+// so “watch my screen, if X do this, if no X do nothing” leaves the desktop
+// untouched on a “no”. The condition is data here; judging it is the app’s.
 const fs = require("node:fs");
 const path = require("node:path");
 const { saveFile } = require("../save-file");
@@ -73,7 +78,7 @@ class Routines {
     fs.mkdirSync(path.dirname(this.file), { recursive: true });
     saveFile(this.file, JSON.stringify(this.data, null, 2) + "\n");
   }
-  add({ name, request, schedule, enabled = true }) {
+  add({ name, request, schedule, condition, enabled = true }) {
     const id = String(name || "")
       .trim()
       .toLowerCase()
@@ -85,10 +90,14 @@ class Routines {
     const text = String(request || "").trim();
     if (!text || text.length > 2000)
       throw Error("A routine needs a request of 1-2000 characters.");
+    const gate = String(condition || "").trim();
+    if (gate.length > 500)
+      throw Error("A condition must be 500 characters or fewer.");
     const clean = validateSchedule(schedule);
     const at = this.now();
     this.data.routines[id] = {
       request: text,
+      ...(gate ? { condition: gate } : {}),
       schedule: clean,
       enabled: enabled !== false,
       createdAt: at.toISOString(),
