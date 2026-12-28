@@ -208,6 +208,36 @@ function wakeField() {
     ),
   );
 }
+function nameField() {
+  const input = h("input.field.sm", {
+    placeholder: "Paraglide",
+    "aria-label": tr("Assistant name"),
+    autocomplete: "off",
+    spellcheck: "false",
+    dir: "auto",
+  });
+  input.value = prefs.detail?.assistantName || "Paraglide";
+  input.oninput = () => input.setAttribute("data-dirty", "1");
+  return h(
+    ".fieldrow",
+    null,
+    h("label.lab", null, tr("Assistant name")),
+    h(
+      ".fieldline",
+      null,
+      input,
+      btn(
+        "sec",
+        tr("Save"),
+        quietly(async () => {
+          await set("assistantName", input.value.trim());
+          input.removeAttribute("data-dirty");
+        }),
+      ),
+    ),
+    tip(tr("What it calls itself.")),
+  );
+}
 const pages = {
   main() {
     const off = accessRows().some((r) => r.off);
@@ -330,6 +360,7 @@ const pages = {
     const live = isLive(prefs.provider);
     const name = tr(serviceName(prefs.provider));
     return [
+      nameField(),
       section(
         "switch",
         name,
@@ -572,7 +603,9 @@ const pages = {
             tr("Test voice"),
             quietly(async () => {
               window.ParaglideTts?.speak(
-                tr("Hello. I am Paraglide, at your service."),
+                tr("Hello. I am {name}, at your service.", {
+                  name: prefs.detail?.assistantName || "Paraglide",
+                }),
                 prefs.detail || {},
               );
             }),

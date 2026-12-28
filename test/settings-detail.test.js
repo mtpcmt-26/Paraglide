@@ -21,6 +21,7 @@ test("a fresh copy ships detailed Settings at safe defaults, with no personal da
   assert.equal(detail.appearance, "dark");
   assert.equal(detail.sttProvider, "here");
   assert.equal(detail.wakePhrase, "Paraglide");
+  assert.equal(detail.assistantName, "Paraglide");
   assert.deepEqual(detail.providerChain, ["nvidia", "ollama", "openrouter"]);
   assert.equal(detail.terminalGate, "allow");
   assert.equal(detail.agentEngine, "auto");
@@ -39,6 +40,7 @@ test("invalid saved values fall back to defaults instead of reaching a window", 
     themeAccent: "#ff0000; background:url(x)",
     appearance: "sepia",
     wakePhrase: "run; rm -rf",
+    assistantName: "42",
     voiceSpeed: 3,
     providerChain: ["nvidia", "nvidia", "evil"],
     modelTimeoutSec: 5,
@@ -51,6 +53,7 @@ test("invalid saved values fall back to defaults instead of reaching a window", 
   assert.equal(detail.themeAccent, defaults.themeAccent);
   assert.equal(detail.appearance, defaults.appearance);
   assert.equal(detail.wakePhrase, defaults.wakePhrase);
+  assert.equal(detail.assistantName, defaults.assistantName);
   assert.equal(detail.voiceSpeed, defaults.voiceSpeed);
   assert.deepEqual(detail.providerChain, defaults.providerChain);
   assert.equal(detail.modelTimeoutSec, defaults.modelTimeoutSec);
@@ -69,6 +72,8 @@ test("every detailed option is validated before it is stored", () => {
     ["ttsProvider", "off"],
     ["ttsVoice", "calm"],
     ["wakePhrase", "Hey Paraglide"],
+    ["assistantName", "Jarvis"],
+    ["assistantName", ""],
     ["voiceSpeed", 1.25],
     ["providerChain", ["ollama", "nvidia"]],
     ["visionFallbackModel", "qwen3-vl:4b"],
@@ -88,6 +93,9 @@ test("every detailed option is validated before it is stored", () => {
     ["ttsVoice", "robot"],
     ["wakePhrase", "x"],
     ["wakePhrase", "open; sesame"],
+    ["assistantName", "42"],
+    ["assistantName", "<b>"],
+    ["assistantName", "a".repeat(41)],
     ["voiceSpeed", 2],
     ["providerChain", []],
     ["providerChain", ["ollama", "ollama"]],
@@ -104,6 +112,11 @@ test("every detailed option is validated before it is stored", () => {
     ["delegateToken", "secret"],
   ])
     assert.throws(() => setOption({}, name, value), name);
+  // The name is trimmed on store, so stray spaces never reach a prompt.
+  assert.equal(
+    setOption({}, "assistantName", " Jarvis ").assistantName,
+    "Jarvis",
+  );
   // The material and the older Translucent switch stay in step.
   assert.equal(setOption({}, "themeMaterial", "solid").translucent, false);
   assert.equal(setOption({}, "translucent", true).themeMaterial, "acrylic");

@@ -84,7 +84,8 @@ const {
   confirmSendBuyOn,
   normalUse,
   dryRunPreview,
-  persona,
+  personaFor,
+  setAssistantName,
 } = require("./paraglide");
 const { OpenAI, Google } = require("./openai");
 const { TrustedRouter, trustedRouterModels } = require("./trustedrouter");
@@ -923,11 +924,13 @@ function change(name, value) {
   if (name === "oneWindow" || name === "shareControls") request = undefined;
   if (name === "automaticUpdates") updates.schedule(value);
   if (name === "show") applyPresence();
+  if (name === "assistantName") setAssistantName(value);
   // These shape a session, so the next request starts a new one.
   if (
     [
       "language",
       "preferences",
+      "assistantName",
       "speed",
       "localVoice",
       "voice",
@@ -4773,7 +4776,7 @@ async function run(input, command) {
           // The preferences connect() bakes into a live client, plus
           // the persona the built-in clients carry themselves.
           preamble: [
-            persona,
+            personaFor(config.assistantName),
             abliterateOn(config) && abliterateBlock,
             languageInstructions(config.language),
             config.preferences,
@@ -4942,6 +4945,8 @@ else
     useConnectorFolder(path.join(app.getPath("userData"), "connector"));
     // Voice works with every model here. Keep the choice of anyone who made one.
     if (whisper) config = { localVoice: true, ...config };
+    // App-global so every prompt path greets the person by their name.
+    setAssistantName(config.assistantName);
     session.defaultSession.setDisplayMediaRequestHandler((req, callback) => {
       if (waylandOnly || req.frame !== bar.webContents.mainFrame)
         return callback(null);

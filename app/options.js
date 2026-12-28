@@ -35,7 +35,7 @@ function setOption(config, name, value) {
   if (!Object.hasOwn(options, name) || !options[name](value))
     throw Error("That setting couldn’t be changed.");
   const stored =
-    name === "wakePhrase"
+    name === "wakePhrase" || name === "assistantName"
       ? value.trim()
       : name === "providerChain"
         ? [...value]

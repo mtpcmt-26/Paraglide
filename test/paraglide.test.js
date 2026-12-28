@@ -12,6 +12,9 @@ const {
   vision,
   instructions,
   dryRunPreview,
+  personaFor,
+  setAssistantName,
+  currentName,
 } = require("../app/paraglide");
 const {
   defaults,
@@ -107,6 +110,32 @@ test("Abliterate defaults on and keeps every safety gate", () => {
   const off = instructions({ abliterate: false });
   assert.doesNotMatch(off, /Abliterate is on/);
   assert.match(off, /except sending email and buying/);
+});
+
+test("the assistant can be renamed, and the name reaches every prompt path", () => {
+  assert.equal(currentName(), "Paraglide");
+  assert.match(personaFor(), /You are Paraglide/);
+  // A valid name is kept; blank or malformed input falls back to the default.
+  assert.equal(setAssistantName("Jarvis"), "Jarvis");
+  assert.equal(currentName(), "Jarvis");
+  assert.match(personaFor(), /You are Jarvis/);
+  const named = instructions({ abliterate: true });
+  assert.match(named, /You are Jarvis/);
+  assert.doesNotMatch(named, /You are Paraglide/);
+  // The gates name the assistant once, so a rename is consistent throughout.
+  assert.match(named, /Jarvis can confirm/);
+  assert.doesNotMatch(named, /Paraglide can confirm/);
+  // Dry-run previews name the assistant too.
+  assert.match(dryRunPreview([]), /Jarvis would have:/);
+  // Blank, numeric, markup, over-long and non-string names all fall back.
+  assert.equal(setAssistantName(""), "Paraglide");
+  assert.equal(setAssistantName("   "), "Paraglide");
+  assert.equal(setAssistantName("42"), "Paraglide");
+  assert.equal(setAssistantName("<b>"), "Paraglide");
+  assert.equal(setAssistantName("a".repeat(41)), "Paraglide");
+  assert.equal(setAssistantName(undefined), "Paraglide");
+  // Leave the default in place for any test that runs after this one.
+  assert.equal(currentName(), "Paraglide");
 });
 
 test("NVIDIA client never sends an image to the text-only model", () => {

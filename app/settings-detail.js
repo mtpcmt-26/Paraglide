@@ -65,6 +65,7 @@ const defaults = {
   ttsProvider: "system",
   ttsVoice: "default",
   wakePhrase: "Paraglide",
+  assistantName: "Paraglide",
   voiceSpeed: 1,
   providerChain: [...chainIds],
   visionFallbackModel: "",
@@ -88,6 +89,12 @@ const validators = {
   // spaces and hyphens, so it can never become a command or markup.
   wakePhrase: (value) =>
     typeof value === "string" && /^[\p{L}][\p{L} -]{1,39}$/u.test(value.trim()),
+  // The name the assistant calls itself. Letters, spaces, hyphens and
+  // apostrophes. Blank resets to the "Paraglide" default, and anything
+  // malformed falls back there too, so a cleared field never errors.
+  assistantName: (value) =>
+    typeof value === "string" &&
+    (value.trim() === "" || /^[\p{L}][\p{L} '-]{0,39}$/u.test(value.trim())),
   voiceSpeed: (value) => voiceSpeeds.includes(value),
   // The chain is an ordering of the known chain providers: each at
   // most once, at least one, nothing else. It decides preference and
@@ -159,6 +166,7 @@ function detailPrefs(config = {}, secrets = {}) {
     ttsProvider: pick("ttsProvider"),
     ttsVoice: pick("ttsVoice"),
     wakePhrase: pick("wakePhrase").trim(),
+    assistantName: pick("assistantName").trim(),
     voiceSpeed: pick("voiceSpeed"),
     providerChain: [...pick("providerChain")],
     visionFallbackModel: pick("visionFallbackModel"),

@@ -1136,8 +1136,10 @@ const korean = {
   "Nothing remembered yet.": "아직 기억한 것이 없습니다.",
   "Paraglide would have: {what}": "Paraglide가 했을 일: {what}",
   "Test voice": "음성 테스트",
-  "Hello. I am Paraglide, at your service.":
-    "안녕하세요. 저는 Paraglide입니다. 도와드리겠습니다.",
+  "Assistant name": "어시스턴트 이름",
+  "What it calls itself.": "자신을 부르는 이름입니다.",
+  "Hello. I am {name}, at your service.":
+    "안녕하세요. 저는 {name}입니다. 도와드리겠습니다.",
   "{service} didn’t accept this key (HTTP {status}). Copy the whole key and try again.":
     "{service}에서 이 키를 받아들이지 않았습니다(HTTP {status}). 키 전체를 복사해 다시 시도하세요.",
   "{service} refused this key for that model or plan (HTTP 403). Check the key’s permissions or choose another model.":
@@ -2322,7 +2324,9 @@ const simplifiedChinese = {
   "Nothing remembered yet.": "尚未记住任何内容。",
   "Paraglide would have: {what}": "Paraglide 本会：{what}",
   "Test voice": "测试语音",
-  "Hello. I am Paraglide, at your service.": "你好。我是 Paraglide，为您服务。",
+  "Assistant name": "助手名称",
+  "What it calls itself.": "它对自己的称呼。",
+  "Hello. I am {name}, at your service.": "你好。我是 {name}，为您服务。",
   "{service} didn’t accept this key (HTTP {status}). Copy the whole key and try again.":
     "{service} 不接受此密钥（HTTP {status}）。请复制完整密钥后重试。",
   "{service} refused this key for that model or plan (HTTP 403). Check the key’s permissions or choose another model.":
@@ -3505,7 +3509,9 @@ const traditionalChinese = {
   "Nothing remembered yet.": "尚未記住任何內容。",
   "Paraglide would have: {what}": "Paraglide 本會：{what}",
   "Test voice": "測試語音",
-  "Hello. I am Paraglide, at your service.": "你好。我是 Paraglide，為您服務。",
+  "Assistant name": "助手名稱",
+  "What it calls itself.": "它對自己的稱呼。",
+  "Hello. I am {name}, at your service.": "你好。我是 {name}，為您服務。",
   "{service} didn’t accept this key (HTTP {status}). Copy the whole key and try again.":
     "{service} 不接受此金鑰（HTTP {status}）。請複製完整金鑰後重試。",
   "{service} refused this key for that model or plan (HTTP 403). Check the key’s permissions or choose another model.":
