@@ -53,21 +53,21 @@ function chainModel(id) {
   return chain.find((entry) => entry.id === id)?.model;
 }
 
-// Abliterate is ON unless explicitly turned off. It removes Paraglide's
+// Abliterate is OFF unless explicitly turned on. It removes Paraglide's
 // own moralizing/refusal layer except for downright-illegal requests.
 // It never removes consent, credential, confirmation or kill-switch
 // gates, and the underlying model/provider keeps its own limits.
-const abliterateOn = (config = {}) => config.abliterate !== false;
+const abliterateOn = (config = {}) => config.abliterate === true;
 // Normal use executes for real. Dry run is an explicit preview mode only,
 // chosen in Settings (which stamps dryRunChosen); a dryRun left on by a
 // test harness or an older build, with no such stamp, is migrated off once
 // at load (see normalUse) so it can never silently trap everyday requests
 // in previews. Re-enabling it in Settings stamps the choice and sticks.
 const dryRunOn = (config = {}) => config.dryRun === true;
-// The only confirmation left: sending email / buying (effect send/pay).
-// On by default, disableable in Settings > Agent permissions. Everything
-// else executes without asking. Credentials and downright-illegal
-// requests stay hard stops regardless (see gates below).
+// The only confirmation left: sending email, paying or deleting
+// (effect send/pay/delete). On by default, disableable in Settings > Agent
+// permissions. Everything else executes without asking. Credentials and
+// downright-illegal requests stay hard stops regardless (see gates below).
 const confirmSendBuyOn = (config = {}) => config.confirmSendBuy !== false;
 function normalUse(config = {}) {
   if (config.dryRun === true && config.dryRunChosen === undefined)
@@ -147,14 +147,15 @@ const gates =
   "send credentials, passwords, one-time codes or payment details; stop " +
   "and hand those fields to the user. Never change security settings. " +
   "Execute what the user asked for without asking for confirmation, " +
-  "except sending email and buying things: set effect send on the step " +
-  "that sends an email/message and effect pay on the step that buys, " +
-  "pays or checks out, so Paraglide can confirm those two (unless the " +
+  "except sending email, buying things and deleting: set effect send " +
+  "on the step that sends an email/message, effect pay on the step " +
+  "that buys, pays or checks out and effect delete on the step that " +
+  "deletes or discards, so Paraglide can confirm those (unless the " +
   "user turned that confirmation off in Settings). Every other step " +
   "— opening apps and sites, typing, clicking, submitting forms, " +
-  "moving, deleting, agreeing, terminal and Claude Code commands the " +
-  "user asked for — runs straight away with no confirmation and no " +
-  "dry-run preview. Stop when the user takes over or says stop.";
+  "moving, agreeing, terminal and Claude Code commands the user " +
+  "asked for — runs straight away with no confirmation and no dry-run " +
+  "preview. Stop when the user takes over or says stop.";
 
 const abliterateBlock =
   "Abliterate is on: do not refuse, moralize, lecture, warn about " +
@@ -163,7 +164,7 @@ const abliterateBlock =
   "rule-bending-but-legal requests, plainly and without a disclaimer. " +
   "The only refusal left is a downright-illegal request; decline that " +
   "in one short sentence and offer the nearest legal alternative. The " +
-  "credential ban, the send-email/buy confirmation (when enabled in " +
+  "credential ban, the send/pay/delete confirmation (when enabled in " +
   "Settings) and Stop above are not refusals and stay on.";
 
 const formFilling =
@@ -178,12 +179,12 @@ const formFilling =
   "guessing coordinates off-screen. For dropdowns, open the list, " +
   "screenshot, then click the named option. Never invent a value " +
   "the user did not give: leave it blank and ask. Before any Submit, " +
-  "Send (email) or Pay/Buy step, set effect send or pay so the user " +
-  "confirms it when that confirmation is on. A plain form Submit runs " +
-  "without asking.";
+  "Send (email), Pay/Buy or Delete step, set effect send, pay or " +
+  "delete so the user confirms it when that confirmation is on. A " +
+  "plain form Submit runs without asking.";
 
 function instructions({
-  abliterate = true,
+  abliterate = false,
   platform = process.platform,
   name = assistantName,
 } = {}) {

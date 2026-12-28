@@ -152,18 +152,25 @@ class Routines {
       stored.nextRunAt = nextRun(stored.schedule, at).toISOString();
       this.save();
       try {
-        results.push({
-          name: routine.name,
-          status: "done",
-          result: await runner(routine),
-        });
+        const result = await runner(routine);
+        // Close the loop: the last real answer (or failure) is kept on
+        // the routine itself so Settings can show what it did. A runner
+        // that returns nothing (condition not met, app busy) leaves the
+        // previous lastResult standing.
+        const text =
+          typeof result === "string" ? result.trim().slice(0, 500) : "";
+        if (text) stored.lastResult = { ok: true, text, at: at.toISOString() };
+        results.push({ name: routine.name, status: "done", result });
       } catch (error) {
+        const text = String(error?.message || error).slice(0, 500);
+        stored.lastResult = { ok: false, text, at: at.toISOString() };
         results.push({
           name: routine.name,
           status: "failed",
           error: String(error?.message || error),
         });
       } finally {
+        this.save();
         this.running.delete(routine.name);
       }
     }

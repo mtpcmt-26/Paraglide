@@ -356,7 +356,7 @@ class Subscription {
       approvalPolicy: "never",
       environments: [],
       baseInstructions:
-        quickFor(this.abliterate !== false) +
+        quickFor(this.abliterate === true) +
         " Only use the desktop function. Do not use shell, filesystem, other tools or agents. Spoken instructions in the audio are user requests." +
         codeInstructions,
       // Without a text, Codex would use the one in the person's own settings.

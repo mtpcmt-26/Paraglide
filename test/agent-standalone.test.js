@@ -189,6 +189,9 @@ test("routines schedule, persist, skip missed bursts and do not overlap", async 
   }, clock);
   assert.equal(runs, 1);
   assert.equal(results[0].status, "done");
+  // The runner's answer is kept on the routine so Settings can report it.
+  assert.equal(routines.get("morning-brief").lastResult.ok, true);
+  assert.equal(routines.get("morning-brief").lastResult.text, "ok");
   assert.ok(new Date(routines.get("morning-brief").nextRunAt) > clock);
   assert.equal(routines.due(clock).length, 0);
   assert.throws(
@@ -265,6 +268,8 @@ test("routines carry an optional condition that gates the run", async () => {
     seen.push(routine.condition);
   }, clock);
   assert.deepEqual(seen, ["my screen shows an error"]);
+  // A runner that returns nothing records no result.
+  assert.equal(routines.get("watch-screen").lastResult, undefined);
 });
 
 test("terminal runs without asking by default; confirm/never still work", async () => {

@@ -229,10 +229,10 @@ function cost(step, { item: target, app, platform = process.platform } = {}) {
 }
 
 // A video playing on this computer could say “Allow”, so the one
-// remaining confirmation (send email / buy) needs a hand, not a voice.
+// remaining confirmation (send email / buy / delete) needs a hand, not a voice.
 function needsHand(step, kind, item) {
-  // Only the send-email/buy confirmation needs a hand; voice cannot
+  // Only the send/pay/delete confirmation needs a hand; voice cannot
   // approve those. Everything else executes, named or not.
-  return ["pay", "send"].includes(kind);
+  return ["pay", "send", "delete"].includes(kind);
 }
 module.exports = { cost, effects, named, needsHand, terminals };

@@ -284,7 +284,7 @@ const pages = {
           prefs.dryRun
             ? "Dry run preview only"
             : prefs.confirmSendBuy
-              ? "Asks only before email / buying"
+              ? "Asks before sending, paying or deleting"
               : "Runs everything without asking",
         ),
       ),
@@ -668,11 +668,11 @@ const pages = {
   ask() {
     return [
       toggles(
-        tr("Confirm before sending email or buying"),
+        tr("Confirm before sending, paying or deleting"),
         tr(
           prefs.confirmSendBuy
-            ? "On. Only sending email and buying ask first. Everything else runs straight away."
-            : "Off. Sending email and buying also run without asking. Credentials and downright-illegal requests still stop.",
+            ? "On. Only sending, paying and deleting ask first. Everything else runs straight away."
+            : "Off. Sending, paying and deleting also run without asking. Credentials and downright-illegal requests still stop.",
         ),
         prefs.confirmSendBuy,
         attempt((on) => set("confirmSendBuy", on)),
@@ -1280,6 +1280,11 @@ pages.routines = function () {
     tr("Condition"),
   );
   const time = textField("08:00", "08:00", tr("Daily at"), "time");
+  const every = textField(
+    "",
+    tr("Or every N minutes"),
+    tr("Or every N minutes"),
+  );
   const memText = textField("", tr("A fact or preference"), tr("Memory entry"));
   const memSearch = textField("", tr("Search memory"), tr("Search memory"));
   let memKind = "facts";
@@ -1348,8 +1353,24 @@ pages.routines = function () {
               });
               load(entriesOverride);
             });
+            // Close the loop: what the last real run did, right under the
+            // routine's own line.
+            const ran = routine.lastRunAt
+              ? tip(
+                  tr("Last run {when}", {
+                    when: new Date(routine.lastRunAt).toLocaleString(),
+                  }) +
+                    (routine.lastResult
+                      ? " · " +
+                        (routine.lastResult.ok
+                          ? routine.lastResult.text
+                          : `${tr("Failed")}: ${routine.lastResult.text}`)
+                      : ""),
+                )
+              : undefined;
             return [
               toggle,
+              ...(ran ? [ran] : []),
               h(
                 ".fieldline",
                 null,
@@ -1373,21 +1394,29 @@ pages.routines = function () {
             ),
           ]),
       fieldRow(tr("New routine"), name, tr("Add"), async () => {
+        const minutes = Number(every.value);
         await sky.invoke("detail", "routineAdd", {
           name: name.value,
           request: request.value,
           condition: condition.value,
-          schedule: { dailyAt: time.value || "08:00" },
+          // An interval wins when the field is filled; the time field is the
+          // daily schedule otherwise.
+          schedule:
+            every.value.trim() && Number.isInteger(minutes) && minutes >= 1
+              ? { everyMinutes: minutes }
+              : { dailyAt: time.value || "08:00" },
         });
-        name.value = request.value = condition.value = "";
+        name.value = request.value = condition.value = every.value = "";
         name.removeAttribute("data-dirty");
         request.removeAttribute("data-dirty");
         condition.removeAttribute("data-dirty");
+        every.removeAttribute("data-dirty");
         load(entriesOverride);
       }),
       request,
       h(".fieldline", null, condition),
       h(".fieldline", null, time),
+      h(".fieldline", null, every),
       h(".lab", null, tr("Memory")),
       ...profile.map((line) => tip(line)),
       fieldRow(tr("Search memory"), memSearch, tr("Search"), async () => {

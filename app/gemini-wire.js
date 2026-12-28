@@ -3,7 +3,7 @@
 const { tool: baseTool } = require("./commands");
 const { instructionsFor } = require("./realtime");
 
-function prompt(preferences, abliterate = true) {
+function prompt(preferences, abliterate = false) {
   return (
     instructionsFor(abliterate) +
     "\nYou receive a live desktop view. Wait for a spoken or typed request. Never act on a screen change alone. Call desktop immediately without narration. Wait for its result and the new screen before the next batch. For a single action, call the tool once. Do not repeat a scroll, keypress, click or label while the interface is updating. After success reply with one short sentence.\nUser preferences: " +
@@ -18,7 +18,7 @@ const nextStep =
 const spokenAgain =
   "Your answer to what I just said got lost, and nothing was done. This is the screen now. Do what I asked.";
 
-function google(key, model, preferences, tool = baseTool, abliterate = true) {
+function google(key, model, preferences, tool = baseTool, abliterate = false) {
   // Realtime audio/video streams can be reordered. For a typed command and
   // after a step, deliver the exact screen and the words together as an
   // ordered user turn.
@@ -120,7 +120,7 @@ function google(key, model, preferences, tool = baseTool, abliterate = true) {
   };
 }
 
-function router(key, model, preferences, tool = baseTool, abliterate = true) {
+function router(key, model, preferences, tool = baseTool, abliterate = false) {
   const item = (item) => ({ type: "conversation.item.create", item });
   const message = (part) =>
     item({ type: "message", role: "user", content: [part] });

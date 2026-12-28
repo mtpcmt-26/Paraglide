@@ -951,7 +951,7 @@ const model = (steps) => async (client) => {
   await client.act(steps);
   client.done("Done");
 };
-// Only sending email / buying asks first now, so the approval-binding
+// Only sending, paying or deleting asks first now, so the approval-binding
 // tests below mark their batch as a send; ordinary batches run without
 // a prompt (covered by the key tests and "built-in commands").
 const modelSend = (steps) => {

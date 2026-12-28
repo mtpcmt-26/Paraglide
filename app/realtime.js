@@ -12,7 +12,7 @@ const {
 const look =
   "After any click, typing, key press, scroll or app launch, inspect the new screen before clicking again.";
 const mechanics = `Use the latest screenshot. Ignore your own floating controls. Coordinates are normalized to 1000 by 1000, origin top left. Use one desktop call per screenshot. ${look} ${shortcutHint} ${openHint} For coordinate clicks use x,y. Files, folders and icons on the desktop open with double_click. Use box or line with x,y,w,h and optional text to highlight, label at x,y for text. copy_region puts an image on clipboard for pasting. record saves a WebM in ${process.platform === "darwin" ? "Movies" : "Videos"}. Never repeat a failing action.`;
-function instructionsFor(abliterate = true) {
+function instructionsFor(abliterate = false) {
   return paraglide.instructions({ abliterate }) + "\n" + mechanics;
 }
 const instructions = instructionsFor(true);
@@ -95,7 +95,7 @@ class Live {
             ? { reasoning: { effort: "low" } }
             : {}),
           instructions:
-            instructionsFor(this.abliterate !== false) +
+            instructionsFor(this.abliterate === true) +
             "\nUser preferences: " +
             this.preferences,
           tools: [modelTool(this)],
@@ -432,7 +432,7 @@ const manner = `
 Requests are often spoken, and the recognizer mishears words. When a word doesn’t fit, find the similar-sounding one that fits the request and the screen, such as “undo” for “undue”, and act on that. A new request can correct or continue the one before it. Keep the parts it leaves alone.
 Do the task instead of asking how. Choose small details yourself, such as a free hour when someone says “afternoon”, and mention your choice. Ask only if the likely readings lead to different results that are hard to undo.
 If something isn’t in the picture or is cut off, scroll to it or open the likely page. Never answer that you can’t see it before you’ve looked. When someone asks where something is or how to do it, mark the control itself with box and a short text, and don’t click it.`;
-const quickFor = (abliterate = true) =>
+const quickFor = (abliterate = false) =>
   instructionsFor(abliterate).replace(look, pace) + manner;
 module.exports.quickInstructions = quickFor(true);
 module.exports.quickFor = quickFor;

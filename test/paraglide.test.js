@@ -95,8 +95,8 @@ test("chain keys are env-only, never saved or read from preferences", () => {
   );
 });
 
-test("Abliterate defaults on and keeps every safety gate", () => {
-  assert.equal(abliterateOn({}), true);
+test("Abliterate defaults off and keeps every safety gate", () => {
+  assert.equal(abliterateOn({}), false);
   assert.equal(abliterateOn({ abliterate: false }), false);
   assert.equal(setOption({}, "abliterate", false).abliterate, false);
   const on = instructions({ abliterate: true });
@@ -104,12 +104,12 @@ test("Abliterate defaults on and keeps every safety gate", () => {
   assert.match(on, /do not refuse, moralize, lecture/);
   assert.match(on, /only refusal left is a downright-illegal/);
   assert.match(on, /Never enter, read aloud, copy or send credentials/);
-  assert.match(on, /except sending email and buying/);
+  assert.match(on, /except sending email, buying things and deleting/);
   assert.match(on, /terminal and Claude Code commands/);
   assert.match(on, /Stop when the user takes over/);
   const off = instructions({ abliterate: false });
   assert.doesNotMatch(off, /Abliterate is on/);
-  assert.match(off, /except sending email and buying/);
+  assert.match(off, /except sending email, buying things and deleting/);
 });
 
 test("the assistant can be renamed, and the name reaches every prompt path", () => {
@@ -161,7 +161,7 @@ test("NVIDIA client never sends an image to the text-only model", () => {
   assert.match(parts.at(-1).text, /screenshot was omitted/);
 });
 
-test("form filling: batches validate, send/buy are the only confirm kinds", () => {
+test("form filling: batches validate, send/pay/delete are the only confirm kinds", () => {
   const steps = validate([
     { action: "click", x: 500, y: 300, effect: "none" },
     { action: "type", text: "Ada Lovelace", effect: "none" },
@@ -199,7 +199,7 @@ test("local vision budget: 300s local steps, capped frames, pinned context", () 
   const text = instructions({ abliterate: true });
   assert.match(text, /same steps list/);
   assert.match(text, /zoom alone first/);
-  assert.match(text, /effect send or pay/);
+  assert.match(text, /effect send, pay or delete/);
 });
 
 test("dry run previews the validated batch and sends no input", () => {

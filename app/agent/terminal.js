@@ -1,7 +1,7 @@
 // Terminal / Claude Code.
 //
 // Default gate is "allow": commands the user asked for run without
-// confirmation, like every other action (only sending email / buying
+// confirmation, like every other action (only sending, paying or deleting
 // confirm, and that is disableable in Settings). Settings can switch
 // this to "confirm" (exact command asked for verbatim, then confirmed
 // verbatim) or "never". Execution is always argv-only with

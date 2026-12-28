@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { parseDayToday, runDayToday } = require("../app/daytoday");
+const { parseDayToday, runDayToday, routineName } = require("../app/daytoday");
 const { Routines } = require("../app/agent/routines");
 
 function temp() {
@@ -224,6 +224,44 @@ test("local form fills exactly and never submits", async () => {
 
 test("unparsed requests fall through to the model", () => {
   assert.equal(parseDayToday("What is the weather tomorrow?"), null);
+});
+
+test("talking without the word routine proposes a saved routine", () => {
+  // Natural-language front door: an interval plus an optional condition.
+  const interval = parseDayToday(
+    "check my screen every half hour and tell me if there's an error",
+  );
+  assert.equal(interval.kind, "routine");
+  assert.equal(interval.proposal, true);
+  assert.equal(interval.schedule.everyMinutes, 30);
+  assert.equal(interval.condition, "there's an error");
+  assert.equal(interval.name, routineName(interval.request));
+  // A daily request without the word "routine" proposes too.
+  const daily = parseDayToday("summarize my unread email daily at 9 am");
+  assert.equal(daily.proposal, true);
+  assert.deepEqual(daily.schedule, { dailyAt: "09:00" });
+  assert.equal(daily.condition, undefined);
+  // Questions go to the model, and declined proposals do not re-propose.
+  assert.equal(
+    parseDayToday("should I check my screen every half hour?"),
+    null,
+  );
+  assert.equal(
+    parseDayToday("check my screen every half hour", { skipRoutine: true }),
+    null,
+  );
+  // Explicit "create a routine" wording is not a proposal.
+  const explicit = parseDayToday(
+    "Create a Paraglide routine named check-screen that runs every 30 minutes with the request: check my screen. Leave the routine visible in Settings when done.",
+  );
+  assert.equal(explicit.proposal, undefined);
+});
+
+test("routineName makes a kebab-case name from the first two words", () => {
+  assert.equal(routineName("Summarize my unread email"), "summarize-my");
+  assert.equal(routineName("Check my email!"), "check-my");
+  assert.equal(routineName(""), "routine");
+  assert.equal(routineName("123 urgent"), "routine");
 });
 
 test("open Khan Academy and explicit domains parse as site opens", async () => {

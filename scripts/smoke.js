@@ -529,10 +529,10 @@ app
     assert.equal((await prefs()).shareControls, false);
     // A toggle is the whole row, and its choice is saved at once. Sending
     // starts on, so the first click turns it off and the second puts it back.
-    await run(row("Confirm before sending email or buying") + ".click()");
+    await run(row("Confirm before sending, paying or deleting") + ".click()");
     await check("prefs.confirmSendBuy === false");
     assert.equal(saved().confirmSendBuy, false);
-    await run(row("Confirm before sending email or buying") + ".click()");
+    await run(row("Confirm before sending, paying or deleting") + ".click()");
     await check("prefs.confirmSendBuy === true");
     // Dry run starts off; a choice made here is stamped and sticks.
     await run(row("Dry run (preview only)") + ".click()");

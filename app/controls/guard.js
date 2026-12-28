@@ -251,9 +251,9 @@ class Guard {
     this.reset();
   }
   asks(step, item, kind, mapKnown = false) {
-    // Only sending email / buying asks first, and only while that
-    // confirmation is enabled in Settings. Everything else — ordinary
-    // and unnamed clicks, Enter/submit, delete, run, agree, numbered
+    // Only sending email, paying or deleting asks first, and only while
+    // that confirmation is enabled in Settings. Everything else —
+    // ordinary and unnamed clicks, Enter/submit, run, agree, numbered
     // selections — executes without confirmation. Credentials and
     // downright-illegal requests are hard stops in the instructions,
     // not confirmations, so they are unaffected by this. The one
@@ -261,7 +261,7 @@ class Guard {
     // keystroke" (reviewMode "all") in Settings asks about everything,
     // because the person asked for exactly that.
     if (this.reviewMode() === "all") return true;
-    return this.confirmSendBuy() && ["send", "pay"].includes(kind);
+    return this.confirmSendBuy() && ["send", "pay", "delete"].includes(kind);
   }
   reset(keepAccess = false, options) {
     this.controller?.abort();
@@ -1115,7 +1115,7 @@ class Guard {
       return false;
     // An approved Enter on a lively page: the person saw the proposal and
     // focus/quiet checks still apply, so the rest of the page may move.
-    // Enter no longer asks (only email-send/buy do), so a declared
+    // Enter no longer asks (only send/pay/delete do), so a declared
     // no-effect Enter after typing gets the same treatment; the
     // focus/quiet checks below still decide where the key goes.
     const calm =
