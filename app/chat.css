@@ -1,0 +1,105 @@
+/* The chat window: the bar's conversation in a sheet that stays open. The
+   glass, buttons, field and scrollbars come from ui.css; this file only
+   shapes the conversation itself. */
+html,
+body {
+  height: 100%;
+}
+body {
+  /* Unlike the bar's pill, answers here are meant to be selected and
+     copied. */
+  user-select: text;
+}
+#chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-2);
+}
+/* A frameless window can only be moved from a drag region. */
+#top {
+  -webkit-app-region: drag;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+}
+#top span {
+  flex: 1;
+  text-align: center;
+  color: var(--color-text-2);
+  font-size: var(--size-caption);
+}
+#top button {
+  -webkit-app-region: no-drag;
+}
+#turns {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+}
+.turn {
+  max-width: 85%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-tile);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.turn.user {
+  align-self: flex-end;
+  background: var(--color-fill-hover);
+}
+.turn.bot {
+  align-self: flex-start;
+  background: var(--color-well);
+}
+/* Three pulsing dots while Paraglide works, or the current status text. */
+.indicator {
+  align-self: flex-start;
+  display: flex;
+  gap: 5px;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-2);
+  font-size: var(--size-caption);
+}
+.indicator .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  animation: chat-pulse 1s ease-in-out infinite;
+}
+.indicator .dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.indicator .dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes chat-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .indicator .dot {
+    animation: none;
+  }
+}
+#ask {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+#ask .field {
+  flex: 1;
+  min-width: 0;
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Paraglide">
+  <defs>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB280"/>
+      <stop offset="0.45" stop-color="#FF7A3D"/>
+      <stop offset="1" stop-color="#F04E12"/>
+    </linearGradient>
+    <mask id="cells">
+      <path fill="#fff" d="M36 228 C90 108 170 56 256 56 C342 56 422 108 476 228 C400 168 330 140 256 140 C182 140 112 168 36 228 Z"/>
+      <path stroke="#000" stroke-width="15" stroke-linecap="round" d="M168 72 L184 150 M344 72 L328 150"/>
+    </mask>
+    <clipPath id="wingclip">
+      <path d="M36 228 C90 108 170 56 256 56 C342 56 422 108 476 228 C400 168 330 140 256 140 C182 140 112 168 36 228 Z"/>
+    </clipPath>
+  </defs>
+  <g stroke="#F96926" stroke-width="17">
+    <path d="M92 188 L256 408 M186 158 L256 408 M326 158 L256 408 M420 188 L256 408"/>
+  </g>
+  <g mask="url(#cells)">
+    <rect x="0" y="0" width="512" height="512" fill="url(#wing)"/>
+      </g>
+  <circle cx="256" cy="408" r="38" fill="#E8480E"/>
+</svg>
