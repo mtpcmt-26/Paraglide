@@ -3,6 +3,8 @@
 // persona, provider chain and safety gates stay consistent across every
 // model client. No personal data, no keys: cloud keys come only from the
 // environment variables named below, read in the main process.
+const { endpoint: localEndpoint } = require("./local-services");
+
 const brand = "Paraglide";
 
 // Cloud-first provider chain, in default-selection order. NVIDIA Lightning
@@ -24,7 +26,7 @@ const chain = [
     label: "Ollama",
     model: "huihui_ai/Qwen4-abliterated:35b-a3b-UD-Q4_K_M",
     variable: null, // loopback only, no key
-    endpoint: "http://127.0.0.1:11434",
+    endpoint: localEndpoint("ollama"),
     sees: true,
   },
   {
