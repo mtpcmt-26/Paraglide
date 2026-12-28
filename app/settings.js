@@ -1286,6 +1286,7 @@ pages.routines = function () {
       sky.invoke("detail", "memory"),
     ]);
     const all = [
+      ...memory.lessons.map((text) => ["lessons", text]),
       ...memory.facts.map((text) => ["facts", text]),
       ...memory.preferences.map((text) => ["preferences", text]),
     ];
@@ -1403,7 +1404,16 @@ pages.routines = function () {
             h(
               ".ln",
               null,
-              words(text, tr(kind === "facts" ? "Fact" : "Preference")),
+              words(
+                text,
+                tr(
+                  kind === "facts"
+                    ? "Fact"
+                    : kind === "lessons"
+                      ? "Lesson"
+                      : "Preference",
+                ),
+              ),
               h(
                 "span.r",
                 null,
@@ -1431,6 +1441,7 @@ pages.routines = function () {
         [
           ["facts", tr("Fact")],
           ["preferences", tr("Preference")],
+          ["lessons", tr("Lesson")],
         ],
         memKind,
         (value) => {
@@ -1453,6 +1464,11 @@ pages.routines = function () {
         tr("Memory stays on {computer}. Secrets are refused, not stored.", {
           computer: here(),
         }),
+      ),
+      tip(
+        tr(
+          "Lessons are mistakes it learned from, recalled so it does not repeat them.",
+        ),
       ),
       tip(
         tr(

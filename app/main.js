@@ -1535,7 +1535,7 @@ handle("detail", async (action, payload = {}) => {
     case "memoryClear":
       if (!memory) throw Error(tr("That didn’t work"));
       memory.clear(
-        ["facts", "preferences"].includes(payload?.kind)
+        ["facts", "preferences", "lessons"].includes(payload?.kind)
           ? payload.kind
           : undefined,
       );
@@ -4480,14 +4480,27 @@ async function runLocalRequest(input, token) {
     try {
       if (memoryMatch) {
         const text = memoryMatch[1].trim();
-        const kind = /^(?:i prefer|i like|i love|i hate|my preference)/i.test(
-          text,
-        )
-          ? "preferences"
-          : "facts";
+        // A request that opens with a cue ("when…", "next time…", "don't…")
+        // is guidance to apply, not a fact about the user, so it is learned
+        // as a lesson. The ^ anchor keeps "I never…" and "the app always…"
+        // reading as facts.
+        const lesson =
+          /^(?:when|whenever|next time|instead|rather than|don't|do not|should|never|always|avoid)\b/i.test(
+            text,
+          );
+        const kind = lesson
+          ? "lessons"
+          : /^(?:i prefer|i like|i love|i hate|my preference)/i.test(text)
+            ? "preferences"
+            : "facts";
         memory.add(kind, text);
         restartSessionForMemory();
-        finish(tr("Remembered: {text}", { text }), "reply");
+        finish(
+          tr(lesson ? "Lesson learned: {text}" : "Remembered: {text}", {
+            text,
+          }),
+          "reply",
+        );
       } else if (forgetMatch) {
         const removed = memory.forget(forgetMatch[1].trim());
         restartSessionForMemory();
@@ -4502,6 +4515,9 @@ async function runLocalRequest(input, token) {
         const hits = query
           ? memory.search(query, { limit: 20 })
           : [
+              ...memory
+                .recall()
+                .lessons.map((text) => ({ kind: "lessons", text })),
               ...memory
                 .recall()
                 .preferences.map((text) => ({ kind: "preferences", text })),

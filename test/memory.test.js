@@ -20,6 +20,7 @@ test("ships empty, publish-safe: no seed, no file until first store", () => {
     profile: { name: null, addressAs: null },
     facts: [],
     preferences: [],
+    lessons: [],
   });
   assert.equal(memory.promptBlock(), "");
   assert.deepEqual(memory.search("anything"), []);
@@ -28,6 +29,7 @@ test("ships empty, publish-safe: no seed, no file until first store", () => {
   assert.deepEqual(memory.clear(), {
     facts: 0,
     preferences: 0,
+    lessons: 0,
     profile: false,
   });
   assert.equal(fs.existsSync(fileIn(directory)), false);
@@ -36,6 +38,7 @@ test("ships empty, publish-safe: no seed, no file until first store", () => {
     profile: { name: null, addressAs: null },
     facts: [],
     preferences: [],
+    lessons: [],
   });
 });
 
@@ -77,12 +80,14 @@ test("add/list/search/delete/clear persist across sessions", () => {
   assert.deepEqual(reopened.clear("facts"), {
     facts: 2,
     preferences: 0,
+    lessons: 0,
     profile: false,
   });
   assert.equal(reopened.list().profile.name, "Example Person");
   assert.deepEqual(reopened.clear(), {
     facts: 0,
     preferences: 1,
+    lessons: 0,
     profile: true,
   });
   assert.equal(new Memory(directory).promptBlock(), "");
@@ -101,7 +106,10 @@ test("bounds: entry length, per-kind cap, prompt size", () => {
   const memory = new Memory(tmp(), { maxEntries: 2, maxText: 20 });
   assert.throws(() => memory.remember("x".repeat(21)), /1-20 characters/);
   assert.throws(() => memory.remember("   "), /1-20 characters/);
-  assert.throws(() => memory.add("notes", "hi"), /facts or preferences/);
+  assert.throws(
+    () => memory.add("notes", "hi"),
+    /facts, preferences or lessons/,
+  );
   memory.remember("one");
   memory.remember("two");
   assert.throws(() => memory.remember("three"), /full/);
@@ -207,6 +215,76 @@ test("hand-edited secret entries are never recalled", () => {
   const memory = new Memory(directory);
   assert.deepEqual(memory.list("facts"), ["Harmless fact"]);
   assert.ok(!memory.promptBlock().includes("examplevalue123"));
+});
+
+test("lessons are guidance learned from mistakes, recalled into every prompt", () => {
+  const directory = tmp();
+  const memory = new Memory(directory);
+  assert.equal(
+    memory.add("lessons", "When booking, use the calendar picker").added,
+    true,
+  );
+  // Dedup is case-insensitive, like every other kind.
+  assert.equal(
+    memory.add("lessons", "when booking, use the calendar picker").added,
+    false,
+  );
+  // Secrets are refused for lessons too.
+  assert.throws(
+    () => memory.add("lessons", "api_key=examplevalue123"),
+    /secret/,
+  );
+
+  // A fresh session recalls the lesson, framed as guidance rather than data.
+  const reopened = new Memory(directory);
+  assert.deepEqual(reopened.list("lessons"), [
+    "When booking, use the calendar picker",
+  ]);
+  assert.match(
+    reopened.promptBlock(),
+    /Lesson: When booking, use the calendar picker/,
+  );
+  assert.match(
+    reopened.promptBlock(),
+    /lessons it has learned from past mistakes/,
+  );
+  // Query-scoped recall brings matching lessons only.
+  assert.match(reopened.promptBlock("calendar"), /calendar picker/);
+  assert.equal(reopened.promptBlock("nonexistent-lesson"), "");
+
+  // Clearing lessons reports the count and leaves other kinds alone.
+  reopened.remember("Lives in Exampletown");
+  assert.deepEqual(reopened.clear("lessons"), {
+    facts: 0,
+    preferences: 0,
+    lessons: 1,
+    profile: false,
+  });
+  assert.deepEqual(reopened.list("facts"), ["Lives in Exampletown"]);
+});
+
+test("a memory file written before lessons existed still loads", () => {
+  const directory = tmp();
+  // Exactly what an older Paraglide shipped: no "lessons" key at all.
+  fs.writeFileSync(
+    fileIn(directory),
+    JSON.stringify({
+      version: 1,
+      profile: { name: "Example", addressAs: null },
+      facts: ["Lives in Exampletown"],
+      preferences: ["Short answers"],
+    }),
+  );
+  const memory = new Memory(directory);
+  assert.deepEqual(memory.list("facts"), ["Lives in Exampletown"]);
+  assert.deepEqual(memory.list("preferences"), ["Short answers"]);
+  assert.deepEqual(memory.list("lessons"), []);
+  assert.equal(memory.recall().lessons.length, 0);
+  // Adding a lesson now works and persists alongside the old entries.
+  memory.add("lessons", "Next time, ask before sending");
+  assert.deepEqual(new Memory(directory).list("lessons"), [
+    "Next time, ask before sending",
+  ]);
 });
 
 test("a stale instance reloads instead of clobbering another writer", () => {

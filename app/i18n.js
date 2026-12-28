@@ -1079,6 +1079,7 @@ const korean = {
   Memory: "메모리",
   Fact: "사실",
   Preference: "선호",
+  Lesson: "교훈",
   Forget: "잊기",
   "Nothing remembered yet. A fresh copy knows nothing about anyone.":
     "아직 기억한 것이 없습니다. 새 복사본은 누구에 대해서도 알지 못합니다.",
@@ -1086,6 +1087,8 @@ const korean = {
   Remember: "기억하기",
   "Memory stays on {computer}. Secrets are refused, not stored.":
     "메모리는 {computer}에 남습니다. 비밀은 저장되지 않고 거부됩니다.",
+  "Lessons are mistakes it learned from, recalled so it does not repeat them.":
+    "배운 실수가 교훈이며, 다시 반복하지 않도록 불러옵니다.",
   "Phone number": "전화번호",
   "Call Paraglide from your phone. Start free, with no card: a free Cartesia number first, Vapi only if you already use it.":
     "휴대폰으로 Paraglide에 전화하세요. 카드 없이 무료로 시작하세요: 먼저 무료 Cartesia 번호, 이미 사용 중인 경우에만 Vapi.",
@@ -1130,6 +1133,7 @@ const korean = {
   'Windows: setx NVIDIA_API_KEY "your-key" or setx OPENROUTER_API_KEY "your-key", then press Test — no restart needed. Detected only means a key is present; Test is what proves it works.':
     'Windows: setx NVIDIA_API_KEY "your-key" 또는 setx OPENROUTER_API_KEY "your-key"를 실행한 뒤 테스트를 누르세요. 다시 시작할 필요가 없습니다. 감지는 키가 있다는 뜻일 뿐이며, 작동 여부는 테스트로 확인합니다.',
   "Remembered: {text}": "기억했습니다: {text}",
+  "Lesson learned: {text}": "교훈을 배웠습니다: {text}",
   "Forgotten.": "잊었습니다.",
   "I did not have that in memory, so nothing changed.":
     "메모리에 없어서 아무것도 바뀌지 않았습니다.",
@@ -2267,6 +2271,7 @@ const simplifiedChinese = {
   Memory: "记忆",
   Fact: "事实",
   Preference: "偏好",
+  Lesson: "教训",
   Forget: "忘记",
   "Nothing remembered yet. A fresh copy knows nothing about anyone.":
     "尚未记住任何内容。新的副本对任何人一无所知。",
@@ -2274,6 +2279,8 @@ const simplifiedChinese = {
   Remember: "记住",
   "Memory stays on {computer}. Secrets are refused, not stored.":
     "记忆保留在{computer}上。秘密会被拒绝，不会存储。",
+  "Lessons are mistakes it learned from, recalled so it does not repeat them.":
+    "教训是从错误中学到的，会再次记起来避免重复。",
   "Phone number": "电话号码",
   "Call Paraglide from your phone. Start free, with no card: a free Cartesia number first, Vapi only if you already use it.":
     "用你的手机给 Paraglide 打电话。免费开始，无需银行卡：先用免费的 Cartesia 号码，只有已在使用时才用 Vapi。",
@@ -2318,6 +2325,7 @@ const simplifiedChinese = {
   'Windows: setx NVIDIA_API_KEY "your-key" or setx OPENROUTER_API_KEY "your-key", then press Test — no restart needed. Detected only means a key is present; Test is what proves it works.':
     'Windows：运行 setx NVIDIA_API_KEY "your-key" 或 setx OPENROUTER_API_KEY "your-key"，然后按“测试”——无需重启。检测到仅表示密钥存在；测试才能证明它可用。',
   "Remembered: {text}": "已记住：{text}",
+  "Lesson learned: {text}": "已学会教训：{text}",
   "Forgotten.": "已忘记。",
   "I did not have that in memory, so nothing changed.":
     "记忆中没有该项，未做更改。",
@@ -3452,6 +3460,7 @@ const traditionalChinese = {
   Memory: "記憶",
   Fact: "事實",
   Preference: "偏好",
+  Lesson: "教訓",
   Forget: "忘記",
   "Nothing remembered yet. A fresh copy knows nothing about anyone.":
     "尚未記住任何內容。新的副本對任何人一無所知。",
@@ -3459,6 +3468,8 @@ const traditionalChinese = {
   Remember: "記住",
   "Memory stays on {computer}. Secrets are refused, not stored.":
     "記憶保留在{computer}上。秘密會被拒絕，不會儲存。",
+  "Lessons are mistakes it learned from, recalled so it does not repeat them.":
+    "教訓是從錯誤中學到的，會再次記起來避免重複。",
   "Phone number": "電話號碼",
   "Call Paraglide from your phone. Start free, with no card: a free Cartesia number first, Vapi only if you already use it.":
     "用你的手機打給 Paraglide。免費開始，無需銀行卡：先用免費的 Cartesia 號碼，只有已在使用時才用 Vapi。",
@@ -3503,6 +3514,7 @@ const traditionalChinese = {
   'Windows: setx NVIDIA_API_KEY "your-key" or setx OPENROUTER_API_KEY "your-key", then press Test — no restart needed. Detected only means a key is present; Test is what proves it works.':
     'Windows：執行 setx NVIDIA_API_KEY "your-key" 或 setx OPENROUTER_API_KEY "your-key"，然後按「測試」——無需重新啟動。偵測到僅表示金鑰存在；測試才能證明它可用。',
   "Remembered: {text}": "已記住：{text}",
+  "Lesson learned: {text}": "已學會教訓：{text}",
   "Forgotten.": "已忘記。",
   "I did not have that in memory, so nothing changed.":
     "記憶中沒有該項，未做變更。",

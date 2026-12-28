@@ -175,6 +175,7 @@ test("routines and memory stores behind Settings start empty and round-trip", ()
       profile: { name: null, addressAs: null },
       facts: [],
       preferences: [],
+      lessons: [],
     });
     memory.add("facts", "Prefers metric units");
     assert.throws(() => memory.add("facts", "api_key: hunter2"));
