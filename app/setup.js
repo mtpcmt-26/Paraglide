@@ -40,6 +40,7 @@ const heights = {
   access: 0.36,
   shortcut: 0.47,
   practice: 0.56,
+  name: 0.7,
   ready: 1,
 };
 const path = () => [
@@ -49,6 +50,7 @@ const path = () => [
   ...(prefs.platform === "win32" ? [] : ["access"]),
   "shortcut",
   "practice",
+  "name",
   "ready",
 ];
 const place = {
@@ -1239,12 +1241,46 @@ const screens = {
   practice() {
     show(
       copy(tr("Try it for real"), tr("Follow the panel on your desktop.")),
-      foot(primary(tr("Continue"), () => go("ready"))),
+      foot(primary(tr("Continue"), () => go("name"))),
     );
     task = 0;
     coach(false);
   },
+  name() {
+    const fallback = prefs.detail?.assistantName || "Paraglide";
+    const note = h("div");
+    const field = h("input.field", {
+      type: "text",
+      "aria-label": tr("Assistant name"),
+      placeholder: fallback,
+      autocomplete: "off",
+      spellcheck: "false",
+    });
+    show(
+      copy(
+        tr("What would you like to call me?"),
+        tr(
+          "Give me a name that feels like yours. You can change it later in Settings.",
+        ),
+      ),
+      h(".card.in.d2", null, field, note),
+      foot(
+        primary(tr("Continue"), async () => {
+          const chosen = field.value.trim() || fallback;
+          try {
+            prefs = await sky.invoke("set", "assistantName", chosen);
+            go("ready");
+          } catch {
+            note.textContent = tr(
+              "Names start with a letter, then use only letters, spaces, apostrophes or hyphens.",
+            );
+          }
+        }),
+      ),
+    );
+  },
   ready() {
+    const name = prefs.detail?.assistantName || "Paraglide";
     const { input, screen, mic } = prefs.permissions;
     const seen =
       prefs.platform !== "darwin" || (input === "ready" && screen === "ready");
@@ -1298,7 +1334,7 @@ const screens = {
         keys.length > 0 && on(keys.join(mac() ? " " : " + ")),
       ),
       copy(
-        tr("Paraglide is ready"),
+        tr("{name} is ready", { name }),
         keys.length
           ? tr(
               mac()
@@ -1314,7 +1350,7 @@ const screens = {
       ),
       foot(
         prefs.startAtLoginAvailable && toggle,
-        primary(tr("Start using Paraglide"), () =>
+        primary(tr("Start using {name}", { name }), () =>
           sky.invoke("setup", "finish"),
         ),
       ),

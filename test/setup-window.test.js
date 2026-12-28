@@ -36,7 +36,12 @@ function renderSetup(prefs, invoke) {
       climb() {}
     },
     draw() {},
-    tr: (s) => s,
+    tr: (s, values = {}) =>
+      typeof s === "string"
+        ? s.replace(/\{([a-z]+)\}/g, (t, k) =>
+            Object.hasOwn(values, k) ? String(values[k]) : t,
+          )
+        : s,
     reason: (error) => error.message,
     words() {},
     round() {},
@@ -44,6 +49,17 @@ function renderSetup(prefs, invoke) {
       if (tag.startsWith("h1.")) context.heading = value;
       if (tag === "button.link")
         return (context.link = { ...props, textContent: value });
+      if (tag.startsWith("input")) {
+        context.input = {
+          value: props.value ?? value ?? "",
+          getBoundingClientRect() {},
+          querySelector: () => ({}),
+          firstChild: {},
+          lastChild: {},
+          style: {},
+        };
+        return context.input;
+      }
       return {
         getBoundingClientRect() {},
         querySelector: () => ({}),
@@ -544,6 +560,46 @@ test("with no free shortcut, setup names the menu bar on a Mac", () => {
       platform + ": " + live.textContent,
     );
   }
+});
+
+test("naming the assistant in setup personalizes the ready step", async () => {
+  const base = {
+    platform: "win32",
+    shortcutKeys: [],
+    permissions: {},
+    detail: { assistantName: "Paraglide" },
+  };
+  const context = renderSetup(base, (channel, name, value) =>
+    channel === "set" && name === "assistantName"
+      ? Promise.resolve({ ...base, detail: { assistantName: value } })
+      : new Promise(() => {}),
+  );
+  Object.assign(context, require("../app/ai"));
+  context.go("name");
+  assert.equal(context.heading, "What would you like to call me?");
+  context.input.value = "Jarvis";
+  await context.button.onclick();
+  assert.equal(context.heading, "Jarvis is ready");
+});
+
+test("an unusable name keeps setup on the naming step", async () => {
+  const base = {
+    platform: "win32",
+    shortcutKeys: [],
+    permissions: {},
+    detail: { assistantName: "Paraglide" },
+  };
+  const context = renderSetup(base, (channel) =>
+    channel === "set"
+      ? Promise.reject(Error("Names start with a letter."))
+      : new Promise(() => {}),
+  );
+  Object.assign(context, require("../app/ai"));
+  context.go("name");
+  context.input.value = "42";
+  await context.button.onclick();
+  assert.equal(context.heading, "What would you like to call me?");
+  assert.deepEqual(context.sent, [["step", "name"]]);
 });
 
 test("the Hermes step installs from setup when the agent is missing", async () => {

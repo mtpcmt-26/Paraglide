@@ -211,7 +211,12 @@ const korean = {
   "No AI yet.": "아직 AI가 없습니다.",
   "Screen access": "화면 접근",
   "Screen access is off.": "화면 접근이 꺼져 있습니다.",
-  "Paraglide is ready": "Paraglide가 준비되었습니다",
+  "What would you like to call me?": "저를 무엇이라고 부를까요?",
+  "Give me a name that feels like yours. You can change it later in Settings.":
+    "마음에 드는 이름을 지어주세요. 나중에 설정에서 바꿀 수 있어요.",
+  "Names start with a letter, then use only letters, spaces, apostrophes or hyphens.":
+    "이름은 문자로 시작하고, 그 이후에는 문자, 공백, 아포스트로피 또는 하이픈만 사용할 수 있어요.",
+  "{name} is ready": "{name}이(가) 준비되었습니다",
   "Press {keys} whenever you need it. It’s also in your menu bar and Dock.":
     "필요할 때 {keys}를 누르세요. 메뉴 막대와 Dock에도 있습니다.",
   "Press {keys} whenever you need it. It’s also in your tray and taskbar.":
@@ -219,7 +224,7 @@ const korean = {
   "Open it from the tray whenever you need it.": "필요할 때 트레이에서 여세요.",
   "Open it from the menu bar whenever you need it.":
     "필요할 때 메뉴 막대에서 여세요.",
-  "Start using Paraglide": "Paraglide 시작하기",
+  "Start using {name}": "{name} 시작하기",
   "Voice couldn’t start. You can skip this and type, then try again later.":
     "음성을 시작할 수 없습니다. 건너뛰고 입력한 뒤 나중에 다시 시도할 수 있습니다.",
   "Heard {words}. Now try {phrase}.":
@@ -1383,14 +1388,19 @@ const simplifiedChinese = {
   "No AI yet.": "尚未选择 AI。",
   "Screen access": "屏幕权限",
   "Screen access is off.": "屏幕权限已关闭。",
-  "Paraglide is ready": "Paraglide 已准备就绪",
+  "What would you like to call me?": "你想怎么称呼我？",
+  "Give me a name that feels like yours. You can change it later in Settings.":
+    "取一个你喜欢的名字。你之后可以在设置中更改。",
+  "Names start with a letter, then use only letters, spaces, apostrophes or hyphens.":
+    "名字以字母开头，之后只能使用字母、空格、撇号或连字符。",
+  "{name} is ready": "{name} 已准备就绪",
   "Press {keys} whenever you need it. It’s also in your menu bar and Dock.":
     "需要时按 {keys}。它也在菜单栏和程序坞中。",
   "Press {keys} whenever you need it. It’s also in your tray and taskbar.":
     "需要时按 {keys}。它也在托盘和任务栏中。",
   "Open it from the tray whenever you need it.": "需要时从托盘打开。",
   "Open it from the menu bar whenever you need it.": "需要时从菜单栏打开。",
-  "Start using Paraglide": "开始使用 Paraglide",
+  "Start using {name}": "开始使用 {name}",
   "Voice couldn’t start. You can skip this and type, then try again later.":
     "无法启动语音。你可以跳过并打字，稍后再试。",
   "Heard {words}. Now try {phrase}.": "听到了{words}。现在试试{phrase}。",
@@ -2572,14 +2582,19 @@ const traditionalChinese = {
   "No AI yet.": "尚未選擇 AI。",
   "Screen access": "螢幕權限",
   "Screen access is off.": "螢幕權限已關閉。",
-  "Paraglide is ready": "Paraglide 已準備就緒",
+  "What would you like to call me?": "你想怎麼稱呼我？",
+  "Give me a name that feels like yours. You can change it later in Settings.":
+    "取一個你喜歡的名字。你之後可以在設定中變更。",
+  "Names start with a letter, then use only letters, spaces, apostrophes or hyphens.":
+    "名字以字母開頭，之後只能使用字母、空格、撇號或連字號。",
+  "{name} is ready": "{name} 已準備就緒",
   "Press {keys} whenever you need it. It’s also in your menu bar and Dock.":
     "需要時按 {keys}。它也在選單列和 Dock 中。",
   "Press {keys} whenever you need it. It’s also in your tray and taskbar.":
     "需要時按 {keys}。它也在系統匣和工作列中。",
   "Open it from the tray whenever you need it.": "需要時從系統匣開啟。",
   "Open it from the menu bar whenever you need it.": "需要時從選單列開啟。",
-  "Start using Paraglide": "開始使用 Paraglide",
+  "Start using {name}": "開始使用 {name}",
   "Voice couldn’t start. You can skip this and type, then try again later.":
     "無法啟動語音。你可以略過並打字，稍後再試。",
   "Heard {words}. Now try {phrase}.": "聽到了{words}。現在試試{phrase}。",
