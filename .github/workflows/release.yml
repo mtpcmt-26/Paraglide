@@ -53,7 +53,8 @@ jobs:
         shell: bash
         run: |
           version=$(node -p "JSON.parse(require('fs').readFileSync('node_modules/koffi/package.json','utf8')).optionalDependencies['@koromix/koffi-darwin-x64']")
-          npm install --prefix .koffi --no-save "@koromix/koffi-darwin-x64@$version"
+          # --force: the arm64 runner must accept the x64 binding it is packaging for.
+          npm install --prefix .koffi --no-save --force "@koromix/koffi-darwin-x64@$version"
           cp -R .koffi/node_modules/@koromix/koffi-darwin-x64 node_modules/@koromix/
       - name: Package the installers
         run: npx electron-builder --publish never ${{ runner.os == 'macOS' && '--mac --x64 --arm64' || '' }}
