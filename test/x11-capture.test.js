@@ -8,9 +8,9 @@ test("screen sample refuses a regular X11 display or an unrelated X server", () 
     DISPLAY: ":104",
     XAUTHORITY: "/tmp/xvfb-run.demo/Xauthority",
     GITHUB_ACTIONS: "true",
-    GITHUB_REPOSITORY: "saadkamal/opensky",
+    GITHUB_REPOSITORY: "mtpcmt-26/Paraglide",
     RUNNER_ENVIRONMENT: "github-hosted",
-    OPENSKY_LINUX_SOURCE: "saadkamal/opensky",
+    OPENSKY_LINUX_SOURCE: "mtpcmt-26/Paraglide",
   };
   const fs = {
     readlinkSync: () => "/usr/bin/Xvfb",
