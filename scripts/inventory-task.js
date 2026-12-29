@@ -4,6 +4,8 @@ const assert = require("node:assert/strict");
 const { nativeImage } = require("electron");
 const { patchMatches } = require("../app/controls/review");
 const LocalVision = require("../app/local-vision");
+const { shrink } = LocalVision;
+const { vision } = require("../app/paraglide");
 const { desktop } = require("./desktop-bench");
 
 // Include both possible calculator results so a stale read is observable.
@@ -94,9 +96,11 @@ async function inventoryTask(contents) {
     (await debug.sendCommand("Page.captureScreenshot")).data;
   const reference = new Map();
   let area;
-  const pixels = (image) =>
+  // The wire format carries bare base64, so sniff the encoding instead of
+  // guessing a MIME type for createFromDataURL.
+  const pixels = (base64) =>
     nativeImage
-      .createFromDataURL(image)
+      .createFromBuffer(Buffer.from(base64, "base64"))
       .crop(area)
       .toBitmap()
       .toString("base64");
@@ -163,9 +167,7 @@ async function inventoryTask(contents) {
         const { images, content } = JSON.parse(body).messages.at(-1);
         assert.equal(images.length, 1);
         assert.ok(!content.includes("boxes of"));
-        const line = reference.get(
-          pixels("data:image/png;base64," + images[0]),
-        );
+        const line = reference.get(pixels(images[0]));
         assert.ok(line, "Unknown inventory line after " + JSON.stringify(seen));
         const turn = seen.push(line);
         const steps = [];
@@ -225,9 +227,12 @@ async function inventoryTask(contents) {
   debug.attach("1.3");
   try {
     await reset();
+    // The model receives each frame after shrink() re-encodes it as JPEG,
+    // so the reference keys must survive the same lossy step.
     for (const i of lines.keys()) {
       area = await evaluate("inventory.reference(" + i + ")");
-      reference.set(pixels(await frame()), lines[i]);
+      const shot = shrink(await frame(), vision.imageEdge, vision.imageQuality);
+      reference.set(pixels(shot.split(",")[1]), lines[i]);
     }
     assert.equal(reference.size, lines.length);
     await exercise("complete", ["two", "calc", "type"]);

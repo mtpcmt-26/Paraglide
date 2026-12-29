@@ -639,7 +639,7 @@ app
       const entry = require("node:path").join(
         xdg,
         "autostart",
-        "opensky.desktop",
+        "paraglide.desktop",
       );
       await run(row("Open at login") + ".click()");
       await check("prefs.startAtLogin === true");

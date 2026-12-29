@@ -161,7 +161,7 @@ jobs:
         shell: bash
         run: |
           case "$RUNNER_OS" in
-            macOS) folder=(dist/mac*/Opensky.app/Contents/Resources/whisper) ;;
+            macOS) folder=(dist/mac*/Paraglide.app/Contents/Resources/whisper) ;;
             Windows) folder=(dist/win-unpacked/resources/whisper) ;;
             Linux) folder=(vendor/whisper/linux-*) ;;
           esac
