@@ -116,7 +116,11 @@ try {
   Remove-Item -LiteralPath $nested
   foreach ($name in $native, 'dxcompiler.dll', 'vk_swiftshader.dll') {
     $component = Join-Path $fixture $name
-    foreach ($kind in 'Unsigned', 'Untimed', 'Vendor') {
+    # Unsigned components pass verification; a certificate only appears when
+    # one is configured. See docs/signing.md.
+    Set-Content -LiteralPath $component -Value 'Unsigned'
+    & $verify -Path $fixture
+    foreach ($kind in 'Untimed', 'Vendor') {
       Set-Content -LiteralPath $component -Value $kind
       Expect-Failure ('Monstar Lab.*' + [regex]::Escape((Split-Path $name -Leaf)))
     }
