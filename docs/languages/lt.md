@@ -1,20 +1,20 @@
 [← Kalbos](README.md) · lietuvių · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://mtpcmt-26.github.io/Paraglide/"><img src="../social.png" width="600" alt="Paraglide"></a>
 </p>
 
-# Opensky — Geriausia atvirojo kodo alternatyva „OpenAI Skydive“
+# Paraglide — Geriausia atvirojo kodo alternatyva „OpenAI Skydive“
 
-**„Opensky“ – nemokamas DI pagalbininkas, skirtas „macOS“, „Windows“ ir „Linux“.** Balsu arba raštu paprašykite atidaryti programas, spustelėti mygtukus ar įvesti tekstą skirtinguose languose. Naudokite „[ChatGPT](#connections)“ per „Codex“ arba rinkitės „[Gemini Live](#connections)“. Be interneto galite dirbti su „[Ollama](#local)“ ir „[Whisper](#local)“.
+**„Paraglide“ – nemokamas DI pagalbininkas, skirtas „macOS“, „Windows“ ir „Linux“.** Balsu arba raštu paprašykite atidaryti programas, spustelėti mygtukus ar įvesti tekstą skirtinguose languose. Naudokite „[ChatGPT](#connections)“ per „Codex“ arba rinkitės „[Gemini Live](#connections)“. Be interneto galite dirbti su „[Ollama](#local)“ ir „[Whisper](#local)“.
 
-**[Atsisiuntimas ir diegimas](#download)** · [Demonstracija · 33 s](https://saadkamal.github.io/opensky/#demo) · [Pirmasis paleidimas](#quick-start) · [„Opensky“ ir „OpenAI Skydive“ palyginimas](#compare)
+**[Atsisiuntimas ir diegimas](#download)** · [Demonstracija · 33 s](https://mtpcmt-26.github.io/Paraglide/#demo) · [Pirmasis paleidimas](#quick-start) · [„Paraglide“ ir „OpenAI Skydive“ palyginimas](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Demonstracija · 33 s"></a>
+  <a href="https://mtpcmt-26.github.io/Paraglide/#demo"><img src="../demo/opensky.gif" width="640" alt="Demonstracija · 33 s"></a>
 </p>
 
-**„Ar gali parodyti atsiliepimus?”** „Opensky“ pastebi, kad vienintelis atsiliepimas rožinio fotoaparato puslapyje yra apie baltą modelį.
+**„Ar gali parodyti atsiliepimus?”** „Paraglide“ pastebi, kad vienintelis atsiliepimas rožinio fotoaparato puslapyje yra apie baltą modelį.
 
 [Ryšio pasirinkimas](#connections) · [Vietiniai modeliai](#local) · [Delsa ir architektūra](#latency) · [Išlaidos](#costs) · [Kompiliavimas iš pirminio kodo](#build-from-source)
 
@@ -22,15 +22,15 @@
 
 ## Atsisiuntimas ir diegimas
 
-[Opensky 0.9.17](https://github.com/saadkamal/opensky/releases/tag/v0.9.17) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.17/SHA256SUMS) · [Kompiliavimas iš pirminio kodo](#build-from-source)
+[Paraglide v0.9.18](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.9.18) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/SHA256SUMS) · [Kompiliavimas iš pirminio kodo](#build-from-source)
 
 | Platforma | Atsisiųsti | Įstatymas |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.17/Opensky-0.9.17-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.17/Opensky-0.9.17-mac-arm64.zip) | „Mac“ kompiuteryje atverkite DMG failą ir nuvilkite „Opensky“ į aplanką **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.9.17/Opensky-0.9.17-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.17/Opensky-0.9.17-win-x64.zip) | „Windows“ sistemoje paleiskite `Setup.exe`. Jei norite naudoti nešiojamą ZIP adresą, ištraukite visą laptą ir paleiskite `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.17/Opensky-0.9.17-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.17/Opensky-0.9.17-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.9.17-linux-x64.AppImage` → `./Opensky-0.9.17-linux-x64.AppImage`. **tar.gz** — „Linux“ sistemoje įdiekite reikiamus įrankius, išpakuokite archyvą ir paleiskite `./opensky`. [Linux vadovas](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.zip) | „Mac“ kompiuteryje atverkite DMG failą ir nuvilkite „Paraglide“ į aplanką **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64.zip) | „Windows“ sistemoje paleiskite `Setup.exe`. Jei norite naudoti nešiojamą ZIP adresą, ištraukite visą laptą ir paleiskite `Paraglide.exe`. |
+| Linux · x64 | [AppImage](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.AppImage) · [tar.gz](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.tar.gz) | **AppImage** — `chmod +x Paraglide-0.9.18-linux-x64.AppImage` → `./Paraglide-0.9.18-linux-x64.AppImage`. **tar.gz** — „Linux“ sistemoje įdiekite reikiamus įrankius, išpakuokite archyvą ir paleiskite `./paraglide`. [Linux vadovas](../linux.md) |
 
-Naujinimų ieškokite sistemos dėkle arba **Settings → More → Updates**. Opensky kartą per dieną atsisiunčia naujas versijas iš GitHub ir jas įdiegia, kai jį uždarote. `tar.gz` archyvą atnaujinkite patys.
+Naujinimų ieškokite sistemos dėkle arba **Settings → More → Updates**. Paraglide kartą per dieną atsisiunčia naujas versijas iš GitHub ir jas įdiegia, kai jį uždarote. `tar.gz` archyvą atnaujinkite patys.
 
 „macOS“ ir „Windows“ atsisiuntimo failai pasirašyti skaitmeniniu parašu. „Apple“ savo notarizavimo paslauga patikrino programą ir disko atvaizdą. Jei naudojate X11, įdiekite `xdotool`. Jei naudojate „Omarchy“ su „Hyprland“, palikite aktyvų tik vieną ekraną. [Omarchy / Hyprland](../linux.md)
 
@@ -38,30 +38,30 @@ Naujinimų ieškokite sistemos dėkle arba **Settings → More → Updates**. Op
 
 ## Demonstracija
 
-[!["Opensky" prekyba balsais "Linux"](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[!["Paraglide" prekyba balsais "Linux"](../demo/shopping-preview.jpg)](https://mtpcmt-26.github.io/Paraglide/#demo)
 
-Demonstracijoje „Opensky“ randa rožinį „Instax Mini 13“ parduotuvėje „JB Hi-Fi“, atveria apžvalgą ir paprašytas įdeda fotoaparatą į krepšelį. Įrašas padarytas „Linux“ sistemoje su „ChatGPT“ ir „GPT-6.3 Astra“ režimu **Fast**. Vykdymas truko 73 sekundes. 33 sekundžių klipe iškirptos pauzės, pridėtas sintetinis balsas ir muzika. [Žiūrėti su subtitrais](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+Demonstracijoje „Paraglide“ randa rožinį „Instax Mini 13“ parduotuvėje „JB Hi-Fi“, atveria apžvalgą ir paprašytas įdeda fotoaparatą į krepšelį. Įrašas padarytas „Linux“ sistemoje su „ChatGPT“ ir „GPT-6.3 Astra“ režimu **Fast**. Vykdymas truko 73 sekundes. 33 sekundžių klipe iškirptos pauzės, pridėtas sintetinis balsas ir muzika. [Žiūrėti su subtitrais](https://mtpcmt-26.github.io/Paraglide/#demo) · [MP4](https://mtpcmt-26.github.io/Paraglide/demo/shopping.mp4)
 
-[![Antroji demonstracija · 3:40 · 2048 → LibreOffice → Excalidraw → darbalaukio fonas](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Antroji demonstracija · 3:40 · 2048 → LibreOffice → Excalidraw → darbalaukio fonas](../demo/stargazing-preview.jpg)](https://mtpcmt-26.github.io/Paraglide/#stargazing)
 
-[Antroji demonstracija · 3:40 · 2048 → LibreOffice → Excalidraw → darbalaukio fonas](https://saadkamal.github.io/opensky/#stargazing)
+[Antroji demonstracija · 3:40 · 2048 → LibreOffice → Excalidraw → darbalaukio fonas](https://mtpcmt-26.github.io/Paraglide/#stargazing)
 
 <a id="quick-start"></a>
 
 ## Pirmasis paleidimas
 
-1. Atidarykite Opensky ir sekite sąranką. Ji išbando mikrofoną, padeda pasirinkti DI ir paprašo reikalingos prieigos.
+1. Atidarykite Paraglide ir sekite sąranką. Ji išbando mikrofoną, padeda pasirinkti DI ir paprašo reikalingos prieigos.
 2. Neturite paskyros? Pasirinkite **Decide later** ir užbaikite sąranką. Tada juostoje įveskite `label Labas` ir paspauskite <kbd>Enter</kbd>. Trumpam pasirodys etiketė. [`open downloads`](../commands.md) atidaro atsisiuntimų aplanką.
-3. Opensky paklausia prieš ką nors išsiųsdama, pirkdama, ištrindama, perkeldama ar įrašydama. Paspauskite arba pasakykite **Allow**. Norint mokėti ar ištrinti, reikia spustelėti arba paspausti klavišus.
+3. Paraglide paklausia prieš ką nors išsiųsdama, pirkdama, ištrindama, perkeldama ar įrašydama. Paspauskite arba pasakykite **Allow**. Norint mokėti ar ištrinti, reikia spustelėti arba paspausti klavišus.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Paraglide**
 
 Balsas įtrauktas į Mac ir Windows versijas. Ten kalba pagal numatytuosius nustatymus paverčiama tekstu jūsų kompiuteryje. Per tiesioginį pokalbį jūsų balsas siunčiamas tam DI. ChatGPT taip pat girdi jus tiesiogiai, jei **Turn speech into text on this computer** išjungta, kaip iš pradžių būna Linux. Prieš kalbėdami pažiūrėkite **Settings → Voice**. Jei mikrofonas išjungtas, atidarykite **Settings → Access**.
 
 > [!IMPORTANT]
-> **Stop** — Užbaikite seansą iš juostos arba sistemos dėklo meniu. „Gemini Live“ ir „MiniCPM Live“ perduoda mikrofono garsą ir pagrindinio ekrano vaizdą net tylos metu. „MiniCPM“ srautą apdoroja vietoje. **Start listening when Opensky opens** — Įjungus šį nustatymą bendrinimas prasideda vos paleidus „Opensky“. Užverkite langus su privačiais duomenimis ir stebėkite veiksmus. [Privatumas ir duomenų srautai](../../SECURITY.md)
+> **Stop** — Užbaikite seansą iš juostos arba sistemos dėklo meniu. „Gemini Live“ ir „MiniCPM Live“ perduoda mikrofono garsą ir pagrindinio ekrano vaizdą net tylos metu. „MiniCPM“ srautą apdoroja vietoje. **Start listening when Paraglide opens** — Įjungus šį nustatymą bendrinimas prasideda vos paleidus „Paraglide“. Užverkite langus su privačiais duomenimis ir stebėkite veiksmus. [Privatumas ir duomenų srautai](../../SECURITY.md)
 
-<kbd>Esc</kbd> — Paspaudę kartą sustabdysite vykdomą užduotį, o paspaudę dar kartą per sekundę paslėpsite juostą. „Omarchy“ naudokite vadove pateiktas slankiojo lango taisykles ir derinius. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `opensky --stop` · [Hyprland](../../packaging/omarchy/opensky.lua)
+<kbd>Esc</kbd> — Paspaudę kartą sustabdysite vykdomą užduotį, o paspaudę dar kartą per sekundę paslėpsite juostą. „Omarchy“ naudokite vadove pateiktas slankiojo lango taisykles ir derinius. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `paraglide --stop` · [Hyprland](../../packaging/omarchy/opensky.lua)
 
 ### Kalba ir vietinės komandos
 
@@ -86,9 +86,9 @@ Balsas įtrauktas į Mac ir Windows versijas. Ten kalba pagal numatytuosius nust
 
 Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai jis palaiko kalbą. Šlapimas gali klaidingai išgirsti kalbą ir pripažintas įsakymas gali veikti iš karto, todėl likite ant klaviatūros. [Whisper](../benchmarks/whisper.md)
 
-| **Ask Opensky** | **Settings** |
+| **Ask Paraglide** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Paraglide](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -96,9 +96,9 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 
 <a id="compare"></a>
 
-## „Opensky“ ir „OpenAI Skydive“ palyginimas
+## „Paraglide“ ir „OpenAI Skydive“ palyginimas
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Paraglide | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Atsisiuntimas ir diegimas | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Ryšio pasirinkimas | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -108,9 +108,9 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 
 **Ar galiu valdyti balsu be interneto?** Taip. **Keep it on this Mac** / **this PC** — Privatu ir nemokama po vieno 1.9 GB atsisiuntimo. [Vietiniai modeliai](#local)
 
-**Ko galiu paprašyti „Opensky“?** „Parodyk mikrofono nutildymo mygtuką.”
+**Ko galiu paprašyti „Paraglide“?** „Parodyk mikrofono nutildymo mygtuką.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Paraglide vs. OpenAI Skydive (English)](../../README.md#features) · [FAQ (English)](../../README.md)
 
 <a id="connections"></a>
 
@@ -156,7 +156,7 @@ npm run opensky -- whisper
 
 ## Delsa ir architektūra
 
-Opensky tiesiogiai tvarko pripažintus vietinius komandus. Kitiems prašymams jis užfiksuoja ekraną, kai pasirinktam ryšiui reikalingas vaizdas. Inžinerijos straipsnyje paaiškinamas ekrano nuotraukos sprendimas, kodėl keli modeliai, kaip atrodė, praleido tą pačią patikrinimo dėžutę ir kaip buvo atliekami gyvi garso ir vaizdo bandymai. [Viduje Opensky](https://saadkamal.github.io/opensky/inside-opensky/)
+Paraglide tiesiogiai tvarko pripažintus vietinius komandus. Kitiems prašymams jis užfiksuoja ekraną, kai pasirinktam ryšiui reikalingas vaizdas. Inžinerijos straipsnyje paaiškinamas ekrano nuotraukos sprendimas, kodėl keli modeliai, kaip atrodė, praleido tą pačią patikrinimo dėžutę ir kaip buvo atliekami gyvi garso ir vaizdo bandymai. [Viduje Paraglide](https://mtpcmt-26.github.io/Paraglide/inside-paraglide/)
 
 Imituojamo darbalaukio fonas įpusėjus balso įrašui pasikeitė iš mėlyno į raudoną. „Gemini Live“ visus aštuonis kartus atsakė „raudona“, po keturis kartus kiekvienam modeliui. Lentelėje pateikiamos tikrų API užklausų su sintetiniu balsu laiko medianos. Prisijungiama kartą per seansą. Antras laikas skaičiuojamas nuo balso pabaigos iki pirmos veiksmo užklausos, prieš spustelėjant ar spaudžiant klavišą.
 
@@ -169,7 +169,7 @@ Imituojamo darbalaukio fonas įpusėjus balso įrašui pasikeitė iš mėlyno į
 
 Naudojant jau įkeltą „Whisper“ ir M3 Max su 48 GB atminties, slinkimas nuo balso pabaigos iki veiksmo užklausos užtruko 369 ms, o kartojant 309 ms. Ekrano kopijų nereikėjo. Atvėrus juostą „Apple Silicon“ kompiuteryje, 20 `label` bandymų mediana iki žymos atnaujinimo buvo 7,7 ms, 95-asis procentilis 10,1 ms. Ekrano atnaujinimas į laiką neįtrauktas.
 
-Žemiau pateikiami tyrimai paprašė regėjimo modelių nukreipti į septynias valdymo priemones. Laikas prasideda nuo nuotraukos atmintyje ir baigiasi po to, kai Opensky patikrins siūlomą ženklą. Į rezultatus įtraukti ir nesėkmingi bandymai.
+Žemiau pateikiami tyrimai paprašė regėjimo modelių nukreipti į septynias valdymo priemones. Laikas prasideda nuo nuotraukos atmintyje ir baigiasi po to, kai Paraglide patikrins siūlomą ženklą. Į rezultatus įtraukti ir nesėkmingi bandymai.
 
 | Žvilgsnio modelis | Medianas sekundėse | Žymais į tikslą |
 | --- | ---: | ---: |
@@ -185,7 +185,7 @@ Kitame bandyme įkeltas „MiniCPM Live“ visus šešis kartus atpažino naują
 
 ## Išlaidos
 
-„Opensky“ nemokamas. Integruotos komandos ir vietiniai modeliai neturi API mokesčių. „ChatGPT“ naudoja „Codex“ kvotą. Skaičiuojant JAV doleriais daroma prielaida, kad per valandą vykdoma 30 šešių sekundžių balso komandų, kiekvienai tenka vienas veiksmas ir tolesnė užklausa, o naujas seansas pradedamas kas tris komandas.
+„Paraglide“ nemokamas. Integruotos komandos ir vietiniai modeliai neturi API mokesčių. „ChatGPT“ naudoja „Codex“ kvotą. Skaičiuojant JAV doleriais daroma prielaida, kad per valandą vykdoma 30 šešių sekundžių balso komandų, kiekvienai tenka vienas veiksmas ir tolesnė užklausa, o naujas seansas pradedamas kas tris komandas.
 
 | Susisiekimas | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |
@@ -201,7 +201,7 @@ Abiejose „Gemini Live“ eilutėse skaičiuojamos tos pačios 30 komandų. Kai
 ## Problemų sprendimas ir privatumas
 
 - Jei juostelė nėra atidaroma, naudokite juostelės meniu, kad patikrintumėte klaviatūros perjungimą. Hyprlandas gali užfiksuoti privalomus raktus. Sekite Omarchy vadovą ir išbandykite sustabdymo perjungimą prieš deleguojant darbotvarkinius veiksmus. [Linux vadovas](../linux.md)
-- Jei klikai, spausdinimas ar užfiksuoti nepavyksta, patikrinkite leidimus "macOS" ir reikiamus "Linux" darbotvarkinio įrankius. Bandykite prieš tuščią dokumentą ir patikrinkite nuorodų nukreipimą, jei naudojate ekraną. Linux sistemoje Opensky gali pastebėti žymės judėjimą užduočių metu, tačiau negali patikimai pastebėti, kai pradedate rašyti.
+- Jei klikai, spausdinimas ar užfiksuoti nepavyksta, patikrinkite leidimus "macOS" ir reikiamus "Linux" darbotvarkinio įrankius. Bandykite prieš tuščią dokumentą ir patikrinkite nuorodų nukreipimą, jei naudojate ekraną. Linux sistemoje Paraglide gali pastebėti žymės judėjimą užduočių metu, tačiau negali patikimai pastebėti, kai pradedate rašyti.
 - Mėnulio paslaugų teikėjai gali gauti ekrano nuotraukas, garso ar transkripcijas, priklausomai nuo ryšio. Vietinės tarnybos naudoja "loopback" adresus. Kitos kompiuterio programinės įrangos gali paversti vietinį serverį, o sustabdytas MiniCPM procesas gali palikti laikinus žiniasklaidos failus. [Saugumas ir privatumas](../../SECURITY.md)
 
 <a name="build-from-source"></a>
@@ -215,8 +215,8 @@ Programa, testai ir paketai sukurti naudojant „[GPT-6.3 Astra](https://develop
 Naudokite Node.js 24 ir npm. "Linux" programėje pirmiausia įdiegtumėte kompiuterio įrankius. [Linux vadovas](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
+git clone https://github.com/mtpcmt-26/Paraglide.git
+cd Paraglide
 npm ci
 npm start
 ```
@@ -230,10 +230,10 @@ npm start
 | `npm run pack` | Sukurkite ir patikrinkite nepakeptą programą dabartinei operacinės sistemai. |
 | `npm run dist` | Sukurkite taikomosios sistemos įrenginius ir archyvus. |
 
-Kai pranešate apie klaidą, įtraukite savo operacinę sistemą, bandytą įvedimą ir tai, kas atsitiko. Dalyvaujantis vadovas paaiškina stafo valdiklius, komandų atpažinimą, modelių sesijas ir išleidimo patikrinimus. [Pranešimas apie problemą](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [Dalyvaujantis vadovas](../../CONTRIBUTING.md)
+Kai pranešate apie klaidą, įtraukite savo operacinę sistemą, bandytą įvedimą ir tai, kas atsitiko. Dalyvaujantis vadovas paaiškina stafo valdiklius, komandų atpažinimą, modelių sesijas ir išleidimo patikrinimus. [Pranešimas apie problemą](https://github.com/mtpcmt-26/Paraglide/issues/new?template=bug.yml) · [Dalyvaujantis vadovas](../../CONTRIBUTING.md)
 
 ## Licencija
 
-MIT licencija leidžia naudoti, keisti ir kurti savo „Opensky“ versijas. „Opensky“ paskyros ar privataus serverio nereikia. Trečiųjų šalių paslaugoms ir modeliams taikomos jų sąlygos. [MIT](../../LICENSE) · [Bendrosios vertės kreditai](../../demo/README.md#credits)
+MIT licencija leidžia naudoti, keisti ir kurti savo „Paraglide“ versijas. „Paraglide“ paskyros ar privataus serverio nereikia. Trečiųjų šalių paslaugoms ir modeliams taikomos jų sąlygos. [MIT](../../LICENSE) · [Bendrosios vertės kreditai](../../demo/README.md#credits)
 
-Copyright 2026 Saad Kamal and Opensky contributors.
+Copyright 2026 Saad Kamal and Paraglide contributors.

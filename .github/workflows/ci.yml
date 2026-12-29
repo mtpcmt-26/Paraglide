@@ -33,6 +33,14 @@ jobs:
       - name: Check package sources and install hooks before installation
         run: node scripts/check-lockfile.js
       - run: npm ci --ignore-scripts
+      - name: Restore the servers a previous run compiled
+        # The compile script stamps every flag it uses, so a stale cache only
+        # costs a rebuild, never a wrong binary.
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: vendor
+          key: vendor-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/native-build.js', 'scripts/llama.js', 'scripts/whisper.js', 'scripts/windows-helper.js', 'packaging/servers/**') }}
+          restore-keys: vendor-${{ runner.os }}-${{ runner.arch }}-
       - name: Check dependency tree, advisories and registry signatures
         # Windows locks the shared npm cache when several versions of a
         # package fetch their signatures at once. Isolate the audit cache.
@@ -68,7 +76,7 @@ jobs:
         if: >-
           runner.os == 'Windows' && runner.arch == 'X64' &&
           runner.environment == 'github-hosted' &&
-          github.repository == 'saadkamal/opensky' &&
+          github.repository == 'mtpcmt-26/Paraglide' &&
           ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
            (github.event_name == 'pull_request' && github.base_ref == 'main' &&
             github.event.pull_request.head.repo.full_name == github.repository &&
@@ -82,7 +90,7 @@ jobs:
       - name: Speak, click and type in the real app on a hosted desktop
         if: >-
           runner.environment == 'github-hosted' &&
-          github.repository == 'saadkamal/opensky' &&
+          github.repository == 'mtpcmt-26/Paraglide' &&
           ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
            (github.event_name == 'pull_request' && github.base_ref == 'main' &&
             github.event.pull_request.head.repo.full_name == github.repository &&
@@ -124,10 +132,16 @@ jobs:
         run: ./test/verify-windows.ps1
       - name: Package and inspect application
         run: npm run pack -- --publish never
+      - name: Build the NSIS installer to catch packaging regressions
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          npx electron-builder --win nsis --publish never
+          test -n "$(find dist -maxdepth 1 -name '*-win-x64-Setup.exe' -print -quit)"
       - name: Launch the built AppImage and archive on X11 and check GNOME relaunch
         if: >-
           runner.os == 'Linux' && runner.environment == 'github-hosted' &&
-          github.repository == 'saadkamal/opensky' &&
+          github.repository == 'mtpcmt-26/Paraglide' &&
           ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
            (github.event_name == 'pull_request' && github.base_ref == 'main' &&
             github.event.pull_request.head.repo.full_name == github.repository &&
@@ -148,12 +162,12 @@ jobs:
       - name: Compare the macOS source launch and development bundle identities
         if: >-
           runner.os == 'macOS' && runner.environment == 'github-hosted' &&
-          github.repository == 'saadkamal/opensky' &&
+          github.repository == 'mtpcmt-26/Paraglide' &&
           ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
            (github.event_name == 'pull_request' && github.base_ref == 'main' &&
             github.event.pull_request.head.repo.full_name == github.repository &&
             contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
-        run: node scripts/check-mac-launch.js dist/mac*/Opensky.app
+        run: node scripts/check-mac-launch.js dist/mac*/Paraglide.app
       - name: Build a local speech server for the Linux tests
         if: runner.os == 'Linux'
         run: npm run whisper -- --test-linux
@@ -161,7 +175,7 @@ jobs:
         shell: bash
         run: |
           case "$RUNNER_OS" in
-            macOS) folder=(dist/mac*/Opensky.app/Contents/Resources/whisper) ;;
+            macOS) folder=(dist/mac*/Paraglide.app/Contents/Resources/whisper) ;;
             Windows) folder=(dist/win-unpacked/resources/whisper) ;;
             Linux) folder=(vendor/whisper/linux-*) ;;
           esac
@@ -176,7 +190,7 @@ jobs:
   two-screens:
     name: Two screens · ubuntu-24.04
     if: >-
-      github.repository == 'saadkamal/opensky' &&
+      github.repository == 'mtpcmt-26/Paraglide' &&
       ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
        (github.event_name == 'pull_request' && github.base_ref == 'main' &&
         github.event.pull_request.head.repo.full_name == github.repository &&

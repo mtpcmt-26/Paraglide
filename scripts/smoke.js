@@ -294,7 +294,7 @@ app
       assert.equal(art.getSize().width, 1024);
       assert(
         dockImage?.toBitmap().equals(art.toBitmap()),
-        "Expected Opensky's app artwork in the Dock",
+        "Expected Paraglide's app artwork in the Dock",
       );
       await run('sky.invoke("set", "show", "bar")');
       await until(() => !app.dock.isVisible(), "menu bar only");
@@ -639,7 +639,7 @@ app
       const entry = require("node:path").join(
         xdg,
         "autostart",
-        "opensky.desktop",
+        "paraglide.desktop",
       );
       await run(row("Open at login") + ".click()");
       await check("prefs.startAtLogin === true");
@@ -946,7 +946,7 @@ app
       check(
         `$("sheet").dataset.kind === "notice" && $("sheet").innerText.includes(${JSON.stringify(text)})`,
       );
-    // Opensky says that it updates itself before it asks GitHub anything. The
+    // Paraglide says that it updates itself before it asks GitHub anything. The
     // message never covers Settings or what someone is typing.
     {
       const shown = `!$("sheet").hidden && $("sheet").dataset.kind === "offer"`;
@@ -1149,7 +1149,7 @@ app
         Math.hypot(...offset) < 74,
         "Pointer started too far from its target: " + offset,
       );
-    // Opensky's own pointer: one at a time, with its tip on the exact place.
+    // Paraglide's own pointer: one at a time, with its tip on the exact place.
     overlay.webContents.send("mark", { action: "pointer", x: 100, y: 100 });
     overlay.webContents.send("mark", { action: "pointer", x: 500, y: 400 });
     overlay.webContents.send("mark", { action: "tap" });
@@ -1613,28 +1613,30 @@ app
         await check('mode === "working" && !$("stop").hidden');
         if (takeover) {
           bar.focus();
-          // A click carries the right to take the keyboard; a background
-          // program's focus() can lose it to the window in front, the taskbar
-          // for instance. Lend this thread to that window's thread so the
-          // request goes through on a real desktop as it does on CI.
-          const ffi = require("koffi");
-          const user = ffi.load("user32.dll");
-          const pid = Buffer.alloc(4);
-          const front = user.func("void *GetForegroundWindow()")();
-          const thread = user.func(
-            "uint32_t GetWindowThreadProcessId(void *, void *)",
-          )(front, pid);
-          const mine = ffi
-            .load("kernel32.dll")
-            .func("uint32_t GetCurrentThreadId()")();
-          const attach = user.func(
-            "bool AttachThreadInput(uint32_t, uint32_t, bool)",
-          );
-          attach(mine, thread, true);
-          user.func("int SetForegroundWindow(void *)")(
-            bar.getNativeWindowHandle().readBigUInt64LE(),
-          );
-          attach(mine, thread, false);
+          if (process.platform === "win32") {
+            // A click carries the right to take the keyboard; a background
+            // program's focus() can lose it to the window in front, the taskbar
+            // for instance. Lend this thread to that window's thread so the
+            // request goes through on a real desktop as it does on CI.
+            const ffi = require("koffi");
+            const user = ffi.load("user32.dll");
+            const pid = Buffer.alloc(4);
+            const front = user.func("void *GetForegroundWindow()")();
+            const thread = user.func(
+              "uint32_t GetWindowThreadProcessId(void *, void *)",
+            )(front, pid);
+            const mine = ffi
+              .load("kernel32.dll")
+              .func("uint32_t GetCurrentThreadId()")();
+            const attach = user.func(
+              "bool AttachThreadInput(uint32_t, uint32_t, bool)",
+            );
+            attach(mine, thread, true);
+            user.func("int SetForegroundWindow(void *)")(
+              bar.getNativeWindowHandle().readBigUInt64LE(),
+            );
+            attach(mine, thread, false);
+          }
           await until(() => bar.isFocused(), "a click on the bar");
         }
         turn.answer.resolve();
@@ -1965,7 +1967,7 @@ app
       entries({ tr: (text) => text, keys: [], settings: true }).at(-1).id,
       "quit",
     );
-    // Every window has to close first. One that refuses keeps Opensky running.
+    // Every window has to close first. One that refuses keeps Paraglide running.
     const quitting = new Promise((resolve) =>
       app.once("will-quit", (event) => {
         event.preventDefault();

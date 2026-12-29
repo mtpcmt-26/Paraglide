@@ -6,10 +6,6 @@ Paraglide is a calm desktop butler for Windows, macOS and Linux. Talk or type; i
 
 > Paraglide is a de-personalized fork of [Opensky](https://github.com/saadkamal/opensky) by Saad Kamal (MIT — see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md)). No personal data ships in this fork: a fresh copy knows nothing about anyone.
 
-## Demo
-
-> Placeholder — a Paraglide recording is coming. In the meantime, the demo videos in the repo: [shopping by voice](docs/demo/shopping.mp4) · [stargazing](docs/demo/stargazing.mp4) · [local model only](docs/demo/local.mp4).
-
 ## Download
 
 Grab the installer for your system from [Releases](https://github.com/mtpcmt-26/Paraglide/releases/latest):
@@ -18,9 +14,12 @@ To build from source, look below.
 | System | File | Notes |
 | --- | --- | --- |
 | Windows | `Paraglide-<version>-win-x64-Setup.exe` | One-click, per-user install. Unsigned, so SmartScreen may ask once: “More info” → “Run anyway”. |
+| Windows (ARM) | `Paraglide-<version>-win-arm64-Setup.exe` | For Snapdragon laptops. The same one-click install. |
 | macOS (Apple silicon) | `Paraglide-<version>-mac-arm64.dmg` | Unsigned: right-click → **Open** the first time. |
 | macOS (Intel) | `Paraglide-<version>-mac-x64.dmg` | Unsigned: right-click → **Open** the first time. |
 | Linux | `Paraglide-<version>-linux-x64.AppImage` | Or the portable `.tar.gz`. |
+
+The installers ship unsigned, so the first launch asks. On Windows: **“More info” → “Run anyway”**. On macOS: **right-click → Open**, or run `xattr -dr com.apple.quarantine /Applications/Paraglide.app` once. To ship signed installers instead — a code certificate, Apple notarization or Azure Trusted Signing — see [docs/signing.md](docs/signing.md). Every release also carries a `SHA256SUMS` file to check downloads.
 
 Updates are built in: Paraglide asks once, then checks these releases once a day — approve and it keeps itself current.
 

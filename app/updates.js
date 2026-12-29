@@ -71,6 +71,17 @@ function findUpdate(releases, current, platform, arch) {
 }
 
 function verifyManifest(info, target) {
+  // One manifest can list installers for both processors of a platform, and
+  // each Mac zip sits beside a dmg. The machine picks its own entry, so an
+  // entry that differs only in processor or archive type is acceptable.
+  const sibling = new RegExp(
+    "^" +
+      target.file
+        .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+        .replace(/-(x64|arm64)/, "-(x64|arm64)")
+        .replace(/\.zip$/, "\\.(zip|dmg)") +
+      "$",
+  );
   if (
     info?.version !== target.version ||
     !Array.isArray(info.files) ||
@@ -78,7 +89,7 @@ function verifyManifest(info, target) {
     info.files.some(
       (f) =>
         !f ||
-        ![target.file, target.file.replace(/\.zip$/, ".dmg")].includes(f.url) ||
+        !sibling.test(f.url) ||
         typeof f.sha512 !== "string" ||
         !/^[a-zA-Z0-9+/]{86}==$/.test(f.sha512),
     )
