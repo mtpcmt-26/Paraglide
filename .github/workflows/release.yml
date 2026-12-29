@@ -52,7 +52,7 @@ jobs:
         if: runner.os == 'macOS'
         shell: bash
         run: |
-          version=$(node -p "require('koffi/package.json').optionalDependencies['@koromix/koffi-darwin-x64']")
+          version=$(node -p "JSON.parse(require('fs').readFileSync('node_modules/koffi/package.json','utf8')).optionalDependencies['@koromix/koffi-darwin-x64']")
           npm install --prefix .koffi --no-save "@koromix/koffi-darwin-x64@$version"
           cp -R .koffi/node_modules/@koromix/koffi-darwin-x64 node_modules/@koromix/
       - name: Package the installers

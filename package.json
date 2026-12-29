@@ -178,7 +178,7 @@
     ],
     "compression": "normal",
     "toolsets": {
-      "nsis": "1.2.1"
+      "nsis": "0.0.0"
     },
     "nsis": {
       "oneClick": true,
