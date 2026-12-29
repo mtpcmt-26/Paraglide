@@ -1613,28 +1613,30 @@ app
         await check('mode === "working" && !$("stop").hidden');
         if (takeover) {
           bar.focus();
-          // A click carries the right to take the keyboard; a background
-          // program's focus() can lose it to the window in front, the taskbar
-          // for instance. Lend this thread to that window's thread so the
-          // request goes through on a real desktop as it does on CI.
-          const ffi = require("koffi");
-          const user = ffi.load("user32.dll");
-          const pid = Buffer.alloc(4);
-          const front = user.func("void *GetForegroundWindow()")();
-          const thread = user.func(
-            "uint32_t GetWindowThreadProcessId(void *, void *)",
-          )(front, pid);
-          const mine = ffi
-            .load("kernel32.dll")
-            .func("uint32_t GetCurrentThreadId()")();
-          const attach = user.func(
-            "bool AttachThreadInput(uint32_t, uint32_t, bool)",
-          );
-          attach(mine, thread, true);
-          user.func("int SetForegroundWindow(void *)")(
-            bar.getNativeWindowHandle().readBigUInt64LE(),
-          );
-          attach(mine, thread, false);
+          if (process.platform === "win32") {
+            // A click carries the right to take the keyboard; a background
+            // program's focus() can lose it to the window in front, the taskbar
+            // for instance. Lend this thread to that window's thread so the
+            // request goes through on a real desktop as it does on CI.
+            const ffi = require("koffi");
+            const user = ffi.load("user32.dll");
+            const pid = Buffer.alloc(4);
+            const front = user.func("void *GetForegroundWindow()")();
+            const thread = user.func(
+              "uint32_t GetWindowThreadProcessId(void *, void *)",
+            )(front, pid);
+            const mine = ffi
+              .load("kernel32.dll")
+              .func("uint32_t GetCurrentThreadId()")();
+            const attach = user.func(
+              "bool AttachThreadInput(uint32_t, uint32_t, bool)",
+            );
+            attach(mine, thread, true);
+            user.func("int SetForegroundWindow(void *)")(
+              bar.getNativeWindowHandle().readBigUInt64LE(),
+            );
+            attach(mine, thread, false);
+          }
           await until(() => bar.isFocused(), "a click on the bar");
         }
         turn.answer.resolve();
