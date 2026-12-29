@@ -70,7 +70,11 @@ jobs:
             done
           fi
           for file in "$prefix.zip" "$prefix.dmg"; do
-            grep -F "  $file" SHA256SUMS | shasum -a 256 -c -
+            # Full-line match: a plain name grep also catches the .zip.blockmap
+            # line, which is not downloaded here.
+            shasum -a 256 "$file" |
+              grep -qF -f - SHA256SUMS ||
+              { echo "SHA-256 mismatch for $file" >&2; exit 1; }
           done
           # Unsigned dmg has no signature or ticket to verify; see docs/signing.md.
           if [[ "$CHECK_RELEASE" == true && "$RUNNER_ENVIRONMENT" == github-hosted ]]; then
