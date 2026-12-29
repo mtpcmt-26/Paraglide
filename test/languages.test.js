@@ -241,14 +241,14 @@ test("README animations and play previews link to their own players", () => {
     const page = readFileSync(join(root, file), "utf8");
     assert.match(
       page,
-      /href="https:\/\/saadkamal\.github\.io\/opensky\/#demo"><img src="(?:docs|\.\.)\/demo\/opensky\.gif"/,
+      /href="https:\/\/mtpcmt-26\.github\.io\/Paraglide\/#demo"><img src="(?:docs|\.\.)\/demo\/opensky\.gif"/,
       file,
     );
     for (const [demo, anchor] of [
       ["shopping", "demo"],
       ["stargazing", "stargazing"],
     ]) {
-      const link = `/demo/${demo}-preview.jpg)](https://saadkamal.github.io/opensky/#${anchor})`;
+      const link = `/demo/${demo}-preview.jpg)](https://mtpcmt-26.github.io/Paraglide/#${anchor})`;
       assert.ok(page.includes(link), file + " → " + demo);
     }
   }
@@ -258,7 +258,7 @@ test("translated READMEs keep installation, provider and support details current
   const downloads = (page) =>
     new Set(
       page.match(
-        /https:\/\/github\.com\/saadkamal\/opensky\/releases\/download\/[^)\s"]+/g,
+        /https:\/\/github\.com\/mtpcmt-26\/Paraglide\/releases\/download\/[^)\s"]+/g,
       ),
     );
   // The root README no longer lists release downloads, so the guides themselves
