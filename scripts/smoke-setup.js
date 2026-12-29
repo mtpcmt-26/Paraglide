@@ -33,7 +33,7 @@ module.exports = async function checkSetup({
   );
   await title("Glide through your computer");
   assert(await run("document.body.scrollWidth <= innerWidth"));
-  // Opening Opensky again leads back here, not to a bar that can't do much.
+  // Opening Paraglide again leads back here, not to a bar that can't do much.
   app.emit("second-instance", {}, ["opensky"], "", { waylandOnly: false });
   assert(win.isVisible() && !bar.isVisible());
 

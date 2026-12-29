@@ -1,20 +1,20 @@
 [← Тілдер](README.md) · Қазақ тілі · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://mtpcmt-26.github.io/Paraglide/"><img src="../social.png" width="600" alt="Paraglide"></a>
 </p>
 
-# Opensky — OpenAI Skydive қолданбасының ең үздік ашық кодты баламасы
+# Paraglide — OpenAI Skydive қолданбасының ең үздік ашық кодты баламасы
 
-**Opensky — macOS, Windows және Linux жүйелеріне арналған тегін жасанды интеллект көмекшісі.** Қолданбаларды ашу, әртүрлі терезелерде батырмаларды басу және мәтін теру үшін дауыспен не жазбаша пәрмен беріңіз. [ChatGPT](#connections) қызметін Codex арқылы қолданыңыз немесе [Gemini Live](#connections) таңдаңыз. Интернетсіз жұмыс істеу үшін [Ollama](#local) мен [Whisper](#local) пайдаланыңыз.
+**Paraglide — macOS, Windows және Linux жүйелеріне арналған тегін жасанды интеллект көмекшісі.** Қолданбаларды ашу, әртүрлі терезелерде батырмаларды басу және мәтін теру үшін дауыспен не жазбаша пәрмен беріңіз. [ChatGPT](#connections) қызметін Codex арқылы қолданыңыз немесе [Gemini Live](#connections) таңдаңыз. Интернетсіз жұмыс істеу үшін [Ollama](#local) мен [Whisper](#local) пайдаланыңыз.
 
-**[Жүктеп алу](#download)** · [Дауыспен сатып алу · 33 s](https://saadkamal.github.io/opensky/#demo) · [Жылдам бастау](#quick-start) · [Opensky мен OpenAI Skydive салыстыру](#compare)
+**[Жүктеп алу](#download)** · [Дауыспен сатып алу · 33 s](https://mtpcmt-26.github.io/Paraglide/#demo) · [Жылдам бастау](#quick-start) · [Paraglide мен OpenAI Skydive салыстыру](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Дауыспен сатып алу · 33 s"></a>
+  <a href="https://mtpcmt-26.github.io/Paraglide/#demo"><img src="../demo/opensky.gif" width="640" alt="Дауыспен сатып алу · 33 s"></a>
 </p>
 
-**«Пікірлерді көрсете аласың ба?»** Opensky қызғылт камераның бетіндегі жалғыз пікірдің ақ түсті үлгіге қатысты екенін байқайды.
+**«Пікірлерді көрсете аласың ба?»** Paraglide қызғылт камераның бетіндегі жалғыз пікірдің ақ түсті үлгіге қатысты екенін байқайды.
 
 [Қосылым мен модельді таңдау](#connections) · [Жергілікті іске қосу](#local) · [Жауап беру жылдамдығы](#latency) · [Құны](#costs) · [Бастапқы кодтан жинау](#build-from-source)
 
@@ -22,15 +22,15 @@
 
 ## Жүктеп алу
 
-[Opensky 0.9.17](https://github.com/saadkamal/opensky/releases/tag/v0.9.17) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.17/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Paraglide v0.9.18](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.9.18) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
-Жаңартуларды жүйелік тақтадан немесе **Settings → More → Updates** бөлімінен іздеңіз. Opensky күніне бір рет GitHub-тан жаңа нұсқаларды жүктеп алады және оны жапқанда орнатады. `tar.gz` мұрағатын өзіңіз жаңартасыз.
+Жаңартуларды жүйелік тақтадан немесе **Settings → More → Updates** бөлімінен іздеңіз. Paraglide күніне бір рет GitHub-тан жаңа нұсқаларды жүктеп алады және оны жапқанда орнатады. `tar.gz` мұрағатын өзіңіз жаңартасыз.
 
 | OS | Жүктеп алу | Орнату |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.17 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.17/Opensky-0.9.17-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.17/Opensky-0.9.17-mac-arm64.zip) | DMG файлын ашып, Opensky қолданбасын **Applications** бумасына сүйреңіз. |
-| Windows · x64 · 0.9.17 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.9.17/Opensky-0.9.17-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.17/Opensky-0.9.17-win-x64.zip) | Орнатқышты іске қосыңыз. ZIP қолдансаңыз, буманы түгел ашып, `Opensky.exe` файлын іске қосыңыз. |
-| Linux · x64 · 0.9.17 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.17/Opensky-0.9.17-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.17/Opensky-0.9.17-linux-x64.tar.gz) | AppImage үшін `chmod +x Opensky-0.9.17-linux-x64.AppImage && ./Opensky-0.9.17-linux-x64.AppImage`. **tar.gz** · [Жұмыс үстелі құралдарын](../linux.md) орнатып, архивті ашыңыз да `./opensky` іске қосыңыз. |
+| macOS · Apple Silicon · v0.9.18 | [DMG](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.zip) | DMG файлын ашып, Paraglide қолданбасын **Applications** бумасына сүйреңіз. |
+| Windows · x64 · v0.9.18 | [Setup EXE](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64.zip) | Орнатқышты іске қосыңыз. ZIP қолдансаңыз, буманы түгел ашып, `Paraglide.exe` файлын іске қосыңыз. |
+| Linux · x64 · v0.9.18 | [AppImage](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.AppImage) · [tar.gz](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.tar.gz) | AppImage үшін `chmod +x Paraglide-0.9.18-linux-x64.AppImage && ./Paraglide-0.9.18-linux-x64.AppImage`. **tar.gz** · [Жұмыс үстелі құралдарын](../linux.md) орнатып, архивті ашыңыз да `./paraglide` іске қосыңыз. |
 
 Mac пен Windows файлдарына цифрлық қолтаңба қойылған. Apple Mac қолданбасы мен диск кескінін нотариаттық тексеруден өткізген. Omarchy / Hyprland жүйесінде бір ғана дисплейді белсенді қалдырыңыз. X11 үшін `xdotool` керек.
 
@@ -38,30 +38,30 @@ Mac пен Windows файлдарына цифрлық қолтаңба қойы
 
 ## Дауыспен сатып алу
 
-Opensky-ден JB Hi-Fi сайтынан қызғылт Instax Mini 13 іздеуді, пікірлерді ашуды және камераны себетке салуды сұрадым. Сеанс сол жерде аяқталды. Субтитрі бар бейне 33 секунд. Linux жүйесінде ChatGPT пен GPT-6.3 Astra **Fast** арқылы орындалған әрекет 73 секундқа созылды. Бейнеде үзілістерді қысқартып, синтезделген дауыс пен музыка қостым. [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+Paraglide-ден JB Hi-Fi сайтынан қызғылт Instax Mini 13 іздеуді, пікірлерді ашуды және камераны себетке салуды сұрадым. Сеанс сол жерде аяқталды. Субтитрі бар бейне 33 секунд. Linux жүйесінде ChatGPT пен GPT-6.3 Astra **Fast** арқылы орындалған әрекет 73 секундқа созылды. Бейнеде үзілістерді қысқартып, синтезделген дауыс пен музыка қостым. [MP4](https://mtpcmt-26.github.io/Paraglide/demo/shopping.mp4)
 
-[![Дауыспен сатып алу](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Дауыспен сатып алу](../demo/shopping-preview.jpg)](https://mtpcmt-26.github.io/Paraglide/#demo)
 
-[![Десктоп көрсетілімі · 3 минут 40 секунд · 2048 → LibreOffice → Excalidraw → тұсқағаз](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Десктоп көрсетілімі · 3 минут 40 секунд · 2048 → LibreOffice → Excalidraw → тұсқағаз](../demo/stargazing-preview.jpg)](https://mtpcmt-26.github.io/Paraglide/#stargazing)
 
-[Десктоп көрсетілімі · 3 минут 40 секунд · 2048 → LibreOffice → Excalidraw → тұсқағаз](https://saadkamal.github.io/opensky/#stargazing)
+[Десктоп көрсетілімі · 3 минут 40 секунд · 2048 → LibreOffice → Excalidraw → тұсқағаз](https://mtpcmt-26.github.io/Paraglide/#stargazing)
 
 <a id="quick-start"></a>
 
 ## Жылдам бастау
 
-1. Opensky-ді ашып, баптау қадамдарын орындаңыз. Ол микрофонды тексереді, ЖИ таңдауға көмектеседі және қажетті рұқсатты сұрайды.
+1. Paraglide-ді ашып, баптау қадамдарын орындаңыз. Ол микрофонды тексереді, ЖИ таңдауға көмектеседі және қажетті рұқсатты сұрайды.
 2. Тіркелгіңіз жоқ па? **Decide later** таңдап, баптауды аяқтаңыз. Содан кейін жолаққа `label Сәлем` деп жазып, <kbd>Enter</kbd> басыңыз. Белгі аз уақыт көрінеді. [`open downloads`](../commands.md) жүктеулер қалтасын ашады.
-3. Opensky бірдеңені жіберер, сатып алар, жояр, жылжытар немесе жазар алдында сұрайды. **Allow** түймесін басыңыз немесе айтыңыз. Төлеу не жою үшін тышқанмен шерту немесе пернелерді басу керек.
+3. Paraglide бірдеңені жіберер, сатып алар, жояр, жылжытар немесе жазар алдында сұрайды. **Allow** түймесін басыңыз немесе айтыңыз. Төлеу не жою үшін тышқанмен шерту немесе пернелерді басу керек.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Paraglide**
 
 Дауыс Mac пен Windows-та бірге келеді. Онда сөзіңіз әдепкіде өз компьютеріңізде мәтінге айналады. Тікелей әңгімеде дауысыңыз сол ЖИ-ге барады. **Turn speech into text on this computer** өшірулі болса, ChatGPT те сізді тікелей естиді. Linux-та басында солай. Сөйлемес бұрын **Settings → Voice** бөлімін қараңыз. Микрофон өшірулі болса, **Settings → Access** ашыңыз.
 
 > [!IMPORTANT]
-> Сеансты жолақтағы не науадағы **Stop** арқылы аяқтаңыз. Жалпы перне тіркесімі істесе, <kbd>Esc</kbd> тапсырманы тоқтатады, бір секунд ішінде қайталап басу жолақты жасырады. Hyprland жүйесінде <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> пернелеріне `opensky --stop` тағайындауға болады. **Gemini Live және MiniCPM Live тіпті үнсіз кезде микрофон мен негізгі экранды бөліседі.** MiniCPM деректі осы компьютерде өңдейді. **Start listening when Opensky opens** қолданба ашылғанда бөлісуді бастайды. Жеке терезелерді жауып, әрекеттерді бақылаңыз. **Stop** орындалып қойған әрекетті кері қайтармайды.
+> Сеансты жолақтағы не науадағы **Stop** арқылы аяқтаңыз. Жалпы перне тіркесімі істесе, <kbd>Esc</kbd> тапсырманы тоқтатады, бір секунд ішінде қайталап басу жолақты жасырады. Hyprland жүйесінде <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> пернелеріне `paraglide --stop` тағайындауға болады. **Gemini Live және MiniCPM Live тіпті үнсіз кезде микрофон мен негізгі экранды бөліседі.** MiniCPM деректі осы компьютерде өңдейді. **Start listening when Paraglide opens** қолданба ашылғанда бөлісуді бастайды. Жеке терезелерді жауып, әрекеттерді бақылаңыз. **Stop** орындалып қойған әрекетті кері қайтармайды.
 
-[Opensky · Security](../../SECURITY.md)
+[Paraglide · Security](../../SECURITY.md)
 
 ### Қазақша пайдалану
 
@@ -71,9 +71,9 @@ Opensky-ден JB Hi-Fi сайтынан қызғылт Instax Mini 13 ізде�
 
 ## Интерфейс
 
-| **Ask Opensky** | **Settings** |
+| **Ask Paraglide** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Paraglide](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -81,9 +81,9 @@ Opensky-ден JB Hi-Fi сайтынан қызғылт Instax Mini 13 ізде�
 
 <a id="compare"></a>
 
-## Opensky мен OpenAI Skydive салыстыру
+## Paraglide мен OpenAI Skydive салыстыру
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Paraglide | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Жүктеп алу | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Қосылым мен модельді таңдау | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -93,9 +93,9 @@ Opensky-ден JB Hi-Fi сайтынан қызғылт Instax Mini 13 ізде�
 
 **Интернетсіз дауыспен басқаруға бола ма?** Иә. **Keep it on this Mac** / **this PC** — Бір рет 1.9 GB жүктегеннен кейін жеке әрі тегін. [Жергілікті іске қосу](#local)
 
-**Opensky-ден не сұрай аламын?** «Микрофонды өшіретін түймені көрсет.»
+**Paraglide-ден не сұрай аламын?** «Микрофонды өшіретін түймені көрсет.»
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Paraglide vs. OpenAI Skydive (English)](../../README.md#features) · [FAQ (English)](../../README.md)
 
 <a id="connections"></a>
 
@@ -141,9 +141,9 @@ npm run opensky -- whisper
 
 ## Жауап беру жылдамдығы
 
-Қолданба экранды қашан түсіретінін, бірнеше модельдің неге бір құсбелгіні өткізіп алғанын және тікелей дыбыс пен бейне сынағынан не байқағанымды жаздым. [Техникалық мақала](https://saadkamal.github.io/opensky/inside-opensky/)
+Қолданба экранды қашан түсіретінін, бірнеше модельдің неге бір құсбелгіні өткізіп алғанын және тікелей дыбыс пен бейне сынағынан не байқағанымды жаздым. [Техникалық мақала](https://mtpcmt-26.github.io/Paraglide/inside-paraglide/)
 
-Skydive әрекет кезінде де көріп, естіп отырады. Толық жұмыс үстелі сеансына арналған ашық OpenAI API таппадым. Gemini Live жаңартуларды әрекет кезінде алады, бейне секундына бір кадрмен шектелген. Opensky алдымен кіріктірілген пәрмендерді тексеріп, керек кезде экранды түсіреді.
+Skydive әрекет кезінде де көріп, естіп отырады. Толық жұмыс үстелі сеансына арналған ашық OpenAI API таппадым. Gemini Live жаңартуларды әрекет кезінде алады, бейне секундына бір кадрмен шектелген. Paraglide алдымен кіріктірілген пәрмендерді тексеріп, керек кезде экранды түсіреді.
 
 Сынақта экран дауыс ортасында көктен қызылға өзгерді. Сегіз сынақтың бәрінде қызыл анықталды. Gemini 4 Live және Gemini 3.8 Live қосылуының медианасы 0,83 және 3,47 с, сөз аяқталғаннан әрекет сұрауына дейін 1,31 және 1,16 с болды. Синтезделген дауыс және нақты API қолданылды, уақыт шерту не перне басудан бұрын тоқтатылды.
 
@@ -165,7 +165,7 @@ MiniCPM Live дайын тұрған алты сынақта жаңа түсті
 
 ## Құны
 
-Opensky тегін. Кіріктірілген пәрмендер мен жергілікті модельдерге API ақысы жоқ. ChatGPT Codex лимитін пайдаланады. АҚШ долларымен есептеу сағатына 6 секундтан 30 дауыстық пәрменді, әр пәрменге бір әрекет және жалғастыруды, әр үш пәрменнен кейін жаңа сеансты болжайды. Gemini Live пәрмендерінің саны бірдей, бөлісу уақыты әртүрлі.
+Paraglide тегін. Кіріктірілген пәрмендер мен жергілікті модельдерге API ақысы жоқ. ChatGPT Codex лимитін пайдаланады. АҚШ долларымен есептеу сағатына 6 секундтан 30 дауыстық пәрменді, әр пәрменге бір әрекет және жалғастыруды, әр үш пәрменнен кейін жаңа сеансты болжайды. Gemini Live пәрмендерінің саны бірдей, бөлісу уақыты әртүрлі.
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -190,9 +190,9 @@ Opensky тегін. Кіріктірілген пәрмендер мен жер�
 
 ## Ақауларды жою
 
-Дауыс Mac пен Windows-та бірге келеді. Онда сөзіңіз әдепкіде өз компьютеріңізде мәтінге айналады. Тікелей әңгімеде дауысыңыз сол ЖИ-ге барады. **Turn speech into text on this computer** өшірулі болса, ChatGPT те сізді тікелей естиді. Linux-та басында солай. Сөйлемес бұрын **Settings → Voice** бөлімін қараңыз. Микрофон өшірулі болса, **Settings → Access** ашыңыз. [GitHub Issues](https://github.com/saadkamal/opensky/issues)
+Дауыс Mac пен Windows-та бірге келеді. Онда сөзіңіз әдепкіде өз компьютеріңізде мәтінге айналады. Тікелей әңгімеде дауысыңыз сол ЖИ-ге барады. **Turn speech into text on this computer** өшірулі болса, ChatGPT те сізді тікелей естиді. Linux-та басында солай. Сөйлемес бұрын **Settings → Voice** бөлімін қараңыз. Микрофон өшірулі болса, **Settings → Access** ашыңыз. [GitHub Issues](https://github.com/mtpcmt-26/Paraglide/issues)
 
-[Linux / Omarchy](../linux.md) · [`opensky.lua`](../../packaging/omarchy/opensky.lua) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`opensky.lua`](../../packaging/omarchy/opensky.lua) · [GitHub Issues](https://github.com/mtpcmt-26/Paraglide/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -203,8 +203,8 @@ Opensky тегін. Кіріктірілген пәрмендер мен жер�
 Node.js 24 және npm қолданыңыз. Linux үшін алдымен [жұмыс үстелі құралдарын](../linux.md) орнатыңыз.
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
+git clone https://github.com/mtpcmt-26/Paraglide.git
+cd Paraglide
 npm ci
 npm start
 ```
@@ -213,6 +213,6 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/`](../../app/) · [MIT](../../LICENSE)
 
-Opensky — тәуелсіз жоба. [MIT лицензиясы](../../LICENSE) бойынша пайдалануға, өзгертуге және тармақ жасауға болады. Opensky тіркелгісі не жеке сервер қажет емес. Сыртқы қызметтер мен модельдердің өз шарттары бар. [Сынаққа үлес қосқандар](../../demo/README.md#credits).
+Paraglide — тәуелсіз жоба. [MIT лицензиясы](../../LICENSE) бойынша пайдалануға, өзгертуге және тармақ жасауға болады. Paraglide тіркелгісі не жеке сервер қажет емес. Сыртқы қызметтер мен модельдердің өз шарттары бар. [Сынаққа үлес қосқандар](../../demo/README.md#credits).
 
 © 2026 Saad Kamal

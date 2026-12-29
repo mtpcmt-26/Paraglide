@@ -25,7 +25,7 @@ function Check-LaunchEvents([datetime]$Since) {
   foreach ($event in $events) {
     $text = @($event.Message) + @($event.Properties.Value) -join ' '
     if ($text -match 'Paraglide|koffi\.node|dxcompiler\.dll|vk_swiftshader\.dll') {
-      throw "Code Integrity recorded event $($event.Id) for an Paraglide component during launch."
+      throw "Code Integrity recorded event $($event.Id) for a Paraglide component during launch."
     }
   }
 }
