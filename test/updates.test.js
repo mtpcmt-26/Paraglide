@@ -75,6 +75,36 @@ test("manifest must match the selected version, filename and SHA-512 format", ()
   ])
     assert.throws(() => verifyManifest({ ...manifest, ...bad }, target));
 });
+test("a manifest listing both processors passes for each of them", () => {
+  const sha512 = Buffer.alloc(64).toString("base64");
+  const entry = (url) => ({ url, sha512 });
+  const macList = [
+    release("0.10.1", "mac-arm64.zip", "mac-x64.zip", "latest-mac.yml"),
+  ];
+  const macMerged = {
+    version: "0.10.1",
+    files: [
+      entry("Paraglide-0.10.1-mac-arm64.zip"),
+      entry("Paraglide-0.10.1-mac-arm64.dmg"),
+      entry("Paraglide-0.10.1-mac-x64.zip"),
+      entry("Paraglide-0.10.1-mac-x64.dmg"),
+    ],
+  };
+  for (const arch of ["arm64", "x64"])
+    verifyManifest(macMerged, findUpdate(macList, "0.6.1", "darwin", arch));
+  const winList = [
+    release("0.9.1", "win-x64-Setup.exe", "win-arm64-Setup.exe", "latest.yml"),
+  ];
+  const winMerged = {
+    version: "0.9.1",
+    files: [
+      entry("Paraglide-0.9.1-win-x64-Setup.exe"),
+      entry("Paraglide-0.9.1-win-arm64-Setup.exe"),
+    ],
+  };
+  for (const arch of ["x64", "arm64"])
+    verifyManifest(winMerged, findUpdate(winList, "0.6.1", "win32", arch));
+});
 function fixture(answers, overrides = {}) {
   const events = [];
   const engine = {
