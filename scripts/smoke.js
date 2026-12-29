@@ -233,7 +233,11 @@ app
         "Timeout waiting for " +
           code +
           " " +
-          (await run("JSON.stringify([mode, said, document.body.innerText])")),
+          // Page state next to the text: a closed Settings pane leaves the bar
+          // without text, which reads like an empty page from out here.
+          (await run(
+            `JSON.stringify([mode, said, document.body.innerText, document.hasFocus(), $("settings").hidden, $("sheet").hidden, $("settings").childElementCount])`,
+          )),
       );
     };
     // The environment names a server, so nothing is missing at first. Setup
@@ -706,9 +710,13 @@ app
         );
         for (const section of ["ai", "voice"]) {
           await open(section);
-          await check('panel.innerText.includes("Your voice and")');
+          // A stray blur can close Settings between the two reads, and a
+          // closed pane leaves no text to find. Reopen inside the check.
           await check(
-            `panel.innerText.includes("screen with the active window") === ${auto}`,
+            `openSettings("${section}"), panel.innerText.includes("Your voice and")`,
+          );
+          await check(
+            `openSettings("${section}"), panel.innerText.includes("screen with the active window") === ${auto}`,
           );
         }
       }
