@@ -79,7 +79,8 @@ function verifyManifest(info, target) {
       target.file
         .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
         .replace(/-(x64|arm64)/, "-(x64|arm64)")
-        .replace(/\.zip$/, "\\.(zip|dmg)") +
+        // Eat the escape backslash too, or the pattern asks for a literal one.
+        .replace(/\\\.zip$/, "\\.(zip|dmg)") +
       "$",
   );
   if (
