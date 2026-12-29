@@ -318,8 +318,8 @@ app
     }
     // Settings, one page at a time. The whole row is the control.
     const open = async (page) => {
-      await run(`openSettings("${page}")`);
-      await check(`page === "${page}"`);
+      // A stray blur closes Settings between calls, so open inside the check.
+      await check(`openSettings("${page}"), page === "${page}"`);
     };
     const row = (text) =>
       `[...$("settings").querySelectorAll("button, .ln")].find((b) => b.textContent.startsWith(${JSON.stringify(text)}))`;
