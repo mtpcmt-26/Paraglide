@@ -15,7 +15,7 @@ jobs:
   build:
     name: ${{ matrix.os }}
     # Windows and macOS compile the speech and vision servers from source, and
-    # macOS builds one installer for each Mac processor.
+    # both ship one installer per processor.
     timeout-minutes: 240
     strategy:
       fail-fast: false
@@ -32,6 +32,14 @@ jobs:
           cache: npm
       - run: node scripts/check-lockfile.js
       - run: npm ci --ignore-scripts
+      - name: Restore the servers a previous run compiled
+        # The compile script stamps every flag it uses, so a stale cache only
+        # costs a rebuild, never a wrong binary.
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: vendor
+          key: vendor-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/native-build.js', 'scripts/llama.js', 'scripts/whisper.js', 'scripts/windows-helper.js', 'packaging/servers/**') }}
+          restore-keys: vendor-${{ runner.os }}-${{ runner.arch }}-
       - name: Install the Vulkan SDK so the vision server can use the GPU
         if: runner.os == 'Windows'
         shell: bash
@@ -45,6 +53,27 @@ jobs:
       - name: Build the Windows on ARM servers
         if: runner.os == 'Windows'
         run: npm run servers:arm64
+      - name: Add the ARM64 Koffi binding the x64 machine did not install
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          version=$(node -p "JSON.parse(require('fs').readFileSync('node_modules/koffi/package.json','utf8')).optionalDependencies['@koromix/koffi-win32-arm64']")
+          # --force: the x64 runner must accept the ARM64 binding it is packaging for.
+          npm install --prefix .koffi --no-save --force "@koromix/koffi-win32-arm64@$version"
+          cp -R .koffi/node_modules/@koromix/koffi-win32-arm64 node_modules/@koromix/
+      - name: Assemble the ARM64 server folders
+        # servers:arm64 leaves the ARM64 programs inside the x64 folders with
+        # an -arm64 suffix; packaging wants plain names in a win-arm64 folder.
+        # controls.exe has no ARM64 build and runs under emulation.
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir -p vendor/whisper/win-arm64 vendor/llama/win-arm64 vendor/controls/win-arm64
+          cp vendor/whisper/win-x64/whisper-server-arm64.exe vendor/whisper/win-arm64/whisper-server.exe
+          cp vendor/whisper/win-x64/ggml-base-q5_1.bin vendor/whisper/win-x64/LICENSE vendor/whisper/win-arm64/
+          cp vendor/llama/win-x64/llama-server-arm64.exe vendor/llama/win-arm64/llama-server.exe
+          cp vendor/llama/win-x64/LICENSE vendor/llama/win-arm64/
+          cp vendor/controls/win-x64/opensky-controls.exe vendor/controls/win-arm64/
       - name: Cross-compile the Intel Mac servers
         if: runner.os == 'macOS'
         run: npm run servers:x64
@@ -52,11 +81,17 @@ jobs:
         if: runner.os == 'macOS'
         shell: bash
         run: |
-          version=$(node -p "require('koffi/package.json').optionalDependencies['@koromix/koffi-darwin-x64']")
-          npm install --prefix .koffi --no-save "@koromix/koffi-darwin-x64@$version"
+          version=$(node -p "JSON.parse(require('fs').readFileSync('node_modules/koffi/package.json','utf8')).optionalDependencies['@koromix/koffi-darwin-x64']")
+          # --force: the arm64 runner must accept the x64 binding it is packaging for.
+          npm install --prefix .koffi --no-save --force "@koromix/koffi-darwin-x64@$version"
           cp -R .koffi/node_modules/@koromix/koffi-darwin-x64 node_modules/@koromix/
       - name: Package the installers
-        run: npx electron-builder --publish never ${{ runner.os == 'macOS' && '--mac --x64 --arm64' || '' }}
+        run: >-
+          npx electron-builder --publish never
+          ${{ runner.os == 'macOS' && '--mac --x64 --arm64' || '' }}
+          ${{ runner.os == 'Windows' && '--win --x64 --arm64' || '' }}
+      - name: Write the SHA-256 sums for the release
+        run: node scripts/write-sha256sums.js
       - name: Upload every artifact, including the updater manifests
         env:
           GH_TOKEN: ${{ github.token }}

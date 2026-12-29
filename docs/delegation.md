@@ -152,5 +152,5 @@ console.log(task.status, task.result);
 - Delegation never handles credentials, one-time codes or payment fields;
   those stop and wait for the human, by design.
 
-Paraglide is a fork of Opensky (MIT, see [LICENSE](../LICENSE) and
+Paraglide is a fork of Paraglide (MIT, see [LICENSE](../LICENSE) and
 [NOTICE.md](../NOTICE.md)); delegation is a fork addition.

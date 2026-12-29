@@ -29,7 +29,7 @@ function run(program, args, cwd) {
   });
   if (error?.code === "ENOENT")
     throw Error(
-      `${program} is required to build Opensky's servers. Install Git, CMake and a C++ toolchain (Xcode Command Line Tools or Visual Studio Build Tools).`,
+      `${program} is required to build Paraglide's servers. Install Git, CMake and a C++ toolchain (Xcode Command Line Tools or Visual Studio Build Tools).`,
     );
   if (error) throw error;
   if (signal) throw Error(`${program} stopped by ${signal}.`);
@@ -64,7 +64,11 @@ function windowsOptions(cpu) {
 }
 
 function serverBuilds(target, system = platform, cpu = arch, beside = ported) {
-  if (system !== "win32") return { [target]: [] };
+  // macOS 13 needs a 2013-or-newer Mac, and every one of those has AVX2.
+  if (system !== "win32")
+    return {
+      [target]: system === "darwin" && cpu === "x64" ? ["-DGGML_AVX2=ON"] : [],
+    };
   const file = beside ? forArm(target + ".exe") : target + ".exe";
   // Without these the private model needs about 60% longer. An older processor
   // that lacks them moves on to the x64 programs.

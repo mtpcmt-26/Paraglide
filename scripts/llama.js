@@ -1,7 +1,7 @@
 // Build the server for the private model that runs on this computer. People
 // download the model itself when they choose it, so it isn't in the installer.
 const { spawnSync } = require("node:child_process");
-const { compile, folder, os, serverBuilds } = require("./native-build");
+const { compile, folder, os, ported, serverBuilds } = require("./native-build");
 
 const source = {
   url: "https://github.com/ggml-org/llama.cpp",
@@ -16,7 +16,7 @@ const off = [
   "LLAMA_BUILD_UI",
   "LLAMA_USE_PREBUILT_UI",
   "LLAMA_TOOLS_INSTALL",
-  // It only ever talks to Opensky, and never downloads or starts anything.
+  // It only ever talks to Paraglide, and never downloads or starts anything.
   "LLAMA_OPENSSL",
   "LLAMA_SUBPROCESS",
 ];
@@ -31,12 +31,18 @@ else
         ...off.map((name) => "-D" + name + "=OFF"),
         "-DLLAMA_BUILD_TOOLS=ON",
         "-DLLAMA_BUILD_SERVER=ON",
-        // Windows has no Metal, so Vulkan is its GPU path. Probing for the
-        // shader compiler is a capability check, not machine tuning: a build
-        // without it stays CPU-only wherever it runs.
-        ...(os === "mac" || spawnSync("glslc", ["--version"]).status === 0
+        // Windows has no Metal, so Vulkan is its GPU path, but only a build
+        // on a machine that can compile its shaders carries it. The ARM64
+        // cross-build never can: it compiles Vulkan's shader generator for
+        // ARM64, which cannot run on the x64 machine doing the building.
+        ...(os === "mac"
           ? []
-          : ["-DGGML_VULKAN=ON"]),
+          : os === "win" && ported
+            ? ["-DGGML_VULKAN=OFF"]
+            : process.env.VULKAN_SDK ||
+                spawnSync("glslc", ["--version"]).status === 0
+              ? ["-DGGML_VULKAN=ON"]
+              : ["-DGGML_VULKAN=OFF"]),
       ],
       builds: serverBuilds("llama-server"),
       output: folder("llama"),
