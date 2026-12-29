@@ -10,7 +10,6 @@ const {
   digest,
   os,
   platform,
-  ported,
   serverBuilds,
 } = require("./native-build");
 
@@ -74,8 +73,8 @@ async function main() {
     return;
   }
   const output = folder("whisper");
-  // Both programs read the same model.
-  if (!ported) await download(output);
+  // Every folder is packaged separately, so each carries its own model copy.
+  await download(output);
   compile({
     name: "Speech recognition",
     source,

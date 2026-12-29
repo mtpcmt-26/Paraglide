@@ -1405,7 +1405,7 @@ test("a model click without coordinates reviews the original physical cursor bef
     };
     await desk.api.act([{ action }]);
     const { step, hand } = desk.proposal;
-    // Only the email-send/buy confirmation needs a hand; an unnamed
+    // Only the send/pay/delete confirmation needs a hand; an unnamed
     // click in ask-everything mode may be answered by voice.
     assert.equal(hand, false);
     assert.equal(step.x, 1000 / 2560);

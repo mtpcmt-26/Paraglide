@@ -22,5 +22,5 @@ Example: [BUG - WIN] Open Chrome when it isn’t on PATH -->
 <!-- State "No" or describe changes to permissions, data destinations, local storage, dependencies, approvals, CI or releases. Explain the failure case and link updated docs. Report vulnerabilities privately through SECURITY.md. -->
 
 - [ ] I reviewed the full diff, including any generated or assistant-written changes.
-- [ ] I checked the relevant cases in [SECURITY.md](https://github.com/saadkamal/opensky/blob/main/SECURITY.md#reviewing-contributions) and listed anything still untested.
-- [ ] Anything people see or hear follows [DESIGN.md](https://github.com/saadkamal/opensky/blob/main/DESIGN.md), with before and after pictures above.
+- [ ] I checked the relevant cases in [SECURITY.md](https://github.com/mtpcmt-26/Paraglide/blob/main/SECURITY.md#reviewing-contributions) and listed anything still untested.
+- [ ] Anything people see or hear follows [DESIGN.md](https://github.com/mtpcmt-26/Paraglide/blob/main/DESIGN.md), with before and after pictures above.

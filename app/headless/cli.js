@@ -316,15 +316,17 @@ function createSession({
     // step runs. Built-in commands skip it there too.
     if (localOnly) return runner.act(steps, { signal });
     supported(steps);
-    // Only sending email / buying ask first; everything else executes
+    // Only sending, paying or deleting ask first; everything else executes
     // without a prompt. Binding is not approval: every batch is still
     // bound to the display, cursor and focused window it was aimed at,
     // so a resize, focus change or takeover stops it instead of
     // landing input somewhere else.
-    const review = steps.some((s) => ["send", "pay"].includes(cost(s)));
+    const review = steps.some((s) =>
+      ["send", "pay", "delete"].includes(cost(s)),
+    );
     // A click or open can change where later steps land. Then the rest of
     // the batch is bound to the new screen again (and asked about again
-    // only when it is a send/buy batch).
+    // only when it is a send/pay/delete batch).
     for (let rest = steps; ;) {
       const target = await bindTarget(rest, screen, { signal, review });
       if (review) {

@@ -12,9 +12,13 @@ const project = join(__dirname, "..");
 const recipe = join(project, "packaging", "servers");
 const { platform } = process;
 // The Windows app is x64. It also carries programs for Windows on ARM, which
-// `npm run servers:arm64` builds on the same x64 machine.
-const ported = platform === "win32" && process.argv.includes("--arm64");
-const arch = ported ? "arm64" : process.arch;
+// `npm run servers:arm64` builds on the same x64 machine. The Mac app carries
+// an x86_64 build for Intel Macs, which `npm run servers:x64` cross-compiles
+// on the arm64 machine that builds everything else.
+const ported =
+  (platform === "win32" && process.argv.includes("--arm64")) ||
+  (platform === "darwin" && process.argv.includes("--x64"));
+const arch = ported ? (platform === "win32" ? "arm64" : "x64") : process.arch;
 // These match electron-builder's ${os} and ${arch}.
 const os = { darwin: "mac", win32: "win" }[platform];
 const digest = (data) => createHash("sha256").update(data).digest("hex");
@@ -25,7 +29,7 @@ function run(program, args, cwd) {
   });
   if (error?.code === "ENOENT")
     throw Error(
-      `${program} is required to build Opensky's servers. Install Git, CMake and a C++ toolchain (Xcode Command Line Tools or Visual Studio Build Tools).`,
+      `${program} is required to build Paraglide's servers. Install Git, CMake and a C++ toolchain (Xcode Command Line Tools or Visual Studio Build Tools).`,
     );
   if (error) throw error;
   if (signal) throw Error(`${program} stopped by ${signal}.`);
@@ -60,7 +64,11 @@ function windowsOptions(cpu) {
 }
 
 function serverBuilds(target, system = platform, cpu = arch, beside = ported) {
-  if (system !== "win32") return { [target]: [] };
+  // macOS 13 needs a 2013-or-newer Mac, and every one of those has AVX2.
+  if (system !== "win32")
+    return {
+      [target]: system === "darwin" && cpu === "x64" ? ["-DGGML_AVX2=ON"] : [],
+    };
   const file = beside ? forArm(target + ".exe") : target + ".exe";
   // Without these the private model needs about 60% longer. An older processor
   // that lacks them moves on to the x64 programs.
@@ -93,7 +101,7 @@ function compile({ name, source, target, flags, builds, output }) {
     "-DCMAKE_PROJECT_INCLUDE=" + join(recipe, "parent.cmake"),
     ...flags,
   ];
-  const stamp = join(output, ported ? ".build-arm64" : ".build");
+  const stamp = join(output, ported ? ".build-" + arch : ".build");
   const id = digest(
     JSON.stringify([source, options.slice(0, -1 - flags.length), flags]) +
       JSON.stringify(builds) +

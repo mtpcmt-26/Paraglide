@@ -149,7 +149,7 @@ class Gemini {
       this.model,
       this.preferences,
       modelTool(this),
-      this.abliterate !== false,
+      this.abliterate === true,
     );
     this.rate = this.wire.rate;
     this.seen = new Set();

@@ -1,9 +1,9 @@
 // Delegation policy: what an external agent (Jarvis/Muse, or any local
 // agent holding the dispatch token) may ask Paraglide to do. Everything
-// executes without confirmation except sending email / buying, which
+// executes without confirmation except sending, paying or deleting, which
 // ask first only while that confirmation is enabled in Settings. The
 // dispatcher can narrow a task to dry-run but can never widen it past
-// the credential ban or the human's send/buy setting, and there is
+// the credential ban or the human's confirmation setting, and there is
 // deliberately no endpoint that approves a batch.
 const KINDS = ["screen", "form", "draft", "general"];
 const MAX_INSTRUCTION = 4000;
@@ -55,7 +55,7 @@ function normalizeTask(input = {}) {
   // dispatcher bug can never silently turn into an unreviewed action.
   if (input.confirmations === false || input.approve === true)
     throw bad(
-      "The human's send/buy confirmation cannot be disabled or pre-approved by a dispatcher.",
+      "The human's send/pay/delete confirmation cannot be disabled or pre-approved by a dispatcher.",
     );
   if (input.dryRun !== undefined && typeof input.dryRun !== "boolean")
     throw bad("dryRun must be a boolean.");
@@ -102,7 +102,7 @@ function envelope(task) {
     task.policy.dryRun
       ? "DRY RUN: describe each batch you would send; nothing will be clicked or typed."
       : "Act on the screen and execute without asking for confirmation.",
-    "Only sending email and buying ask first (effect send / pay), and only while that confirmation is enabled in Settings. Everything else, including form Submit, runs straight away.",
+    "Only sending email, paying and deleting ask first (effect send / pay / delete), and only while that confirmation is enabled in Settings. Everything else, including form Submit, runs straight away.",
     "Never enter, read aloud, copy or send credentials, passwords, one-time codes or payment details; stop and hand those fields to the human.",
     "If you are stuck or missing information only the dispatching agent would know, finish with a line starting HELP: followed by your question, instead of guessing.",
     "",

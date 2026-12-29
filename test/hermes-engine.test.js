@@ -67,7 +67,8 @@ test("the endpoint map covers cloud providers, custom gateways and Ollama", () =
     hermes.endpoint("custom", { customBaseUrl: "https://gw.example/v1" }),
     "https://gw.example/v1",
   );
-  // Local Ollama has a fixed URL; main.js supplies the placeholder key.
+  // Local Ollama resolves its port from the environment; main.js
+  // supplies the placeholder key.
   assert.equal(hermes.endpoint("ollama"), "http://127.0.0.1:11434/v1");
   assert.equal(hermes.endpoint("custom", {}), null);
   for (const mode of [
@@ -80,6 +81,17 @@ test("the endpoint map covers cloud providers, custom gateways and Ollama", () =
     "unknown",
   ])
     assert.equal(hermes.endpoint(mode), null);
+});
+
+test("the Ollama endpoint follows OPENSKY_OLLAMA_PORT like every other local client", () => {
+  const saved = process.env.OPENSKY_OLLAMA_PORT;
+  process.env.OPENSKY_OLLAMA_PORT = "9999";
+  try {
+    assert.equal(hermes.endpoint("ollama"), "http://127.0.0.1:9999/v1");
+  } finally {
+    if (saved === undefined) delete process.env.OPENSKY_OLLAMA_PORT;
+    else process.env.OPENSKY_OLLAMA_PORT = saved;
+  }
 });
 
 test("ask hands endpoint, model and key to hermes, and never the key on argv", async () => {

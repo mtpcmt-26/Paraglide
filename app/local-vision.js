@@ -682,7 +682,7 @@ class LocalVision {
               {
                 role: "system",
                 content:
-                  instructionsFor(this.abliterate !== false) +
+                  instructionsFor(this.abliterate === true) +
                   (this.here
                     ? taskRules
                     : ' Reply with JSON only, {"answer":"short final answer","steps":[]} or {"answer":"","steps":[{"action":"scroll","dy":600,"effect":"none"}]}. ' +

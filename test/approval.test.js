@@ -49,7 +49,10 @@ test("the name of a file or a message in a list is not a command", () => {
     for (const effect of ["none", "send", "delete", undefined]) {
       const kind = cost(click(effect), { item: entry });
       assert.equal(kind, cost(click(effect), {}));
-      assert.equal(needsHand(click(effect), kind, entry), kind === "send");
+      assert.equal(
+        needsHand(click(effect), kind, entry),
+        ["send", "delete"].includes(kind),
+      );
     }
     assert.equal(cost(click("none"), { item: entry }), null);
   }
@@ -155,10 +158,10 @@ test("keys that delete files ask on each system", () => {
     assert.equal(cost(press("delete"), { app, platform }), kind, platform);
 });
 
-test("only sending email / buying need a hand", () => {
-  for (const kind of ["pay", "send"])
+test("only sending, paying or deleting need a hand", () => {
+  for (const kind of ["pay", "send", "delete"])
     assert(needsHand(click(), kind, item("Continue")));
-  for (const kind of ["delete", "run", "unknown", "move", "agree", null])
+  for (const kind of ["run", "unknown", "move", "agree", null])
     assert(!needsHand(click(), kind, item("Continue")));
   assert(!needsHand(click("none"), null, null));
   assert(!needsHand({ action: "record" }, "record"));
@@ -443,11 +446,11 @@ test("modifier order and repetition cannot skip review or change the key shown",
   );
 });
 
-test("the guard asks only before sending email / buying, disableable", async () => {
+test("the guard asks only before sending, paying or deleting, disableable", async () => {
   for (const [name, count] of [
     ["Search", 0],
     ["Minimize", 0],
-    ["Delete", 0],
+    ["Delete", 1],
     ["Run", 0],
     ["I agree", 0],
     ["Send", 1],
@@ -458,8 +461,8 @@ test("the guard asks only before sending email / buying, disableable", async () 
     await guard.before({ ...middle }, async () => {});
     assert.equal(asked.length, count, name);
   }
-  // Confirmation off in Settings: even Send/Pay execute.
-  for (const name of ["Send", "Pay now"]) {
+  // Confirmation off in Settings: even Send/Pay/Delete execute.
+  for (const name of ["Send", "Pay now", "Delete"]) {
     const { guard, asked } = setup({
       name,
       forceReview: false,
@@ -614,7 +617,7 @@ test("a window opened after the last look never gets the old words or the key", 
   }
 });
 
-test("speech can't allow a send/buy step; everything else executes", async () => {
+test("speech can't allow a send/pay/delete step; everything else executes", async () => {
   const numbered = (name) => ({
     number: 2,
     name,
@@ -627,7 +630,7 @@ test("speech can't allow a send/buy step; everything else executes", async () =>
   const heard = (proposal) => question(proposal, tr, { voice: true }).spoken;
   for (const [name, asks] of [
     ["Search", 0],
-    ["Delete", 0],
+    ["Delete", 1],
     ["Pay now", 1],
     ["Send", 1],
   ]) {

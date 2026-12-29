@@ -160,8 +160,7 @@ class ChatCompletions {
       const messages = dialogue || [
         {
           role: "system",
-          content:
-            quickFor(this.abliterate !== false) + "\n" + this.preferences,
+          content: quickFor(this.abliterate === true) + "\n" + this.preferences,
         },
         ...this.history,
       ];

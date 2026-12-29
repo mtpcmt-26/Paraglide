@@ -63,7 +63,7 @@ function setup({
     confirmSendBuy,
   });
   // Mechanics tests exercise the approval flow itself; policy tests
-  // pass forceReview:false to see the real send/buy-only rule.
+  // pass forceReview:false to see the real send/pay/delete-only rule.
   const before = guard.before.bind(guard);
   guard.before = (step, check, options = {}) =>
     before(step, check, { requireReview: forceReview, ...options });
@@ -437,7 +437,7 @@ test("a new connection or custom API root resets action approval", () => {
   saved = saveConfig(saved, { ...chatgpt, reviewMode: "all" }, storage, {});
   assert.equal(saved.reviewMode, "all");
 });
-test("only send/buy ask; everything else executes, confirm disableable", async () => {
+test("only send/pay/delete ask; everything else executes, confirm disableable", async () => {
   const steps = [
     click,
     { action: "press", text: "enter" },
@@ -451,7 +451,7 @@ test("only send/buy ask; everything else executes, confirm disableable", async (
     await guard.before(step, noop);
     assert(!events.includes("ask"), JSON.stringify(step));
   }
-  for (const name of ["Send", "Pay now"]) {
+  for (const name of ["Send", "Pay now", "Delete"]) {
     const on = setup({
       forceReview: false,
       snapshot: () => view({ ...button, name }),
@@ -1201,8 +1201,8 @@ test("open aliases resolve to listed programs and still run without review", () 
   }
 });
 
-test("only send/pay ask; delete/run/agree/unnamed/Enter execute", async () => {
-  for (const name of ["Submit", "Send", "Pay now"]) {
+test("only send/pay/delete ask; run/agree/unnamed/Enter execute", async () => {
+  for (const name of ["Submit", "Send", "Pay now", "Delete"]) {
     const { guard, events } = setup({
       forceReview: false,
       allow: false,
@@ -1213,14 +1213,7 @@ test("only send/pay ask; delete/run/agree/unnamed/Enter execute", async () => {
     assert(events.includes("ask"), `${name} was not reviewed`);
     assert(!events.includes("press"), `${name} ran without approval`);
   }
-  for (const name of [
-    "Delete",
-    "I agree",
-    "Confirm",
-    "Accept",
-    "Run",
-    "Search",
-  ]) {
+  for (const name of ["I agree", "Confirm", "Accept", "Run", "Search"]) {
     const { guard, events } = setup({
       forceReview: false,
       snapshot: () => view({ ...button, name }),
@@ -1246,11 +1239,11 @@ test("only send/pay ask; delete/run/agree/unnamed/Enter execute", async () => {
     ),
     false,
   );
-  for (const kind of ["delete", "run", "agree", "move", "record", null])
+  for (const kind of ["run", "agree", "move", "record", null])
     assert.equal(guard.asks(click, button, kind), false, String(kind));
-  for (const kind of ["send", "pay"])
+  for (const kind of ["send", "pay", "delete"])
     assert.equal(guard.asks(click, button, kind), true, kind);
   const off = setup({ forceReview: false, confirmSendBuy: () => false });
-  for (const kind of ["send", "pay"])
+  for (const kind of ["send", "pay", "delete"])
     assert.equal(off.guard.asks(click, button, kind), false, kind);
 });

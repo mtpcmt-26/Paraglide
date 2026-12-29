@@ -189,6 +189,9 @@ test("routines schedule, persist, skip missed bursts and do not overlap", async 
   }, clock);
   assert.equal(runs, 1);
   assert.equal(results[0].status, "done");
+  // The runner's answer is kept on the routine so Settings can report it.
+  assert.equal(routines.get("morning-brief").lastResult.ok, true);
+  assert.equal(routines.get("morning-brief").lastResult.text, "ok");
   assert.ok(new Date(routines.get("morning-brief").nextRunAt) > clock);
   assert.equal(routines.due(clock).length, 0);
   assert.throws(
@@ -200,6 +203,73 @@ test("routines schedule, persist, skip missed bursts and do not overlap", async 
       }),
     /dailyAt/,
   );
+});
+
+test("routines carry an optional condition that gates the run", async () => {
+  const directory = tmp();
+  let clock = new Date("2026-12-26T08:00:00");
+  const routines = new Routines(directory, { now: () => clock });
+  const gated = routines.add({
+    name: "watch screen",
+    request: "summarize what changed",
+    schedule: { everyMinutes: 30 },
+    condition: "my screen shows an error",
+  });
+  assert.equal(gated.condition, "my screen shows an error");
+  // The condition survives a reload and reaches the list.
+  const reloaded = new Routines(directory);
+  assert.equal(
+    reloaded.get("watch-screen").condition,
+    "my screen shows an error",
+  );
+  assert.equal(
+    reloaded.list().find((r) => r.name === "watch-screen").condition,
+    "my screen shows an error",
+  );
+  // No condition given, or only whitespace, means none is stored.
+  assert.equal(
+    Object.hasOwn(
+      routines.add({
+        name: "plain",
+        request: "say hello",
+        schedule: { everyMinutes: 60 },
+      }),
+      "condition",
+    ),
+    false,
+  );
+  assert.equal(
+    Object.hasOwn(
+      routines.add({
+        name: "blank",
+        request: "say hi",
+        schedule: { everyMinutes: 60 },
+        condition: "   ",
+      }),
+      "condition",
+    ),
+    false,
+  );
+  // A condition too long to be a gate is rejected.
+  assert.throws(
+    () =>
+      routines.add({
+        name: "long",
+        request: "x",
+        schedule: { everyMinutes: 30 },
+        condition: "y".repeat(501),
+      }),
+    /500 characters/,
+  );
+  // When due, the runner receives the routine with its condition attached.
+  clock = new Date("2026-12-26T08:31:00");
+  const seen = [];
+  await routines.runDue(async (routine) => {
+    seen.push(routine.condition);
+  }, clock);
+  assert.deepEqual(seen, ["my screen shows an error"]);
+  // A runner that returns nothing records no result.
+  assert.equal(routines.get("watch-screen").lastResult, undefined);
 });
 
 test("terminal runs without asking by default; confirm/never still work", async () => {

@@ -277,7 +277,7 @@ test("numbered selections review only in ask-everything mode; otherwise they run
   assert(allowed.events.some((e) => e[0] === "review" && e[2] === 2));
   assert(allowed.events.some((e) => e[0] === "press"));
 
-  // Normal modes: only email-send/buy confirm, so an ordinary numbered
+  // Normal modes: only send/pay/delete confirm, so an ordinary numbered
   // selection executes without a review card.
   for (const mode of ["matters", "never"]) {
     const run = setup(t, undefined, mode);

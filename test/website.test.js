@@ -27,12 +27,15 @@ test("every link inside the website leads somewhere", () => {
 
 test("the website offers the current upstream version for each system", () => {
   const downloads = links.filter((link) => link.includes("/download/"));
-  const base = `https://github.com/saadkamal/opensky/releases/download/v${version}/Opensky-${version}-`;
+  const base = `https://github.com/mtpcmt-26/Paraglide/releases/download/v${version}/Paraglide-${version}-`;
   assert.deepEqual(
     downloads,
-    ["mac-arm64.dmg", "win-x64-Setup.exe", "linux-x64.AppImage"].map(
-      (name) => base + name,
-    ),
+    [
+      "mac-arm64.dmg",
+      "mac-x64.dmg",
+      "win-x64-Setup.exe",
+      "linux-x64.AppImage",
+    ].map((name) => base + name),
   );
   assert.match(page, new RegExp(`Version ${version.replaceAll(".", "\\.")},`));
 });

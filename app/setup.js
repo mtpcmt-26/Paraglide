@@ -1335,7 +1335,7 @@ const screens = {
       ),
       copy(
         tr("{name} is ready", { name }),
-        keys.length
+        (keys.length
           ? tr(
               mac()
                 ? "Press {keys} whenever you need it. It’s also in your menu bar and Dock."
@@ -1346,7 +1346,12 @@ const screens = {
               mac()
                 ? "Open it from the menu bar whenever you need it."
                 : "Open it from the tray whenever you need it.",
-            ),
+            )) +
+          " " +
+          tr(
+            "You can also ask {name} to do things for you on a schedule — even only when something is true, like “if my screen shows an error.” It lives in Settings, under Routines.",
+            { name },
+          ),
       ),
       foot(
         prefs.startAtLoginAvailable && toggle,

@@ -162,6 +162,8 @@ function loadCommand(t, Client, driver = {}, cursor, options = {}) {
     fs.readFileSync(main, "utf8") +
       `
       bar=fakeBar;
+      fakeBar.saysYes = saysYes;
+      fakeBar.conditionMet = conditionMet;
       visibility={park(){},restore(){}};
       if (!fakeBar.options.media) guard.read=async()=>"same";
       if (fakeBar.options.foreground || fakeBar.options.frontWindow) {
@@ -229,6 +231,35 @@ function loadCommand(t, Client, driver = {}, cursor, options = {}) {
   submit.stop = () => ipcMain.emit("stop", {});
   return submit;
 }
+
+test("a scheduled routine's condition is judged yes or no", async (t) => {
+  const submit = loadCommand(t, class {});
+  const { saysYes, conditionMet } = submit.bar;
+  for (const answer of [
+    "yes",
+    " Yes ",
+    "y",
+    "true",
+    "yep",
+    "yeah",
+    "correct",
+    "sure",
+    "Yes, I can see the error",
+  ])
+    assert.equal(saysYes(answer), true, answer);
+  for (const answer of [
+    "no",
+    "n",
+    "false",
+    "the screen shows a blank desktop",
+    "maybe",
+    "",
+  ])
+    assert.equal(saysYes(answer), false, answer);
+  // With nothing to judge there is no question: the run always happens.
+  assert.equal(await conditionMet(""), true);
+  assert.equal(await conditionMet("   "), true);
+});
 
 test("a late typed command failure cannot stop its replacement", async (t) => {
   const attempts = [];

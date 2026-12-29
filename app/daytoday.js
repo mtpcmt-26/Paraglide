@@ -237,29 +237,145 @@ function parseWeather(text) {
   };
 }
 
+// Schedule phrases a routine can repeat on: "every half hour", "every
+// 30 minutes", "daily at 09:00", "every morning (at 7)". A bare
+// "daily" with no time is deliberately NOT a match, so "My daily
+// standup is at 9" falls through to the model instead of being
+// hijacked. The 1-10080 minute bound mirrors validateSchedule.
+const SCHEDULE_MAX_MINUTES = 10080;
+const DAY_PARTS = {
+  morning: "08:00",
+  afternoon: "13:00",
+  evening: "18:00",
+  night: "21:00",
+};
+
+function clockTime(hourText, minuteText, meridiem) {
+  let hour = Number(hourText);
+  const minute = minuteText ? Number(minuteText) : 0;
+  if (minute > 59) return null;
+  if (/^p/i.test(meridiem ?? "") && hour < 12) hour += 12;
+  if (/^a/i.test(meridiem ?? "") && hour === 12) hour = 0;
+  if (hour > 23) return null;
+  return String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0");
+}
+
+function routineSchedule(text) {
+  const every =
+    /\bevery (?:half hour|thirty minutes|an? hour|one hour)\b/i.exec(text) ||
+    /\bevery (\d{1,5}) (minutes?|hours?)\b/i.exec(text);
+  if (every) {
+    const phrase = every[0].toLowerCase();
+    let minutes;
+    if (phrase.includes("half hour") || phrase.includes("thirty minutes"))
+      minutes = 30;
+    else if (phrase.includes("hour")) minutes = 60;
+    else {
+      minutes = Number(every[1]) * (/hour/.test(every[2]) ? 60 : 1);
+      if (!(minutes >= 1 && minutes <= SCHEDULE_MAX_MINUTES)) return null;
+    }
+    return { match: every[0], schedule: { everyMinutes: minutes } };
+  }
+  const dailyAt =
+    /\b(?:daily|every day) at (\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?\b/i.exec(
+      text,
+    );
+  if (dailyAt) {
+    const time = clockTime(dailyAt[1], dailyAt[2], dailyAt[3]);
+    return time ? { match: dailyAt[0], schedule: { dailyAt: time } } : null;
+  }
+  const part =
+    /\b(?:every|each) (morning|afternoon|evening|night)(?: at (\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?)?\b/i.exec(
+      text,
+    );
+  if (part) {
+    const time = part[2]
+      ? clockTime(part[2], part[3], part[4])
+      : DAY_PARTS[part[1].toLowerCase()];
+    return time ? { match: part[0], schedule: { dailyAt: time } } : null;
+  }
+  return null;
+}
+
+function routineName(text) {
+  const words = clean(text)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .split(" ")
+    .filter(Boolean);
+  const name = words.slice(0, 2).join("-");
+  return /^[a-z][a-z0-9-]{0,47}$/.test(name) ? name : "routine";
+}
+
+const scheduleText = (schedule) =>
+  schedule?.everyMinutes
+    ? `every ${schedule.everyMinutes} minutes`
+    : `daily at ${schedule?.dailyAt ?? "?"}`;
+
 function parseRoutine(text) {
   const flat = clean(text);
   if (!/routine/i.test(flat)) return null;
   const name =
     /routine named ([a-z0-9][a-z0-9-]*)/i.exec(flat) ||
     /\bname[: ]+([a-z0-9][a-z0-9-]*)/i.exec(flat);
-  const time =
-    /\b(?:daily at|time|at)\s+(\d{1,2}):(\d{2})\b/i.exec(flat) ||
-    /\b(\d{1,2}):(\d{2})\b/.exec(flat);
+  const scheduled =
+    routineSchedule(flat) ||
+    (() => {
+      const bare = /\b(\d{1,2}):(\d{2})\b/.exec(flat);
+      if (!bare) return null;
+      const time = clockTime(bare[1], bare[2]);
+      return time ? { match: bare[0], schedule: { dailyAt: time } } : null;
+    })();
   const request =
     /(?:with the request|request)[: ]\s*(.+?)(?=\s*(?:,?\s*time\s+\d|use paraglide|\.|$))/i.exec(
       flat,
-    ) || /request\s+(.+?)(?=,\s*time|\s+time\s+\d|$)/i.exec(flat);
-  if (!name || !time || !request) return null;
-  const hour = Number(time[1]);
-  const minute = Number(time[2]);
-  if (hour > 23 || minute > 59) return null;
+    ) ||
+    /request\s+(.+?)(?=,\s*time|\s+time\s+\d|$)/i.exec(flat) ||
+    (() => {
+      // "Create a routine named X that checks my email every morning"
+      // carries its request in the trailing "that ..." clause. Only a
+      // clause of at least two words is a request; "that runs daily"
+      // is schedule wording, not a request.
+      const that =
+        /\bthat\s+(.+?)(?=\s*(?:,?\s*(?:daily|time)\b|\bevery\b|use paraglide|\.|$))/i.exec(
+          flat,
+        );
+      return that && clean(that[1]).split(" ").length >= 2 ? that : null;
+    })();
+  if (!name || !scheduled || !request) return null;
   return {
     kind: "routine",
     name: name[1].toLowerCase(),
     request: clean(request[1]).replace(/[.,]$/, ""),
-    dailyAt:
-      String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0"),
+    schedule: scheduled.schedule,
+  };
+}
+
+// The conversational front door: "check my screen every half hour and
+// tell me if there's an error" parses into a proposal the person can
+// accept with "save it" (main.js asks, they answer). Questions go to
+// the model, and explicit "create a routine ..." wording belongs to
+// parseRoutine, so both are skipped here.
+function parseNaturalRoutine(text) {
+  const flat = clean(text);
+  if (flat.endsWith("?")) return null;
+  if (/\broutine/i.test(flat)) return null;
+  const scheduled = routineSchedule(flat);
+  if (!scheduled) return null;
+  const rest = flat.replace(scheduled.match, " ");
+  const gate = /\b(?:only\s+)?(?:if|when)\s+([^,;.]+)\s*$/i.exec(rest);
+  let request = gate ? rest.slice(0, gate.index) : rest;
+  request = clean(request)
+    .replace(/^(?:and|then)\s+/i, "")
+    .replace(/[.,!\s]+$/, "");
+  if (request.length < 3) return null;
+  return {
+    kind: "routine",
+    proposal: true,
+    name: routineName(request),
+    request,
+    schedule: scheduled.schedule,
+    ...(gate ? { condition: clean(gate[1]) } : {}),
   };
 }
 
@@ -321,13 +437,17 @@ function parseLocalForm(text) {
   };
 }
 
-function parseDayToday(input) {
+// opts.skipRoutine re-runs a request that was just proposed as a
+// routine and declined: both routine parsers step aside so the
+// original input executes once instead of proposing itself again.
+function parseDayToday(input, opts) {
   const text = String(input ?? "");
   if (!text.trim() || text.length > 4000) return null;
   return (
     parseLocalForm(text) ||
     parseTheme(text) ||
-    parseRoutine(text) ||
+    (opts?.skipRoutine ? null : parseRoutine(text)) ||
+    (opts?.skipRoutine ? null : parseNaturalRoutine(text)) ||
     parseEmailDraft(text) ||
     parseWeather(text) ||
     parseOrganize(text) ||
@@ -350,7 +470,9 @@ function describe(intent) {
     case "weather":
       return `look up tomorrow's weather in ${intent.place}, save the summary as ${intent.file}, and read it back`;
     case "routine":
-      return `create the routine ${intent.name} for ${intent.dailyAt} and verify it is saved`;
+      return intent.proposal
+        ? `save the request "${intent.request}" as the routine ${intent.name} (${scheduleText(intent.schedule)})`
+        : `create the routine ${intent.name} for ${scheduleText(intent.schedule)} and verify it is saved`;
     case "localForm":
       return `open ${intent.file} in Edge, fill ${intent.fields
         .map((field) => field.name)
@@ -613,11 +735,17 @@ async function runDayToday(intent, deps) {
       };
     }
     case "routine": {
+      // Field-by-field on purpose: validateSchedule materializes
+      // days: [0..6] onto stored daily schedules, so whole-object
+      // comparisons would call an identical schedule "different".
+      const same = (a, b) =>
+        (a?.everyMinutes ?? null) === (b?.everyMinutes ?? null) &&
+        (a?.dailyAt ?? null) === (b?.dailyAt ?? null);
       const existing = deps.routines.get(intent.name);
       if (
         existing &&
         (existing.request !== intent.request ||
-          existing.schedule?.dailyAt !== intent.dailyAt)
+          !same(existing.schedule, intent.schedule))
       )
         throw Error(
           `A routine named ${intent.name} already exists with a different request or time, so it was left unchanged.`,
@@ -627,14 +755,14 @@ async function runDayToday(intent, deps) {
         deps.routines.add({
           name: intent.name,
           request: intent.request,
-          schedule: { dailyAt: intent.dailyAt },
+          schedule: intent.schedule,
         });
       // Postcondition: the store reads it back (routines.json on disk).
       const readBack = deps.routines.get(intent.name);
       if (
         !readBack ||
         readBack.request !== intent.request ||
-        readBack.schedule?.dailyAt !== intent.dailyAt ||
+        !same(readBack.schedule, intent.schedule) ||
         !fs.existsSync(deps.routines.file)
       )
         throw Error(
@@ -642,7 +770,7 @@ async function runDayToday(intent, deps) {
         );
       await deps.showRoutines?.().catch(() => {});
       return {
-        message: `Done — routine ${intent.name} runs daily at ${intent.dailyAt}: "${saved.request}". Verified in Settings → Routines.`,
+        message: `Done — routine ${intent.name} runs ${scheduleText(intent.schedule)}: "${saved.request}". Verified in Settings → Routines.`,
       };
     }
 
@@ -694,4 +822,10 @@ async function runDayToday(intent, deps) {
   }
 }
 
-module.exports = { parseDayToday, runDayToday, describe, writeVerified };
+module.exports = {
+  parseDayToday,
+  runDayToday,
+  describe,
+  writeVerified,
+  routineName,
+};

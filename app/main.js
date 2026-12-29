@@ -11,6 +11,7 @@ const {
   clipboard,
   ClipboardItem,
   nativeImage,
+  Notification,
   powerMonitor,
   shell,
 } = require("electron");
@@ -128,7 +129,12 @@ const {
 } = require("./glass");
 const { detailPrefs } = require("./settings-detail");
 const { Memory } = require("./agent/memory");
-const { parseDayToday, runDayToday, describe } = require("./daytoday");
+const {
+  parseDayToday,
+  runDayToday,
+  describe,
+  routineName,
+} = require("./daytoday");
 const { Routines } = require("./agent/routines");
 const hermes = require("./agent/hermes");
 const { checkKey, inspectServer, localServer } = require("./connections");
@@ -1498,6 +1504,7 @@ handle("detail", async (action, payload = {}) => {
         name: payload?.name,
         request: payload?.request,
         schedule: payload?.schedule,
+        condition: payload?.condition,
         enabled: payload?.enabled !== false,
       });
       return { routines: routines.list() };
@@ -2294,6 +2301,11 @@ function cancel({ keepWarm = true } = {}) {
 }
 function stop(message = "") {
   const blocked = message && guard.blocked && guard.reason;
+  // A routine run that fails here records the failure for lastResult.
+  if (routineCapture && message) {
+    routineCapture.error = message;
+    routineCapture.settled = true;
+  }
   windowOnly.clear();
   candidate = undefined;
   forgetLesson();
@@ -2379,6 +2391,19 @@ function finish(message, kind = "done") {
   placed = undefined;
   busy = false;
   if (holding === "interrupted") holding = "clicked";
+  if (routineCapture) {
+    routineCapture.text = typeof message === "string" ? message : "";
+    // A paused run is the person taking over, not a result to report.
+    routineCapture.settled = kind !== "paused";
+  }
+  if (pendingSuggestion) {
+    if (typeof message === "string") {
+      message += "\n\n" + pendingSuggestion;
+      // The suggestion must be read and answered, not flashed past.
+      if (kind === "done") kind = "reply";
+    }
+    pendingSuggestion = undefined;
+  }
   end(kind, message);
   ui("busy", false);
   if (!voice) {
@@ -4345,10 +4370,114 @@ async function computerCommand(task) {
     }
   }
 }
+// Routines by conversation. parseDayToday can offer to save a request as a
+// routine and the person answers “save it” or “no”; the same request typed
+// three times in a row gets that offer too.
+// shortcut: in-memory only, repeat counts reset on restart.
+let pendingProposal; // { input, intent } — waiting for a save-it / no answer
+let pendingSuggestion; // appended to the next finished reply
+let routineCapture; // the in-flight routine run's result, for lastResult
+const requestCounts = new Map();
+function notifyRoutine(routine, body) {
+  try {
+    new Notification({
+      title: tr("Routine · {name}", { name: routine.name }),
+      body: String(body).slice(0, 300),
+    }).show();
+  } catch {
+    // A failed notification must not stop the routine or the app.
+  }
+}
+function saveProposal() {
+  const { intent } = pendingProposal;
+  pendingProposal = pendingSuggestion = undefined;
+  try {
+    const saved = stores().routines.add({
+      name: intent.name,
+      request: intent.request,
+      condition: intent.condition,
+      schedule: intent.schedule,
+    });
+    finish(
+      tr("Saved routine {name}. First run {when}.", {
+        name: saved.name,
+        when: new Date(saved.nextRunAt).toLocaleString(),
+      }),
+      "reply",
+    );
+  } catch (error) {
+    finish(error.message, "reply");
+  }
+}
+// The same request three times in a row is a candidate for a routine.
+function trackRepeat(input, opts) {
+  if (opts?.skipRoutine || opts?.routine) return;
+  const key = input
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+  if (key.length < 8) return;
+  const count = (requestCounts.get(key) || 0) + 1;
+  requestCounts.set(key, count);
+  if (count !== 3) return;
+  const same = (text) =>
+    text
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim() === key;
+  try {
+    // Never offer to save what is already a routine.
+    if (
+      stores()
+        .routines.list()
+        .some((routine) => same(routine.request))
+    )
+      return;
+  } catch {
+    return;
+  }
+  pendingProposal = {
+    input,
+    intent: {
+      kind: "routine",
+      proposal: true,
+      name: routineName(input),
+      request: input.trim(),
+      schedule: { dailyAt: "08:00" },
+    },
+  };
+  pendingSuggestion = tr(
+    "You’ve asked this {count} times. Say “save it” to keep it as a routine named {name} that runs {schedule}, or “no” to just run it once.",
+    {
+      count,
+      name: pendingProposal.intent.name,
+      schedule: tr("daily at {time}", { time: "08:00" }),
+    },
+  );
+}
 // The whole chain from a typed or spoken request, minus the window check and
 // the Wayland fallback. Routines and the chat window run it the same way.
-function acceptCommand(input, editor) {
+function acceptCommand(input, editor, opts) {
   if (!input.trim()) return;
+  const text = input.trim();
+  // A pending proposal is answered with one word; anything else clears it.
+  if (
+    pendingProposal &&
+    /^(?:save it|yes|sure|ok(?:ay)?|do it|confirm|save)\.?$/i.test(text)
+  )
+    return saveProposal();
+  if (
+    pendingProposal &&
+    /^(?:no|nope|don[''’]?t save|dont save|cancel|never ?mind|no thanks)\.?$/i.test(
+      text,
+    )
+  ) {
+    const original = pendingProposal.input;
+    pendingProposal = pendingSuggestion = undefined;
+    // “No” runs the request once, without offering to save it again.
+    return acceptCommand(original, editor, { ...opts, skipRoutine: true });
+  }
+  pendingProposal = pendingSuggestion = undefined;
   const handled = manageLearning(input, editor);
   if (handled) return handled;
   const task = desktopCommand(input);
@@ -4361,8 +4490,11 @@ function acceptCommand(input, editor) {
     }
     return runBrowser(command);
   }
+  // Only free requests are counted: a repeated command already does its
+  // thing, but a repeated request is a routine waiting to happen.
+  trackRepeat(input, opts);
   rememberRequest(input);
-  return run(input, request.number);
+  return run(input, request.number, opts);
 }
 ipcMain.on("command", (event, input, editor) => {
   if ((!fromBar(event) && !fromChat(event)) || typeof input !== "string")
@@ -4455,12 +4587,12 @@ ipcMain.on("next", (event, act, updateRequest) => {
 });
 // Day-to-day requests with a verified local tool (app/daytoday.js) and
 // plain remember/recall requests run here, from the person's own words
-// only -- no vision model, no confirmation. Only sending email / buying
+// only -- no vision model, no confirmation. Only sending, paying or deleting
 // ever asks (see app/paraglide.js); these intents do neither, and an
 // email draft is saved, never sent. "Ask before every click" still
 // falls through to the reviewed model path, and dry run only describes.
 // Returns true when the request was handled (or honestly failed).
-async function runLocalRequest(input, token) {
+async function runLocalRequest(input, token, opts) {
   const memoryMatch =
     /^(?:please\s+)?remember(?:\s+that)?\s+(.+?)\.?$/i.exec(input.trim()) ||
     /^(?:please\s+)?(?:note|save)(?:\s+that)?\s+(.+?)\s+in (?:your )?memory\.?$/i.exec(
@@ -4537,7 +4669,7 @@ async function runLocalRequest(input, token) {
     }
     return true;
   }
-  const intent = parseDayToday(input);
+  const intent = parseDayToday(input, opts);
   if (!intent) return false;
   if (reviewMode() === "all") return false;
   if (dryRunOn(config)) {
@@ -4552,6 +4684,31 @@ async function runLocalRequest(input, token) {
   // The local form filler needs a browser driver this build does not
   // wire; let the model path handle it rather than failing here.
   if (intent.kind === "localForm") return false;
+  // A natural-language routine request is offered, not saved: the person
+  // answers “save it” or “no”, and “no” runs the request once.
+  if (intent.kind === "routine" && intent.proposal && !opts?.routine) {
+    pendingProposal = { input, intent };
+    pendingSuggestion = undefined;
+    finish(
+      tr(
+        "I could save this as a routine named {name}: “{request}”, {schedule}{condition}. Say “save it” to keep it, or “no” to just run it once.",
+        {
+          name: intent.name,
+          request: intent.request,
+          schedule: intent.schedule.everyMinutes
+            ? tr("every {count} minutes", {
+                count: intent.schedule.everyMinutes,
+              })
+            : tr("daily at {time}", { time: intent.schedule.dailyAt }),
+          condition: intent.condition
+            ? tr(", if {test}", { test: intent.condition })
+            : "",
+        },
+      ),
+      "reply",
+    );
+    return true;
+  }
   status(tr("Working"));
   try {
     const { routines } = stores();
@@ -4649,7 +4806,7 @@ async function runLocalRequest(input, token) {
   return true;
 }
 
-async function run(input, command) {
+async function run(input, command, opts) {
   if (desktopCommand(input))
     return end("note", tr("Type computer commands in the bar."));
   if (windowOnly.active && !windowOnly.pin) {
@@ -4672,7 +4829,7 @@ async function run(input, command) {
     !saved &&
     !step &&
     !target &&
-    (parseDayToday(input) ||
+    (parseDayToday(input, opts) ||
       /^(?:please\s+)?(?:remember|forget|what do you remember|do you remember|recall)\b/i.test(
         input.trim(),
       ));
@@ -4727,7 +4884,12 @@ async function run(input, command) {
       await windowOnly.verify();
       if (token !== epoch) return;
     }
-    if (!saved && !step && !target && (await runLocalRequest(input, token))) {
+    if (
+      !saved &&
+      !step &&
+      !target &&
+      (await runLocalRequest(input, token, opts))
+    ) {
       return;
     } else if (saved) {
       await delay(35);
@@ -4830,6 +4992,73 @@ async function run(input, command) {
     }
   } catch (e) {
     if (token === epoch) stop(e.message);
+  }
+}
+// Whether a routine’s condition holds right now. The active engine answers a
+// strict yes/no. Hermes gets a clean text turn and stays out of the bar; the
+// built-in client has its one answer captured off the shared live client, with
+// the original callbacks restored after. Any error means “no”, so a broken
+// check skips the run instead of firing it blindly.
+function saysYes(text) {
+  const answer = String(text || "")
+    .trim()
+    .toLowerCase();
+  return /^(?:yes|y|true|yep|yeah|correct|sure)\b/.test(answer);
+}
+async function conditionMet(condition) {
+  const text = String(condition || "").trim();
+  if (!text) return true;
+  const prompt =
+    `A scheduled task carries this condition:\n\n“${text}”\n\n` +
+    `Decide whether it is true right now, using what you can see and know. ` +
+    `Answer with only yes or no.`;
+  try {
+    const mode = provider();
+    const base = hermes.endpoint(mode, config);
+    // Ollama has no key to hand over; its endpoint still travels with one.
+    const key = base ? apiKey() || (mode === "ollama" ? "ollama" : "") : "";
+    if (
+      base &&
+      key &&
+      config.agentEngine !== "builtin" &&
+      (await hermes.detect())
+    ) {
+      const result = await hermes.ask({
+        baseUrl: base,
+        model: modelSettings(config, providerEnv)[mode],
+        key,
+        prompt,
+        preamble: personaFor(config.assistantName),
+      }).promise;
+      return saysYes(result?.text);
+    }
+    const client = connect();
+    const { done, error } = client;
+    return await new Promise((resolve) => {
+      let timer,
+        settled = false;
+      const end = (value) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        client.done = done;
+        client.error = error;
+        resolve(value);
+      };
+      // Delegate, so a request the person types mid-check still reaches them.
+      client.done = (message) => {
+        end(saysYes(message));
+        done(message);
+      };
+      client.error = (message) => {
+        end(false);
+        error(message);
+      };
+      timer = setTimeout(() => end(false), 120000);
+      Promise.resolve(client.ask(prompt)).catch(() => end(false));
+    });
+  } catch {
+    return false;
   }
 }
 function windowFor(file, options, glass) {
@@ -5104,12 +5333,41 @@ else
     applyPresence();
     // Scheduled routines run with the same semantics as typing them in the
     // bar. A run missed while busy or unconfigured is consumed, not replayed.
+    // A routine with a condition only runs when the agent says it holds, so
+    // “if X do this, if no X do nothing” leaves the desktop untouched on a no.
     try {
-      stores().routines.start((routine) =>
-        busy || voice || waylandOnly || !configured()
-          ? undefined
-          : acceptCommand(routine.request),
-      );
+      const idle = () => !busy && !voice && !waylandOnly && configured();
+      stores().routines.start(async (routine) => {
+        if (!idle()) return undefined;
+        if (routine.condition && !(await conditionMet(routine.condition)))
+          return undefined;
+        if (!idle()) return undefined;
+        const epochBefore = epoch;
+        routineCapture = {};
+        let ran = false;
+        try {
+          await acceptCommand(routine.request, undefined, { routine: true });
+          // run() and stop() each bump the epoch once. A settled capture from
+          // this run, with no second command or Escape in between, is a real
+          // result; anything else was taken over and stays quiet.
+          ran =
+            !!routineCapture.settled &&
+            (epoch <= epochBefore + 1 || !!routineCapture.error);
+          if (!ran) return undefined;
+          if (routineCapture.error) throw Error(routineCapture.error);
+          return routineCapture.text || undefined;
+        } finally {
+          const capture = routineCapture;
+          routineCapture = undefined;
+          // Only a run that happened notifies; a busy skip or a condition no
+          // leaves the desktop and the notification tray untouched.
+          if (ran)
+            notifyRoutine(
+              routine,
+              capture.error || capture.text || routine.request,
+            );
+        }
+      });
     } catch {
       // An unreadable routines file must not keep the app from starting.
     }

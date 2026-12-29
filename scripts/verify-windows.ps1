@@ -7,6 +7,12 @@ $ErrorActionPreference = "Stop"
 
 function Assert-Publisher([string]$File, [string]$Expected) {
   $sig = Get-AuthenticodeSignature -LiteralPath $File
+  # Unsigned builds ship without a signature; a certificate only appears
+  # when one is configured. See docs/signing.md.
+  if ($Expected -ne "Microsoft Corporation" -and $sig.Status -eq "NotSigned") {
+    Write-Host "$File is unsigned (docs/signing.md)"
+    return
+  }
   # Windows can report an OS catalog signature for the vendor DLL instead
   # of the Authenticode signature embedded in the distributed file.
   if ($Expected -eq "Microsoft Corporation" -and $sig.Status -eq "Valid" -and
@@ -46,11 +52,11 @@ if (!$item.PSIsContainer) {
 $root = $item.FullName
 $required = @{}
 foreach ($name in @(
-  'Opensky.exe',
+  'Paraglide.exe',
   'dxcompiler.dll',
   'd3dcompiler_47.dll',
   'ffmpeg.dll',
-  'Opensky_wer.dll',
+  'Paraglide_wer.dll',
   'vk_swiftshader.dll',
   'vulkan-1.dll',
   'resources\whisper\whisper-server.exe',

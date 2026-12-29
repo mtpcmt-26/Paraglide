@@ -8,15 +8,15 @@
 const { spawn, execFile } = require("node:child_process");
 const { promisify } = require("node:util");
 const path = require("node:path");
+const { endpoint: localEndpoint } = require("../local-services");
 const exec = promisify(execFile);
 
 // Endpoints Hermes can reach, each a root that already includes
-// /v1 because Hermes appends /chat/completions itself. Ollama is the
-// local exception: a fixed URL and no key, so main.js hands Hermes a
-// placeholder key. The other local modes (here, studio, minicpm), the
-// realtime clients (api, routerlive) and ChatGPT's OAuth subscription
-// have no key-and-URL pair to hand over and stay with the built-in
-// clients.
+// /v1 because Hermes appends /chat/completions itself. The local modes
+// (here, studio, minicpm), the realtime clients (api, routerlive) and
+// ChatGPT's OAuth subscription have no key-and-URL pair to hand over
+// and stay with the built-in clients; Ollama is resolved in endpoint()
+// below because its port is configurable.
 const endpoints = {
   openai: "https://api.openai.com/v1",
   google: "https://generativelanguage.googleapis.com/v1beta/openai",
@@ -26,14 +26,16 @@ const endpoints = {
   trustedrouter: "https://api.trustedrouter.com/v1",
   vercel: "https://ai-gateway.vercel.sh/v1",
   deepseek: "https://api.deepseek.com/v1",
-  ollama: "http://127.0.0.1:11434/v1",
 };
 
 // The root URL for a provider, or null when the built-in client
-// handles it. "custom" answers with the saved gateway address.
+// handles it. "custom" answers with the saved gateway address. Ollama
+// is the local exception: no key (main.js supplies a placeholder), and
+// its port follows OPENSKY_OLLAMA_PORT like every other local client.
 function endpoint(mode, config = {}) {
   if (mode === "custom")
     return config.customBaseUrl ? String(config.customBaseUrl) : null;
+  if (mode === "ollama") return localEndpoint("ollama") + "/v1";
   return endpoints[mode] || null;
 }
 

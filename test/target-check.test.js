@@ -1319,7 +1319,7 @@ test("an AI that sends one step at a time isn't asked for two", async () => {
       desk.draw("clock", 60);
       const said = await skip(desk, step);
       if (step === enter) {
-        // Enter no longer asks (only email-send/buy do); with nobody
+        // Enter no longer asks (only send/pay/delete do); with nobody
         // knowing who has the keyboard and the screen changed, it is
         // not sent and the AI is told to use a visible button or click
         // the box first.
@@ -1387,7 +1387,7 @@ test("text that never gets through isn't tried forever, even if the click works"
     for (const again of [false]) {
       await desk.look();
       desk.draw("words", (shade = (shade + 50) % 240));
-      // Enter does not ask (only email-send/buy do); a changed target
+      // Enter does not ask (only send/pay/delete do); a changed target
       // still is not sent, and the AI gets guidance instead.
       assert.equal(!!(await skip(desk, enter)), true);
       if (!again) break;

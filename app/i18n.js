@@ -217,6 +217,8 @@ const korean = {
   "Names start with a letter, then use only letters, spaces, apostrophes or hyphens.":
     "이름은 문자로 시작하고, 그 이후에는 문자, 공백, 아포스트로피 또는 하이픈만 사용할 수 있어요.",
   "{name} is ready": "{name}이(가) 준비되었습니다",
+  "You can also ask {name} to do things for you on a schedule — even only when something is true, like “if my screen shows an error.” It lives in Settings, under Routines.":
+    "{name}에게 일정을 걸어서 일을 시킬 수도 있어요 — 어떤 일이 참일 때만 실행하게 할 수도 있어요(예: “화면에 오류가 표시되면”). 설정에서 루틴을 찾아보세요.",
   "Press {keys} whenever you need it. It’s also in your menu bar and Dock.":
     "필요할 때 {keys}를 누르세요. 메뉴 막대와 Dock에도 있습니다.",
   "Press {keys} whenever you need it. It’s also in your tray and taskbar.":
@@ -1070,12 +1072,29 @@ const korean = {
   "Routine name": "루틴 이름",
   "What should Paraglide do?": "Paraglide가 무엇을 해야 하나요?",
   "Routine request": "루틴 요청",
+  "Only if… (optional, e.g. my screen shows an error)":
+    "…일 때만 실행 (선택 사항, 예: 화면에 오류가 표시되면)",
+  Condition: "조건",
+  "If {test}: {request}": "{test}라면: {request}",
   "Daily at": "매일",
   "A fact or preference": "사실 또는 선호",
   "Memory entry": "메모리 항목",
   Routines: "루틴",
   "Daily at {time}": "매일 {time}",
   "Every {count} minutes": "{count}분마다",
+  "Or every N minutes": "또는 N분마다",
+  "every {count} minutes": "{count}분마다",
+  "daily at {time}": "매일 {time}",
+  ", if {test}": ", {test}라면",
+  "Last run {when}": "마지막 실행 {when}",
+  Failed: "실패",
+  "Routine · {name}": "루틴 · {name}",
+  "Saved routine {name}. First run {when}.":
+    "{name} 루틴을 저장했습니다. 첫 실행 {when}.",
+  "I could save this as a routine named {name}: “{request}”, {schedule}{condition}. Say “save it” to keep it, or “no” to just run it once.":
+    "{name}이라는 루틴으로 저장할 수 있습니다: “{request}”, {schedule}{condition}. 저장하려면 “저장해”라고 말하세요. 한 번만 실행하려면 “아니오”라고 말하세요.",
+  "You’ve asked this {count} times. Say “save it” to keep it as a routine named {name} that runs {schedule}, or “no” to just run it once.":
+    "이 요청을 {count}번 하셨네요. “저장해”라고하시면 {name}이라는 루틴으로 저장되어 {schedule}에 실행됩니다. 한 번만 실행하려면 “아니오”라고 말하세요.",
   "Remove {name}": "{name} 제거",
   "No routines yet. A routine starts a request on time; gated steps still ask you.":
     "아직 루틴이 없습니다. 루틴은 정시에 요청을 시작하며, 게이트 단계는 여전히 묻습니다.",
@@ -1170,13 +1189,14 @@ const korean = {
   "Dry run: nothing was clicked or typed.":
     "시험 실행: 아무것도 클릭하거나 입력하지 않았습니다.",
   "Dry run preview only": "시험 실행 미리보기만",
-  "Asks only before email / buying": "이메일 전송/구매 전에만 묻기",
+  "Asks before sending, paying or deleting": "전송, 결제 또는 삭제 전에 묻기",
   "Runs everything without asking": "묻지 않고 모두 실행",
-  "Confirm before sending email or buying": "이메일 전송이나 구매 전에 확인",
-  "On. Only sending email and buying ask first. Everything else runs straight away.":
-    "켜짐. 이메일 전송과 구매만 먼저 묻습니다. 나머지는 바로 실행됩니다.",
-  "Off. Sending email and buying also run without asking. Credentials and downright-illegal requests still stop.":
-    "꺼짐. 이메일 전송과 구매도 묻지 않고 실행됩니다. 자격 증명과 명백히 불법인 요청은 여전히 중단됩니다.",
+  "Confirm before sending, paying or deleting":
+    "전송, 결제 또는 삭제 전에 확인",
+  "On. Only sending, paying and deleting ask first. Everything else runs straight away.":
+    "켜짐. 전송, 결제 및 삭제만 먼저 묻습니다. 나머지는 바로 실행됩니다.",
+  "Off. Sending, paying and deleting also run without asking. Credentials and downright-illegal requests still stop.":
+    "꺼짐. 전송, 결제 및 삭제도 묻지 않고 실행됩니다. 자격 증명과 명백히 불법인 요청은 여전히 중단됩니다.",
   "Dry run (preview only)": "시험 실행(미리보기만)",
   "On. Preview only: Paraglide describes each batch and clicks or types nothing. Turn this off for normal use.":
     "켜짐. 미리보기만: Paraglide가 각 단계를 설명만 하고 클릭하거나 입력하지 않습니다. 일반 사용 시 끄세요.",
@@ -1394,6 +1414,8 @@ const simplifiedChinese = {
   "Names start with a letter, then use only letters, spaces, apostrophes or hyphens.":
     "名字以字母开头，之后只能使用字母、空格、撇号或连字符。",
   "{name} is ready": "{name} 已准备就绪",
+  "You can also ask {name} to do things for you on a schedule — even only when something is true, like “if my screen shows an error.” It lives in Settings, under Routines.":
+    "你也可以让 {name} 按日程为你做事——甚至只在某种情况成立时才做（例如“屏幕上显示错误时”）。在设置中找到“例程”。",
   "Press {keys} whenever you need it. It’s also in your menu bar and Dock.":
     "需要时按 {keys}。它也在菜单栏和程序坞中。",
   "Press {keys} whenever you need it. It’s also in your tray and taskbar.":
@@ -2267,12 +2289,29 @@ const simplifiedChinese = {
   "Routine name": "例程名称",
   "What should Paraglide do?": "Paraglide 应该做什么？",
   "Routine request": "例程请求",
+  "Only if… (optional, e.g. my screen shows an error)":
+    "仅当…时执行（可选，例如屏幕上显示错误时）",
+  Condition: "条件",
+  "If {test}: {request}": "如果{test}：{request}",
   "Daily at": "每天",
   "A fact or preference": "事实或偏好",
   "Memory entry": "记忆条目",
   Routines: "例程",
   "Daily at {time}": "每天 {time}",
   "Every {count} minutes": "每 {count} 分钟",
+  "Or every N minutes": "或每 N 分钟",
+  "every {count} minutes": "每 {count} 分钟",
+  "daily at {time}": "每天 {time}",
+  ", if {test}": "，如果{test}",
+  "Last run {when}": "上次运行 {when}",
+  Failed: "失败",
+  "Routine · {name}": "例程 · {name}",
+  "Saved routine {name}. First run {when}.":
+    "已保存例程 {name}。首次运行 {when}。",
+  "I could save this as a routine named {name}: “{request}”, {schedule}{condition}. Say “save it” to keep it, or “no” to just run it once.":
+    "可以把它保存为名为 {name} 的例程：“{request}”，{schedule}{condition}。说“保存”即可保留，说“不”则只运行一次。",
+  "You’ve asked this {count} times. Say “save it” to keep it as a routine named {name} that runs {schedule}, or “no” to just run it once.":
+    "你已经 {count} 次提出这个请求。说“保存”可将其保存为名为 {name} 的例程，{schedule}运行；说“不”则只运行一次。",
   "Remove {name}": "移除 {name}",
   "No routines yet. A routine starts a request on time; gated steps still ask you.":
     "尚无例程。例程会按时启动请求；受控步骤仍会询问你。",
@@ -2365,13 +2404,13 @@ const simplifiedChinese = {
     "Studio 模型已更改。请在设置中刷新连接。",
   "Dry run: nothing was clicked or typed.": "试运行：未点击或输入任何内容。",
   "Dry run preview only": "仅试运行预览",
-  "Asks only before email / buying": "仅在发送邮件/购买前询问",
+  "Asks before sending, paying or deleting": "发送、付款或删除前询问",
   "Runs everything without asking": "不询问直接运行全部",
-  "Confirm before sending email or buying": "发送邮件或购买前确认",
-  "On. Only sending email and buying ask first. Everything else runs straight away.":
-    "开。仅发送邮件和购买会先询问。其他一切直接运行。",
-  "Off. Sending email and buying also run without asking. Credentials and downright-illegal requests still stop.":
-    "关。发送邮件和购买也不询问直接运行。凭据和明显违法的请求仍会停止。",
+  "Confirm before sending, paying or deleting": "发送、付款或删除前确认",
+  "On. Only sending, paying and deleting ask first. Everything else runs straight away.":
+    "开。仅发送、付款和删除会先询问。其他一切直接运行。",
+  "Off. Sending, paying and deleting also run without asking. Credentials and downright-illegal requests still stop.":
+    "关。发送、付款和删除也不询问直接运行。凭据和明显违法的请求仍会停止。",
   "Dry run (preview only)": "试运行（仅预览）",
   "On. Preview only: Paraglide describes each batch and clicks or types nothing. Turn this off for normal use.":
     "开。仅预览：Paraglide 描述每个批次，不点击也不输入。正常使用时请关闭。",
@@ -2588,6 +2627,8 @@ const traditionalChinese = {
   "Names start with a letter, then use only letters, spaces, apostrophes or hyphens.":
     "名字以字母開頭，之後只能使用字母、空格、撇號或連字號。",
   "{name} is ready": "{name} 已準備就緒",
+  "You can also ask {name} to do things for you on a schedule — even only when something is true, like “if my screen shows an error.” It lives in Settings, under Routines.":
+    "你也可以讓 {name} 按排程為你做事——甚至只在某種情況成立時才做（例如“螢幕上顯示錯誤時”）。在設定中找到“例行程序”。",
   "Press {keys} whenever you need it. It’s also in your menu bar and Dock.":
     "需要時按 {keys}。它也在選單列和 Dock 中。",
   "Press {keys} whenever you need it. It’s also in your tray and taskbar.":
@@ -3461,12 +3502,29 @@ const traditionalChinese = {
   "Routine name": "例行程序名稱",
   "What should Paraglide do?": "Paraglide 應該做什麼？",
   "Routine request": "例行程序請求",
+  "Only if… (optional, e.g. my screen shows an error)":
+    "僅當…時執行（可選，例如螢幕上顯示錯誤時）",
+  Condition: "條件",
+  "If {test}: {request}": "如果{test}：{request}",
   "Daily at": "每天",
   "A fact or preference": "事實或偏好",
   "Memory entry": "記憶條目",
   Routines: "例行程序",
   "Daily at {time}": "每天 {time}",
   "Every {count} minutes": "每 {count} 分鐘",
+  "Or every N minutes": "或每 N 分鐘",
+  "every {count} minutes": "每 {count} 分鐘",
+  "daily at {time}": "每天 {time}",
+  ", if {test}": "，如果{test}",
+  "Last run {when}": "上次執行 {when}",
+  Failed: "失敗",
+  "Routine · {name}": "例行程序 · {name}",
+  "Saved routine {name}. First run {when}.":
+    "已儲存例行程序 {name}。首次執行 {when}。",
+  "I could save this as a routine named {name}: “{request}”, {schedule}{condition}. Say “save it” to keep it, or “no” to just run it once.":
+    "可以將它儲存為名為 {name} 的例行程序：“{request}”，{schedule}{condition}。說「儲存」即可保留，說「不」則只執行一次。",
+  "You’ve asked this {count} times. Say “save it” to keep it as a routine named {name} that runs {schedule}, or “no” to just run it once.":
+    "你已經 {count} 次提出這個請求。說「儲存」可將其儲存為名為 {name} 的例行程序，{schedule}執行；說「不」則只執行一次。",
   "Remove {name}": "移除 {name}",
   "No routines yet. A routine starts a request on time; gated steps still ask you.":
     "尚無例行程序。例行程序會按時啟動請求；受控步驟仍會詢問你。",
@@ -3559,13 +3617,13 @@ const traditionalChinese = {
     "Studio 模型已更改。請在設定中重新整理連接。",
   "Dry run: nothing was clicked or typed.": "試運行：未點擊或輸入任何內容。",
   "Dry run preview only": "僅試運行預覽",
-  "Asks only before email / buying": "僅在傳送郵件/購買前詢問",
+  "Asks before sending, paying or deleting": "發送、付款或刪除前詢問",
   "Runs everything without asking": "不詢問直接運行全部",
-  "Confirm before sending email or buying": "傳送郵件或購買前確認",
-  "On. Only sending email and buying ask first. Everything else runs straight away.":
-    "開。僅傳送郵件和購買會先詢問。其他一切直接運行。",
-  "Off. Sending email and buying also run without asking. Credentials and downright-illegal requests still stop.":
-    "關。傳送郵件和購買也不詢問直接運行。憑據和明顯違法的請求仍会停止。",
+  "Confirm before sending, paying or deleting": "發送、付款或刪除前確認",
+  "On. Only sending, paying and deleting ask first. Everything else runs straight away.":
+    "開。僅發送、付款和刪除會先詢問。其他一切直接運行。",
+  "Off. Sending, paying and deleting also run without asking. Credentials and downright-illegal requests still stop.":
+    "關。發送、付款和刪除也不詢問直接運行。憑據和明顯違法的請求仍会停止。",
   "Dry run (preview only)": "試運行（僅預覽）",
   "On. Preview only: Paraglide describes each batch and clicks or types nothing. Turn this off for normal use.":
     "開。僅預覽：Paraglide 描述每個批次，不點擊也不輸入。正常使用时請關閉。",
