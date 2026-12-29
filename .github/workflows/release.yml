@@ -14,8 +14,9 @@ concurrency:
 jobs:
   build:
     name: ${{ matrix.os }}
-    # Windows compiles the speech and vision servers from source.
-    timeout-minutes: 60
+    # Windows and macOS compile the speech and vision servers from source, and
+    # macOS builds one installer for each Mac processor.
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
@@ -31,12 +32,33 @@ jobs:
           cache: npm
       - run: node scripts/check-lockfile.js
       - run: npm ci --ignore-scripts
+      - name: Install the Vulkan SDK so the vision server can use the GPU
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          choco install vulkan-sdk --no-progress -y
+          sdk=$(ls -d /c/VulkanSDK/* | head -1)
+          test -n "$sdk"
+          echo "VULKAN_SDK=$(cygpath -w "$sdk")" >> "$GITHUB_ENV"
       - name: Build the speech and vision servers for this platform
         run: npm run servers
+      - name: Build the Windows on ARM servers
+        if: runner.os == 'Windows'
+        run: npm run servers:arm64
+      - name: Cross-compile the Intel Mac servers
+        if: runner.os == 'macOS'
+        run: npm run servers:x64
+      - name: Add the Intel Koffi binding the arm64 machine did not install
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          version=$(node -p "require('koffi/package.json').optionalDependencies['@koromix/koffi-darwin-x64']")
+          npm install --prefix .koffi --no-save "@koromix/koffi-darwin-x64@$version"
+          cp -R .koffi/node_modules/@koromix/koffi-darwin-x64 node_modules/@koromix/
       - name: Package the installers
-        run: npx electron-builder --publish never
+        run: npx electron-builder --publish never ${{ runner.os == 'macOS' && '--mac --x64 --arm64' || '' }}
       - name: Upload every artifact, including the updater manifests
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
-        run: gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+        run: find dist -maxdepth 1 -type f ! -name builder-debug.yml -print0 | xargs -0 gh release upload "$GITHUB_REF_NAME" --clobber

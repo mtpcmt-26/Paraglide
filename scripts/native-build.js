@@ -12,9 +12,13 @@ const project = join(__dirname, "..");
 const recipe = join(project, "packaging", "servers");
 const { platform } = process;
 // The Windows app is x64. It also carries programs for Windows on ARM, which
-// `npm run servers:arm64` builds on the same x64 machine.
-const ported = platform === "win32" && process.argv.includes("--arm64");
-const arch = ported ? "arm64" : process.arch;
+// `npm run servers:arm64` builds on the same x64 machine. The Mac app carries
+// an x86_64 build for Intel Macs, which `npm run servers:x64` cross-compiles
+// on the arm64 machine that builds everything else.
+const ported =
+  (platform === "win32" && process.argv.includes("--arm64")) ||
+  (platform === "darwin" && process.argv.includes("--x64"));
+const arch = ported ? (platform === "win32" ? "arm64" : "x64") : process.arch;
 // These match electron-builder's ${os} and ${arch}.
 const os = { darwin: "mac", win32: "win" }[platform];
 const digest = (data) => createHash("sha256").update(data).digest("hex");
@@ -93,7 +97,7 @@ function compile({ name, source, target, flags, builds, output }) {
     "-DCMAKE_PROJECT_INCLUDE=" + join(recipe, "parent.cmake"),
     ...flags,
   ];
-  const stamp = join(output, ported ? ".build-arm64" : ".build");
+  const stamp = join(output, ported ? ".build-" + arch : ".build");
   const id = digest(
     JSON.stringify([source, options.slice(0, -1 - flags.length), flags]) +
       JSON.stringify(builds) +

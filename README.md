@@ -19,11 +19,12 @@ To build from source, look below.
 | --- | --- | --- |
 | Windows | `Paraglide-<version>-win-x64-Setup.exe` | One-click, per-user install. Unsigned, so SmartScreen may ask once: “More info” → “Run anyway”. |
 | macOS (Apple silicon) | `Paraglide-<version>-mac-arm64.dmg` | Unsigned: right-click → **Open** the first time. |
+| macOS (Intel) | `Paraglide-<version>-mac-x64.dmg` | Unsigned: right-click → **Open** the first time. |
 | Linux | `Paraglide-<version>-linux-x64.AppImage` | Or the portable `.tar.gz`. |
 
 Updates are built in: Paraglide asks once, then checks these releases once a day — approve and it keeps itself current.
 
-Prefer to build it yourself? See [Setup](#setup).
+Prefer to build it yourself? See [Build from source](#build-from-source).
 
 ## Safety
 
