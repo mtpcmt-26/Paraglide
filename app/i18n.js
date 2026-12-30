@@ -1144,6 +1144,12 @@ const korean = {
   "Clear all memory": "메모리 모두 지우기",
   "Tap again to clear all memory": "다시 눌러 메모리 모두 지우기",
   "Nothing in memory matches that.": "메모리에 일치하는 항목이 없습니다.",
+  "Pasted.": "붙여넣었습니다.",
+  "You haven’t copied anything yet.": "아직 복사한 항목이 없습니다.",
+  "Nothing you copied matches that.": "복사한 항목 중 일치하는 것이 없습니다.",
+  "Say “paste what I copied about invoices” to search.":
+    "검색하려면 “인보이스에 대해 복사한 내용”이라고 말하세요.",
+  "From clipboard history": "클립보드 기록에서",
   "Name: {name}": "이름: {name}",
   "Address as: {name}": "호칭: {name}",
   "Changes apply to the next request. A live session restarts itself so new memory is recalled.":
@@ -2364,6 +2370,12 @@ const simplifiedChinese = {
   "Clear all memory": "清除全部记忆",
   "Tap again to clear all memory": "再点一次清除全部记忆",
   "Nothing in memory matches that.": "记忆中没有匹配项。",
+  "Pasted.": "已粘贴。",
+  "You haven’t copied anything yet.": "你还没有复制任何内容。",
+  "Nothing you copied matches that.": "复制的内容中没有匹配项。",
+  "Say “paste what I copied about invoices” to search.":
+    "说“粘贴我复制的关于发票的内容”即可搜索。",
+  "From clipboard history": "来自剪贴板历史",
   "Name: {name}": "姓名：{name}",
   "Address as: {name}": "称呼：{name}",
   "Changes apply to the next request. A live session restarts itself so new memory is recalled.":
@@ -3580,6 +3592,12 @@ const traditionalChinese = {
   "Clear all memory": "清除全部記憶",
   "Tap again to clear all memory": "再点一次清除全部記憶",
   "Nothing in memory matches that.": "記憶中沒有符合項。",
+  "Pasted.": "已貼上。",
+  "You haven’t copied anything yet.": "你還沒有複製任何內容。",
+  "Nothing you copied matches that.": "複製的內容中沒有相符項。",
+  "Say “paste what I copied about invoices” to search.":
+    "說“貼上我複製的關於發票的內容”即可搜尋。",
+  "From clipboard history": "來自剪貼簿記錄",
   "Name: {name}": "姓名：{name}",
   "Address as: {name}": "稱呼：{name}",
   "Changes apply to the next request. A live session restarts itself so new memory is recalled.":

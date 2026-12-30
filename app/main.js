@@ -201,7 +201,8 @@ const {
   reviewing,
   reviewCount,
 } = require("./controls/review");
-const { paste } = require("./paste");
+const { paste, MARK, prompt } = require("./paste");
+const { ClipboardHistory, clipboardCommand } = require("./clipboard-history");
 const { createShare, WorkScreen } = require("./share");
 const { capturesOff } = require("./windows-capture");
 const { Login, LOGIN_FLAG } = require("./login");
@@ -4681,6 +4682,58 @@ async function runLocalRequest(input, token, opts) {
     }
     return true;
   }
+  const clip = clipboardCommand(input);
+  if (clip) {
+    try {
+      const empty = clip.query
+        ? tr("Nothing you copied matches that.")
+        : tr("You haven’t copied anything yet.");
+      if (clip.kind === "paste") {
+        const text = clip.query
+          ? clipboardHistory.search(clip.query, 1)[0]
+          : clipboardHistory.latest();
+        if (!text) {
+          finish(empty, "reply");
+          return true;
+        }
+        await paste(text, {
+          places: [
+            clipboard,
+            ...(clipboard.selection ? [clipboard.selection] : []),
+          ],
+          ClipboardItem,
+          signal: guard.signal,
+          send: async () => {
+            // GNOME terminals paste with Shift+Insert; driver.paste exists
+            // only there. Everywhere else sends Ctrl+V (Cmd+V on mac).
+            if (driver.paste) await driver.paste();
+            else await driver.press("primary+v", guard.signal);
+            await delay(250);
+          },
+        });
+        finish(tr("Pasted."), "reply");
+      } else {
+        const hits = clip.query
+          ? clipboardHistory.search(clip.query, 5)
+          : clipboardHistory.list(5);
+        if (!hits.length) {
+          finish(empty, "reply");
+          return true;
+        }
+        const shown = hits.map((text, i) => {
+          const flat = text.replace(/\s*\n\s*/g, " ");
+          const cut = flat.length > 160 ? flat.slice(0, 160) + "…" : flat;
+          return `${i + 1}. ${cut}`;
+        });
+        const body = shown.join("\n");
+        const hint = tr("Say “paste what I copied about invoices” to search.");
+        finish(clip.query ? body : body + "\n" + hint, "reply");
+      }
+    } catch (error) {
+      if (token === epoch) stop(error.message);
+    }
+    return true;
+  }
   const intent = parseDayToday(input, opts);
   if (!intent) return false;
   if (reviewMode() === "all") return false;
@@ -4842,6 +4895,7 @@ async function run(input, command, opts) {
     !step &&
     !target &&
     (parseDayToday(input, opts) ||
+      clipboardCommand(input) ||
       /^(?:please\s+)?(?:remember|forget|what do you remember|do you remember|recall)\b/i.test(
         input.trim(),
       ));
@@ -5146,6 +5200,16 @@ function cleanup() {
   onDevice?.close();
   setup?.close();
 }
+// Clipboard history (app/clipboard-history.js) polls the clipboard from
+// whenReady. The reader skips Paraglide's own paste writes: those carry
+// paste.js's MARK type, so pasting never records itself.
+let clipboardHistory;
+const readClipboardText = async () => {
+  const items = await prompt(() => clipboard.read(), 2000);
+  if (items.some((item) => item.types.includes(MARK))) return null;
+  const text = await prompt(() => clipboard.readText(), 2000);
+  return text || null;
+};
 if (
   !app.requestSingleInstanceLock({ waylandOnly }) ||
   process.argv.includes("--stop")
@@ -5197,6 +5261,15 @@ else
     }
     // Custom commands live in the data folder, next to preferences.json.
     shortcuts.custom = new CustomCommands(app.getPath("userData"));
+    // Clipboard history lives in the same folder. poll() swallows its own
+    // errors, so a hung clipboard costs one skipped round, not the timer.
+    clipboardHistory = new ClipboardHistory(
+      app.getPath("userData"),
+      readClipboardText,
+    );
+    setInterval(() => {
+      clipboardHistory.poll();
+    }, 2000);
     packagedWhisper();
     // Before any window is made, so the first paint is already glass or
     // solid as chosen. Wayland keeps only the language, so glass is on.

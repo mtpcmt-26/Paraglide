@@ -119,4 +119,6 @@ async function paste(
   }
   if (!restored) throw Error("Couldn’t put your clipboard back.");
 }
-module.exports = { paste, MARK };
+// prompt is exported for app/main.js, whose clipboard-history poller needs
+// the same hung-clipboard deadline this module's reads already use.
+module.exports = { paste, MARK, prompt };

@@ -33,6 +33,10 @@ This needs a window the system can identify on Mac, Windows or X11 at 100% scale
 
 Type `check my computer` to open **Settings → Access**. Choose **Check my computer** to run the local checks, then **Check again** after fixing a problem. The results show display size and scale, capture, focus, pointer and voice readiness separately. No clicks, typing or audio recordings are involved. The test picture is discarded. Screen capture is skipped in One window only.
 
+## Clipboard memory
+
+Paraglide keeps the text you copy in a private history: the 50 most recent copies, text only, in the Paraglide data folder. Type `paste what I copied` to paste the newest, `paste what I copied about invoices` to paste the newest match, or `clipboard history` to see the last few. Paraglide restores the clipboard after pasting, so the history never changes by itself.
+
 ## Use a separate browser window
 
 Type `open browser https://example.org/` to open a site in a temporary window. On a page with those controls, `browser type Search = ferry tickets` replaces the contents of **Search**, and `browser click Find` activates **Find**. Use `browser select Sort = Most recent` for a drop-down or `browser in May > click Edit` to pick one row. Each action needs its own approval. Type `close browser` to end the session. The shorter `open browser` still opens your usual browser. [Supported controls and privacy](browser.md)

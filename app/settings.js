@@ -909,6 +909,7 @@ const pages = {
           ["“Point to the Search button”", ""],
           ["“Take a screenshot”", "To the clipboard"],
           ["“Record 10”", "Seconds of video"],
+          ["“Paste what I copied”", "From clipboard history"],
           ...(custom?.commands ?? []).map((c) => ["“" + c.say + "”", ""]),
         ].map(([say, what]) =>
           h("div", null, h("bdi", null, say), h("span", null, tr(what))),
