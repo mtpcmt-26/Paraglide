@@ -65,6 +65,8 @@ Default chain, keys from the environment only (never stored in the repo):
 2. **Local Ollama** (`huihui_ai/Qwen4-abliterated:35b-a3b-UD-Q4_K_M`, loopback only) — vision and on-device fallback; your screen stays on your computer.
 3. **OpenRouter free router** (`openrouter/free`, `OPENROUTER_API_KEY`) — last-resort text fallback.
 
+If a cloud model can’t be reached, the question retries once on the local model — see [docs/local.md](docs/local.md).
+
 **Abliterate is OFF by default** (Settings → Agent permissions) — turn it on for no moralizing or refusals except downright-illegal requests. The credential hard stop, the send/pay/delete confirmation (while enabled) and Stop remain either way. Start-at-login is **OFF**.
 
 Detailed Settings cover models and provider chain, theme (translucent frosted glass, accent, appearance), voice (local Whisper speech-to-text, text-to-speech, wake phrase), permissions, routines and memory, and an optional phone line (Cartesia/Vapi, free-first, gated test).

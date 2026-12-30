@@ -60,6 +60,7 @@ const Live = require("./realtime");
 const { Gemini } = require("./gemini");
 const LocalVision = require("./local-vision");
 const MiniCPM = require("./minicpm");
+const { offlineNetwork } = require("./offline-retry");
 const { Vercel, CustomGateway, gatewayModels } = require("./vercel");
 const { DeepSeek, deepseekModels } = require("./deepseek");
 const {
@@ -3598,7 +3599,7 @@ const privatePace = { slow: false };
 // whether frames already dropped a tier) must survive reconnects,
 // not reset to full-size frames on every new client.
 const localPace = { slow: false };
-function connect() {
+function connect(as) {
   if (waylandOnly) throw Error(tr(localOnlyMessage));
   if (!configured())
     throw Error(
@@ -3607,8 +3608,8 @@ function connect() {
       ),
     );
   clearTimeout(idleTimer);
-  if (live) return live;
-  const mode = provider();
+  if (live && !as) return live;
+  const mode = as || provider();
   const key = apiKey();
   if (slots[mode] && mode !== "custom" && !key)
     throw Error("Check your " + serviceName(mode) + " API key.");
@@ -3683,7 +3684,7 @@ function connect() {
         beforeNextStep = showStop();
     }, 600);
   }
-  return (live = new Client(key, {
+  const client = new Client(key, {
     prepare,
     tr: trace,
     provider: mode,
@@ -3830,7 +3831,19 @@ function connect() {
       clearThinkingBar();
       return hide ?? showStop();
     },
-    error: stop,
+    error: (message) => {
+      const retry = offlineRetry;
+      // Any failure clears the arm: a stale one must not leak into routines.
+      offlineRetry = undefined;
+      if (
+        !retry ||
+        retry.phase !== "cloud" ||
+        retry.epoch !== epoch ||
+        !offlineNetwork(message)
+      )
+        return stop(message);
+      return fallbackToLocal(retry);
+    },
     status: (text) => {
       if (text === "Listening…") {
         // New speech interrupts the previous task before it can finish and
@@ -3892,7 +3905,36 @@ function connect() {
       return frame;
     },
     arm,
-  }));
+  });
+  // A fallback client stays out of the way: the next request builds its own.
+  if (!as) live = client;
+  return client;
+}
+// A cloud request that can't be reached retries once on the local model.
+// The state lives here because the client's error callback is the only place
+// every client family funnels failures through — ask() swallows them.
+let offlineRetry;
+function fallbackToLocal(retry) {
+  // The failed cloud client is done with; a new request must build a fresh one.
+  live = null;
+  const local = connect("ollama");
+  const token = retry.epoch;
+  // A late answer from the local model must not overwrite a newer request.
+  const done = local.done;
+  local.done = (message) => token === epoch && done(message);
+  // Its failures belong to this request alone — never retry again, and a
+  // newer request has already moved epoch on.
+  local.error = (message) => {
+    offlineRetry = undefined;
+    return token === epoch ? stop(message) : undefined;
+  };
+  offlineRetry = { input: retry.input, epoch: token, phase: "local" };
+  local
+    .ask(retry.input)
+    .finally(() => {
+      if (offlineRetry?.phase === "local") offlineRetry = undefined;
+    })
+    .catch(() => {});
 }
 ipcMain.handle("settings", (event) => {
   if (ours(event)) return settings();
@@ -5052,6 +5094,12 @@ async function run(input, command, opts) {
       const request = client.ask(input);
       // Realtime starts its own epoch synchronously inside ask().
       const requestEpoch = epoch;
+      // A cloud that can't be reached retries once on the local model.
+      offlineRetry = ["here", "ollama", "studio", "minicpm"].includes(
+        provider(),
+      )
+        ? undefined
+        : { input, epoch: requestEpoch, phase: "cloud" };
       await request.catch((e) => {
         if (requestEpoch === epoch) client.fail(e.message);
       });

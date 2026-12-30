@@ -1,0 +1,49 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const { offlineNetwork } = require("../app/offline-retry");
+
+// The messages app/chat-completions.js, app/gemini.js and app/realtime.js
+// build when the connection, not the key or the answer, gave out.
+test("connection failures retry on the local model", () => {
+  for (const message of [
+    "ChatGPT timed out. Try again.",
+    "The response from ChatGPT ended early. Check your connection.",
+    "Could not resolve OpenAI. Check your network and DNS.",
+    "The OpenAI connection was refused. Check your network or proxy settings.",
+    "Could not reach OpenAI. Check your network or proxy settings.",
+    "Could not verify the OpenAI server certificate. Check your device clock or contact your network administrator.",
+    "OpenAI request failed. Check your network and API key.",
+    "Disconnected. Try again.",
+    "OpenAI Realtime connection timed out. Try again.",
+    "Lost the connection to Codex.",
+    "Codex disconnected.",
+    "Gemini Live connection timed out.",
+    "Gemini Live connection was reset. Check your network and try again.",
+    "Gemini Live upload stalled. Check your connection.",
+    "Could not resolve the Gemini Live server. Check your network and DNS.",
+    "fetch failed",
+  ])
+    assert.ok(offlineNetwork(message), message);
+});
+
+// Keys, credits, model choices and answers are not the network's fault.
+test("everything else does not retry", () => {
+  for (const message of [
+    "Check your ChatGPT API key.",
+    "OpenAI needs more credits.",
+    "OpenAI rate limit reached. Try again shortly.",
+    "OpenAI returned 500. Check model availability.",
+    "No response from OpenAI.",
+    "No answer from this model.",
+    "Sign in with ChatGPT in Paraglide Settings.",
+    "Codex stopped. Update the Codex CLI and retry.",
+    "Paused · The target changed. Ask again.",
+    "Unsupported tool request.",
+    "Invalid tool arguments from OpenAI.",
+    "Check your local server and try again.",
+    "Start Ollama and install qwen3-vl:2b-instruct before sending a screenshot.",
+    "",
+    undefined,
+  ])
+    assert.ok(!offlineNetwork(message), String(message));
+});
