@@ -1,6 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { offlineNetwork } = require("../app/offline-retry");
+const { offlineNetwork, ownsArm } = require("../app/offline-retry");
 
 // The messages app/chat-completions.js, app/gemini.js and app/realtime.js
 // build when the connection, not the key or the answer, gave out.
@@ -46,4 +46,19 @@ test("everything else does not retry", () => {
     undefined,
   ])
     assert.ok(!offlineNetwork(message), String(message));
+});
+
+// A late local failure must not clear the arm of a newer request: the
+// fallback only clears the exact arm it armed itself.
+test("a local fallback only clears its own arm", () => {
+  const own = { input: "hello", epoch: 7, phase: "local" };
+  assert.ok(ownsArm(own, 7));
+  // A newer request re-armed in the cloud phase.
+  assert.ok(!ownsArm({ input: "next", epoch: 8, phase: "cloud" }, 7));
+  // A newer request already fell back to its own local model.
+  assert.ok(!ownsArm({ input: "next", epoch: 8, phase: "local" }, 7));
+  // The same arm, but its epoch has moved on.
+  assert.ok(!ownsArm(own, 8));
+  // Nothing armed at all.
+  assert.ok(!ownsArm(undefined, 7));
 });

@@ -9,4 +9,10 @@ function offlineNetwork(message) {
   return network.test(String(message || ""));
 }
 
-module.exports = { offlineNetwork };
+// A local fallback clears the retry arm only while it still owns it: a newer
+// request may have re-armed it with a later epoch, or moved on entirely.
+function ownsArm(arm, epoch) {
+  return arm?.phase === "local" && arm.epoch === epoch;
+}
+
+module.exports = { offlineNetwork, ownsArm };

@@ -60,7 +60,7 @@ const Live = require("./realtime");
 const { Gemini } = require("./gemini");
 const LocalVision = require("./local-vision");
 const MiniCPM = require("./minicpm");
-const { offlineNetwork } = require("./offline-retry");
+const { offlineNetwork, ownsArm } = require("./offline-retry");
 const { Vercel, CustomGateway, gatewayModels } = require("./vercel");
 const { DeepSeek, deepseekModels } = require("./deepseek");
 const {
@@ -3929,16 +3929,17 @@ function fallbackToLocal(retry) {
     token === epoch &&
     done(message + "\n\n" + tr("Answered by your local model."));
   // Its failures belong to this request alone — never retry again, and a
-  // newer request has already moved epoch on.
+  // newer request has already moved epoch on. Only clear the arm this
+  // fallback owns: a newer request may have re-armed it in the meantime.
   local.error = (message) => {
-    offlineRetry = undefined;
+    if (ownsArm(offlineRetry, token)) offlineRetry = undefined;
     return token === epoch ? stop(message) : undefined;
   };
   offlineRetry = { input: retry.input, epoch: token, phase: "local" };
   local
     .ask(retry.input)
     .finally(() => {
-      if (offlineRetry?.phase === "local") offlineRetry = undefined;
+      if (ownsArm(offlineRetry, token)) offlineRetry = undefined;
     })
     .catch(() => {});
 }
