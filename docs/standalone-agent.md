@@ -96,10 +96,10 @@ local voice needs Whisper added yourself (see [local.md](local.md)).
 
 Honesty section: the modules above are complete and tested
 (`test/agent-standalone.test.js`), and `createStandaloneAgent` wires
-them together for scripts. The Electron GUI does not yet expose memory,
-routines or the planner evidence trail as screens, but routine firing
+them together for scripts. The Electron GUI does not yet expose the
+planner evidence trail as a screen, but routine firing
 is now hooked up inside the running app: a scheduled request runs with
 the same semantics as typing it in the bar or the chat window, and a
 run missed while busy or unconfigured is consumed, not replayed.
 Desktop control, workflows, form filling, voice and the confirmation
-gates are live in the GUI now.
+gates are live in the GUI now, alongside routines and memory.
