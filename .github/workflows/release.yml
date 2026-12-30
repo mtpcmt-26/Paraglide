@@ -98,12 +98,15 @@ jobs:
         shell: bash
         run: |
           # A tag push needs a release to attach to; create one if missing so
-          # the tag is self-contained. A hand-made release wins (the create
-          # 422s, the view passes). Dispatch runs on branch refs skip this.
+          # the tag is self-contained. Keep it draft until merge-sums publishes
+          # it: verify-downloads runs against a publish-time asset snapshot, so
+          # firing it while assets are still missing skips the other platforms'
+          # legs. A hand-made release wins (the create 422s, the view passes).
+          # Dispatch runs on branch refs skip this.
           case "$GITHUB_REF_NAME" in
             v*)
               gh release create "$GITHUB_REF_NAME" \
-                --title "Paraglide ${GITHUB_REF_NAME#v}" --generate-notes \
+                --title "Paraglide ${GITHUB_REF_NAME#v}" --generate-notes --draft \
                 || gh release view "$GITHUB_REF_NAME" >/dev/null
               ;;
           esac
@@ -124,8 +127,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          api="repos/$GITHUB_REPOSITORY/releases/tags/$GITHUB_REF_NAME"
-          gh api "$api" > release.json
+          # The by-tag endpoint 404s on draft releases, and the create above
+          # leaves the release draft until this job publishes it, so look it
+          # up in the release list instead.
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" > releases.json
+          id=$(jq -r --arg t "$GITHUB_REF_NAME" '[.[] | select(.tag_name == $t)][0].id // empty' releases.json)
+          if [[ -z "$id" ]]; then
+            echo "no release for $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/releases/$id" > release.json
           missing=$(jq '[.assets[] | select(.name != "SHA256SUMS" and .name != "builder-debug.yml" and (.digest // "" | startswith("sha256:") | not))] | length' release.json)
           if [[ "$missing" != "0" ]]; then
             echo "$missing assets have no sha256 digest yet; re-run this job" >&2
@@ -136,4 +147,8 @@ jobs:
           [[ -z "$old" ]] || gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$old"
           url=$(jq -r '.upload_url' release.json)
           curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/octet-stream" --data-binary @SHA256SUMS "${url%\{*}?name=SHA256SUMS"
-          echo "SHA256SUMS now covers $(wc -l < SHA256SUMS) assets"
+          # Publish only once every asset and the merged file are on the
+          # release: verify-downloads fires on release:[published] and skips
+          # legs whose assets are missing from the publish-time snapshot.
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" -f draft=false > /dev/null
+          echo "SHA256SUMS now covers $(wc -l < SHA256SUMS) assets; release published"
