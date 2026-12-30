@@ -1236,6 +1236,7 @@ const korean = {
   "Off. Unreachable cloud providers report the problem instead of retrying locally.":
     "꺼짐. 연결할 수 없는 클라우드 제공자는 로컬로 다시 시도하지 않고 문제를 보고합니다.",
   "Answered by your local model.": "로컬 모델이 응답했습니다.",
+  "Used {tools} to answer.": "{tools}을(를) 사용해서 응답했습니다.",
 };
 
 const simplifiedChinese = {
@@ -2464,6 +2465,7 @@ const simplifiedChinese = {
   "Off. Unreachable cloud providers report the problem instead of retrying locally.":
     "关。无法连接的云端提供方会报告问题，而不是在本地重试。",
   "Answered by your local model.": "由本地模型应答。",
+  "Used {tools} to answer.": "使用 {tools} 应答。",
 };
 
 const traditionalChinese = {
@@ -3692,6 +3694,7 @@ const traditionalChinese = {
   "Off. Unreachable cloud providers report the problem instead of retrying locally.":
     "關。無法連線的雲端提供者會回報問題，而不是在本機重試。",
   "Answered by your local model.": "由本機模型回應。",
+  "Used {tools} to answer.": "使用 {tools} 回應。",
 };
 
 const translations = {

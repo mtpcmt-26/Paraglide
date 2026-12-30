@@ -5060,6 +5060,8 @@ async function run(input, command, opts) {
         (await hermes.detect())
       ) {
         if (token !== epoch) return;
+        // Which tools the agent reached for, in order — the reply shows it.
+        const usedTools = [];
         const turn = hermes.ask({
           baseUrl: hermesBase,
           model: modelSettings(config, providerEnv)[hermesMode],
@@ -5081,6 +5083,9 @@ async function run(input, command, opts) {
             if (token === epoch) ui("answering", text);
           },
           onTool: (name) => {
+            // The trail belongs to this turn even if a newer request has
+            // already moved epoch on; stale results are dropped anyway.
+            usedTools.push(name);
             if (token === epoch) status(tr("Using {name}", { name }));
           },
         });
@@ -5093,7 +5098,11 @@ async function run(input, command, opts) {
         }
         if (token !== epoch) return;
         if (result.sessionId) saveHermesSession(result.sessionId);
-        finish(result.text?.trim() || tr("Done"), "reply");
+        const answer = result.text?.trim() || tr("Done");
+        const trail = usedTools.length
+          ? tr("Used {tools} to answer.", { tools: usedTools.join(", ") })
+          : "";
+        finish(trail ? answer + "\n\n" + trail : answer, "reply");
         return;
       }
       const client = connect();
