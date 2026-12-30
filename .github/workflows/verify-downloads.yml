@@ -64,12 +64,21 @@ jobs:
           cd "$RUNNER_TEMP/downloads"
           base="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
           prefix="Paraglide-${TAG#v}-mac-arm64"
+          x64="Paraglide-${TAG#v}-mac-x64"
           if [[ -z "$DRAFT_ID" ]]; then
             for asset in SHA256SUMS "$prefix.zip" "$prefix.dmg"; do
               curl --fail --silent --show-error --location --retry 3 "$base/$asset" -o "$asset"
             done
+            # SHA256SUMS lists the Intel files only when the release ships
+            # them, so releases from before the Intel build skip this, and
+            # the checks below skip what isn't here.
+            if grep -qF "$x64.zip" SHA256SUMS; then
+              curl --fail --silent --show-error --location --retry 3 "$base/$x64.zip" -o "$x64.zip"
+              curl --fail --silent --show-error --location --retry 3 "$base/$x64.dmg" -o "$x64.dmg"
+            fi
           fi
-          for file in "$prefix.zip" "$prefix.dmg"; do
+          for file in "$prefix.zip" "$prefix.dmg" "$x64.zip" "$x64.dmg"; do
+            [[ -f "$file" ]] || continue
             # Full-line match: a plain name grep also catches the .zip.blockmap
             # line, which is not downloaded here.
             shasum -a 256 "$file" |
@@ -81,6 +90,9 @@ jobs:
             bash "$GITHUB_WORKSPACE/scripts/verify-mac.sh" "$prefix.zip" --test-release
           else
             bash "$GITHUB_WORKSPACE/scripts/verify-mac.sh" "$prefix.zip"
+          fi
+          if [[ -f "$x64.zip" ]]; then
+            bash "$GITHUB_WORKSPACE/scripts/verify-mac.sh" "$x64.zip"
           fi
   # GitHub only lets writers read draft assets. Isolate this permission in a
   # job that never checks out code, unpacks files or runs the downloaded app.
@@ -106,7 +118,14 @@ jobs:
           mkdir staged
           prefix="Paraglide-${TAG#v}"
           case "$PLATFORM" in
-            mac) files=("$prefix-mac-arm64.zip" "$prefix-mac-arm64.dmg") ;;
+            mac)
+              files=("$prefix-mac-arm64.zip" "$prefix-mac-arm64.dmg")
+              # Only drafts that shipped an Intel build stage it, so older
+              # drafts still verify.
+              if jq -e --arg name "$prefix-mac-x64.zip" '[.assets[] | select(.name == $name and .state == "uploaded")] | length == 1' draft.json > /dev/null; then
+                files+=("$prefix-mac-x64.zip" "$prefix-mac-x64.dmg")
+              fi
+              ;;
             windows) files=("$prefix-win-x64-Setup.exe" "$prefix-win-x64.zip") ;;
             linux) files=("$prefix-linux-x64.AppImage" "$prefix-linux-x64.tar.gz") ;;
             *) echo 'Select mac, windows or linux for draft verification.' >&2; exit 1 ;;
