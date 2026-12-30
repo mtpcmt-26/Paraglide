@@ -668,3 +668,174 @@ test("a seeded conversation continues, and every answer is saved back", async ()
   client.close();
   assert.equal(saved.length, 1);
 });
+
+test("a plan tool call runs step by step and the trail goes back to the model", async () => {
+  const errors = [],
+    answers = [],
+    acts = [],
+    bodies = [];
+  const client = makeClient(async (_, { body }) => {
+    bodies.push(JSON.parse(body));
+    if (bodies.length === 1)
+      return Response.json({
+        choices: [
+          {
+            message: {
+              tool_calls: [
+                {
+                  id: "call_p1",
+                  type: "function",
+                  function: {
+                    name: "plan",
+                    arguments: JSON.stringify({
+                      steps: [
+                        {
+                          title: "Open Notes",
+                          verify: "Notes is open",
+                          steps: [
+                            { action: "open", text: "Notes", effect: "none" },
+                          ],
+                        },
+                        {
+                          title: "Type the title",
+                          verify: "The title shows",
+                          steps: [
+                            { action: "type", text: "Hello", effect: "none" },
+                          ],
+                        },
+                      ],
+                    }),
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      });
+    return Response.json({
+      choices: [{ message: { content: "Done — both steps verified." } }],
+    });
+  }, errors);
+  client.act = async (steps) => {
+    acts.push(steps);
+    return "ok";
+  };
+  client.done = (text) => answers.push(text);
+  await client.ask("Open Notes and type Hello");
+  assert.deepEqual(
+    bodies[0].tools.map((entry) => entry.function.name),
+    ["desktop", "plan"],
+  );
+  assert.equal(acts.length, 2);
+  const trail = bodies[1].messages.find(({ role }) => role === "tool").content;
+  assert.match(trail, /^Plan done\./);
+  assert.match(trail, /1\. Open Notes: done — ok/);
+  assert.match(trail, /2\. Type the title: done — ok/);
+  assert.deepEqual(answers, ["Done — both steps verified."]);
+  assert.deepEqual(errors, []);
+});
+
+test("a malformed plan call asks for a correction on the same screen", async () => {
+  const errors = [],
+    answers = [],
+    bodies = [];
+  const client = makeClient(async (_, { body }) => {
+    bodies.push(JSON.parse(body));
+    if (bodies.length === 1)
+      return Response.json({
+        choices: [
+          {
+            message: {
+              tool_calls: [
+                {
+                  id: "call_p1",
+                  type: "function",
+                  function: {
+                    name: "plan",
+                    arguments: JSON.stringify({ steps: [] }),
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      });
+    // The correction round reuses the screen, so the last message is still
+    // the original one, now carrying the correction.
+    const last = bodies.at(-1).messages.at(-1);
+    assert.equal(last.role, "user");
+    assert.ok(
+      last.content.some((part) =>
+        part.text?.startsWith("Nothing ran in your last plan call."),
+      ),
+    );
+    return Response.json({
+      choices: [{ message: { content: "Nothing to do." } }],
+    });
+  }, errors);
+  client.done = (text) => answers.push(text);
+  await client.ask("Check the screen");
+  assert.equal(bodies.length, 2);
+  assert.deepEqual(answers, ["Nothing to do."]);
+  assert.deepEqual(errors, []);
+});
+
+test("a plan step that sent nothing is retried, then verified", async () => {
+  const errors = [],
+    answers = [],
+    bodies = [];
+  const client = makeClient(async (_, { body }) => {
+    bodies.push(JSON.parse(body));
+    if (bodies.length === 1)
+      return Response.json({
+        choices: [
+          {
+            message: {
+              tool_calls: [
+                {
+                  id: "call_p1",
+                  type: "function",
+                  function: {
+                    name: "plan",
+                    arguments: JSON.stringify({
+                      steps: [
+                        {
+                          title: "Click save",
+                          verify: "Saved",
+                          steps: [
+                            {
+                              action: "click",
+                              x: 500,
+                              y: 500,
+                              effect: "none",
+                            },
+                          ],
+                        },
+                      ],
+                    }),
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      });
+    return Response.json({ choices: [{ message: { content: "Done." } }] });
+  }, errors);
+  let attempts = 0;
+  client.bind = () => {
+    const run = async () => {
+      attempts += 1;
+      return attempts > 1 ? "Saved" : "";
+    };
+    run.unsent = () => attempts === 1;
+    return run;
+  };
+  client.done = (text) => answers.push(text);
+  await client.ask("Click save");
+  assert.equal(attempts, 2);
+  const trail = bodies[1].messages.find(({ role }) => role === "tool").content;
+  assert.match(trail, /1\. Click save: done after 2 attempts — Saved/);
+  assert.deepEqual(answers, ["Done."]);
+  assert.deepEqual(errors, []);
+});

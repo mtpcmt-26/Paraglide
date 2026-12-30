@@ -14,6 +14,7 @@ const {
   voiceStatus,
 } = require("../app/agent");
 const { tool } = require("../app/commands");
+const { normalizePlan, planTrail } = require("../app/agent/planner");
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "paraglide-agent-"));
 
@@ -372,4 +373,41 @@ test("standalone agent wires memory, routines, tools and the loop", async () => 
     { id: "a", title: "Check inbox", verify: "Inbox is shown" },
   ]);
   assert.equal(result.status, "done");
+});
+
+test("a normalized plan step keeps the executor data it was given", () => {
+  const [step] = normalizePlan({
+    steps: [
+      {
+        title: "Open Notes",
+        verify: "Notes is open",
+        steps: [{ action: "open", text: "Notes", effect: "none" }],
+      },
+    ],
+  });
+  assert.deepEqual(step.steps, [
+    { action: "open", text: "Notes", effect: "none" },
+  ]);
+  assert.equal(step.title, "Open Notes");
+  assert.equal(step.id, "step-1");
+  assert.equal(step.retryable, true);
+});
+
+test("planTrail reports each step with its evidence", () => {
+  assert.equal(
+    planTrail({
+      status: "done",
+      steps: [
+        {
+          id: "step-1",
+          title: "Open Notes",
+          status: "done",
+          attempts: 2,
+          evidence: "opened",
+        },
+        { id: "step-2", title: "Type", status: "failed", attempts: 1 },
+      ],
+    }),
+    "Plan done.\n1. Open Notes: done after 2 attempts — opened\n2. Type: failed",
+  );
 });

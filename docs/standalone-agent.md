@@ -96,10 +96,18 @@ local voice needs Whisper added yourself (see [local.md](local.md)).
 
 Honesty section: the modules above are complete and tested
 (`test/agent-standalone.test.js`), and `createStandaloneAgent` wires
-them together for scripts. The Electron GUI does not yet expose the
-planner evidence trail as a screen, but routine firing
-is now hooked up inside the running app: a scheduled request runs with
-the same semantics as typing it in the bar or the chat window, and a
-run missed while busy or unconfigured is consumed, not replayed.
-Desktop control, workflows, form filling, voice and the confirmation
-gates are live in the GUI now, alongside routines and memory.
+them together for scripts. The planner is live in the GUI as well: the
+shared client loop offers it as a `plan` tool next to `desktop`, every
+step runs on a fresh screen with the desktop guard checking the batch,
+progress streams per step, and the evidence trail goes back to the
+model as the tool result. That covers the ChatCompletions clients
+(OpenAI, OpenRouter, Vercel, DeepSeek, Nvidia, TrustedRouter and custom
+gateways); Gemini, local vision, MiniCPM and the realtime clients keep
+their own loops and offer desktop actions only. There is still no
+dedicated plan screen, and `formFillPlan` stays script-only — in the
+GUI, form filling is the browser commands. Routine firing is hooked up
+inside the running app: a scheduled request runs with the same
+semantics as typing it in the bar or the chat window, and a run missed
+while busy or unconfigured is consumed, not replayed. Desktop control,
+workflows, form filling, voice and the confirmation gates are live in
+the GUI now, alongside routines and memory.

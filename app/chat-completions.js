@@ -4,8 +4,10 @@ const { readMessage, IncompleteResponseError } = require("./chat-stream");
 const { quickFor } = require("./realtime");
 const {
   tool,
+  planTool,
   validate,
   maxSteps,
+  maxPlanSteps,
   InvalidPlan,
   LocalCommands,
   oneAtATime,
@@ -14,6 +16,7 @@ const {
   longPause,
 } = require("./commands");
 const { View, desktopTool } = require("./zoom");
+const { runPlan, planTrail, normalizePlan } = require("./agent/planner");
 const { isDryRunPreview } = require("./paraglide");
 
 // This check only adds a hint to the displayed answer. Some gateways leave
@@ -269,7 +272,12 @@ class ChatCompletions {
         }
         const [call, ...others] = message.tool_calls;
         for (const each of message.tool_calls) {
-          if (dialogue || !each?.id || each.function?.name !== tool.name)
+          if (
+            dialogue ||
+            !each?.id ||
+            (each.function?.name !== tool.name &&
+              each.function?.name !== planTool.name)
+          )
             throw Error("Unsupported tool request.");
           if (typeof each.id !== "string" || seen.has(each.id))
             throw Error("Paused · Duplicate tool request.");
@@ -280,6 +288,85 @@ class ChatCompletions {
           parsed = JSON.parse(call.function.arguments);
         } catch {
           throw Error("Invalid tool arguments from " + label + ".");
+        }
+        if (call.function.name === planTool.name) {
+          let plan;
+          try {
+            plan = normalizePlan(parsed);
+          } catch (error) {
+            // Nothing ran, so the screen is unchanged: like a bad desktop
+            // call, a correction round reuses it.
+            correctionRound = i + 1;
+            messages.at(-1).content.push({
+              type: "text",
+              text:
+                `Nothing ran in your last plan call. ${error.message} ` +
+                `Send 1 to ${maxPlanSteps} steps, each with a title, a verify ` +
+                `description and 1 to ${maxSteps} desktop actions, or answer ` +
+                `in text if no action is needed.`,
+            });
+            continue;
+          }
+          const total = plan.length;
+          let position = 0;
+          // One act per read, and reads happen per step, so every step sees
+          // a fresh screen. `sent` says whether anything reached the
+          // machine; that is all verify can honestly claim.
+          let sent = true;
+          const report = await runPlan(plan, {
+            signal: turn.signal,
+            execute: async (step, attempt) => {
+              if (attempt === 1) position += 1;
+              this.status(`Plan step ${position} of ${total}: ${step.title}…`);
+              const shot = await view.read(() => !turn.signal.aborted, box);
+              if (!shot)
+                throw {
+                  uncertain: true,
+                  message: "Cancelled before this step ran.",
+                };
+              let next;
+              try {
+                next = view.resolve(step.steps);
+              } catch (error) {
+                // A step whose actions do not validate cannot be fixed by
+                // running it again.
+                throw Object.assign(error, {
+                  retryable: false,
+                  message: error.hint
+                    ? `${error.message}. ${error.hint}`
+                    : error.message,
+                });
+              }
+              box = next.box;
+              if (next.box) {
+                sent = true;
+                return "Read only. No input sent.";
+              }
+              const out = await view.act(next.steps);
+              sent = !view.unsent;
+              return out || "Executed";
+            },
+            verify: (step, result) =>
+              sent
+                ? { ok: true, evidence: String(result ?? "") }
+                : { ok: false, evidence: "Nothing was sent." },
+          });
+          if (turn.signal.aborted) return;
+          messages.at(-1).content.splice(1);
+          messages.push(
+            message,
+            {
+              role: "tool",
+              tool_call_id: call.id,
+              content: planTrail(report),
+            },
+            ...others.map(({ id }) => ({
+              role: "tool",
+              tool_call_id: id,
+              content: oneAtATime,
+            })),
+          );
+          continue;
         }
         let next;
         try {
@@ -358,7 +445,17 @@ class ChatCompletions {
       messages,
       tools: dialogue
         ? undefined
-        : [{ type: "function", function: { name, description, parameters } }],
+        : [
+            { type: "function", function: { name, description, parameters } },
+            {
+              type: "function",
+              function: {
+                name: planTool.name,
+                description: planTool.description,
+                parameters: planTool.parameters,
+              },
+            },
+          ],
       ...this.options?.(),
     };
   }

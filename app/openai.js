@@ -1,6 +1,7 @@
 const { WhisperGateway } = require("./vercel");
 const { events } = require("./chat-stream");
 const { desktopTool } = require("./zoom");
+const { planTool } = require("./commands");
 
 // OpenAI's current models only call tools through the Responses API. The rest
 // of a request is the same as for the other services, so translate both ways.
@@ -91,7 +92,16 @@ class OpenAI extends WhisperGateway {
       input: input(messages),
       tools: dialogue
         ? undefined
-        : [{ type: "function", name, description, parameters, strict: false }],
+        : [
+            { type: "function", name, description, parameters, strict: false },
+            {
+              type: "function",
+              name: planTool.name,
+              description: planTool.description,
+              parameters: planTool.parameters,
+              strict: false,
+            },
+          ],
     };
   }
   read(response, signal, onText) {

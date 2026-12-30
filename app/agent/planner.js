@@ -25,6 +25,9 @@ function normalizePlan(plan) {
     if (!step.title && !step.tool)
       throw Error(`Plan step ${id} needs a title or a tool.`);
     return {
+      // Executor data passes through (the GUI runs step.steps as desktop
+      // actions); the normalized fields below win over anything sent.
+      ...step,
       id,
       title: String(step.title || step.tool),
       tool: step.tool || null,
@@ -205,4 +208,27 @@ function formFillPlan(fields) {
   return { steps };
 }
 
-module.exports = { runPlan, normalizePlan, formFillPlan, DEFAULT_RETRY_CAP };
+// The trail is the tool result the model gets back: what actually happened,
+// step by step, so it can carry on from the steps that ran instead of
+// assuming the whole plan did.
+function planTrail({ status, steps }) {
+  const lines = steps.map(
+    (step, index) =>
+      `${index + 1}. ${step.title}: ${step.status}` +
+      (step.attempts > 1 ? ` after ${step.attempts} attempts` : "") +
+      (step.error
+        ? ` — ${step.error}`
+        : step.evidence
+          ? ` — ${step.evidence}`
+          : ""),
+  );
+  return [`Plan ${status}.`, ...lines].join("\n");
+}
+
+module.exports = {
+  runPlan,
+  normalizePlan,
+  formFillPlan,
+  planTrail,
+  DEFAULT_RETRY_CAP,
+};

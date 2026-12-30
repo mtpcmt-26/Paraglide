@@ -371,6 +371,44 @@ const tool = {
     },
   },
 };
+const maxPlanSteps = 10;
+// The planner (app/agent/planner.js) as a tool: the model proposes the whole
+// job at once, each step runs on a fresh screen, and the guard checks the
+// batch before the next step starts. A step the model can only describe after
+// seeing an intermediate screen belongs in a later desktop call instead.
+const planTool = {
+  type: "function",
+  name: "plan",
+  description:
+    "Propose an ordered plan for work you can fully describe before the first step runs. Each step gets a fresh screen and is checked against its verify description before the next starts, with capped retries. Prefer this over repeated desktop calls when the whole job is known; leave any step that depends on what you will only see after earlier steps for a later desktop call.",
+  parameters: {
+    type: "object",
+    required: ["steps"],
+    properties: {
+      steps: {
+        type: "array",
+        minItems: 1,
+        maxItems: maxPlanSteps,
+        items: {
+          type: "object",
+          required: ["title", "verify", "steps"],
+          properties: {
+            title: {
+              type: "string",
+              description: "Short name shown in the plan trail.",
+            },
+            verify: {
+              type: "string",
+              description:
+                "What must be true on screen for this step to count as done. The step is checked with evidence and reported back; without it the plan stops as unverified.",
+            },
+            steps: tool.parameters.properties.steps,
+          },
+        },
+      },
+    },
+  },
+};
 // Only these validation errors may request a new plan before dispatch. The hint
 // tells the model what to change. A reference to a control, a view boundary or a
 // driver failure must never request another click.
@@ -599,6 +637,8 @@ module.exports = {
   validate,
   validateModel,
   tool,
+  planTool,
+  maxPlanSteps,
   maxSteps,
   maxRounds,
   longPause,
