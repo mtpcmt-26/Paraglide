@@ -69,6 +69,10 @@ const dryRunOn = (config = {}) => config.dryRun === true;
 // permissions. Everything else executes without asking. Credentials and
 // downright-illegal requests stay hard stops regardless (see gates below).
 const confirmSendBuyOn = (config = {}) => config.confirmSendBuy !== false;
+// Offline fallback is ON unless explicitly turned off: when a cloud
+// provider can't be reached, the request retries once on the local model
+// (fallbackToLocal in main.js) instead of reporting the failure.
+const offlineFallbackOn = (config = {}) => config.offlineFallback !== false;
 function normalUse(config = {}) {
   if (config.dryRun === true && config.dryRunChosen === undefined)
     return { ...config, dryRun: false, dryRunChosen: true };
@@ -236,6 +240,7 @@ module.exports = {
   abliterateOn,
   dryRunOn,
   confirmSendBuyOn,
+  offlineFallbackOn,
   normalUse,
   vision,
   personaFor,

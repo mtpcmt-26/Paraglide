@@ -14,6 +14,7 @@ const options = {
   oneWindow: flag,
   automaticUpdates: flag,
   abliterate: flag,
+  offlineFallback: flag,
   dryRun: flag,
   confirmSendBuy: flag,
   translucent: flag,

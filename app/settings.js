@@ -698,6 +698,16 @@ const pages = {
         attempt((on) => set("abliterate", on)),
       ),
       toggles(
+        tr("Offline fallback"),
+        tr(
+          prefs.offlineFallback !== false
+            ? "On. When a cloud provider can’t be reached, the request retries once on the local model."
+            : "Off. Unreachable cloud providers report the problem instead of retrying locally.",
+        ),
+        prefs.offlineFallback !== false,
+        attempt((on) => set("offlineFallback", on)),
+      ),
+      toggles(
         tr("Hermes agent"),
         tr(
           prefs.detail?.agentEngine !== "builtin"

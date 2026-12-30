@@ -84,6 +84,7 @@ const {
   abliterateBlock,
   dryRunOn,
   confirmSendBuyOn,
+  offlineFallbackOn,
   normalUse,
   dryRunPreview,
   personaFor,
@@ -977,6 +978,7 @@ function settings() {
     packaged: app.isPackaged,
     automaticUpdates: config.automaticUpdates === true,
     abliterate: abliterateOn(config),
+    offlineFallback: offlineFallbackOn(config),
     dryRun: dryRunOn(config),
     confirmSendBuy: confirmSendBuyOn(config),
     updatesItself: updates.installs(),
@@ -3920,8 +3922,12 @@ function fallbackToLocal(retry) {
   const local = connect("ollama");
   const token = retry.epoch;
   // A late answer from the local model must not overwrite a newer request.
+  // The reply says where it came from: a silent fallback would leave the
+  // person wondering why the answer arrived from nowhere.
   const done = local.done;
-  local.done = (message) => token === epoch && done(message);
+  local.done = (message) =>
+    token === epoch &&
+    done(message + "\n\n" + tr("Answered by your local model."));
   // Its failures belong to this request alone — never retry again, and a
   // newer request has already moved epoch on.
   local.error = (message) => {
@@ -5094,12 +5100,13 @@ async function run(input, command, opts) {
       const request = client.ask(input);
       // Realtime starts its own epoch synchronously inside ask().
       const requestEpoch = epoch;
-      // A cloud that can't be reached retries once on the local model.
-      offlineRetry = ["here", "ollama", "studio", "minicpm"].includes(
-        provider(),
-      )
-        ? undefined
-        : { input, epoch: requestEpoch, phase: "cloud" };
+      // A cloud that can't be reached retries once on the local model,
+      // unless the person turned that off in Settings.
+      offlineRetry =
+        !offlineFallbackOn(config) ||
+        ["here", "ollama", "studio", "minicpm"].includes(provider())
+          ? undefined
+          : { input, epoch: requestEpoch, phase: "cloud" };
       await request.catch((e) => {
         if (requestEpoch === epoch) client.fail(e.message);
       });
