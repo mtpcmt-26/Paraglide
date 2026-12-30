@@ -22,13 +22,13 @@
 
 ## Buufadhaa
 
-[Paraglide v0.9.18](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.9.18) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Paraglide v0.10.0](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.10.0) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Sirna | Buufadhaa | Fe’uu |
 | --- | --- | --- |
-| macOS · Apple Silicon · v0.9.18 | [**DMG**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.zip) | DMG banaatii Paraglide gara **Applications** harkisaa. |
-| Windows · x64 · v0.9.18 | [**EXE**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64.zip) | `Setup.exe` kaasaa. ZIP yoo filattan, galmee guutuu baasuun `Paraglide.exe` banaa. |
-| Linux · x64 · v0.9.18 | [**AppImage**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.AppImage) · [**tar.gz**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.tar.gz) | [Meeshaalee deeskitooppii](../linux.md) fe’aa, faayila hiikaatii `./paraglide` kaasaa. AppImage kaasuuf (`chmod +x Paraglide-0.9.18-linux-x64.AppImage && ./Paraglide-0.9.18-linux-x64.AppImage`). |
+| macOS · Apple Silicon · v0.10.0 | [**DMG**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-mac-arm64.zip) | DMG banaatii Paraglide gara **Applications** harkisaa. |
+| Windows · x64 · v0.10.0 | [**EXE**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-win-x64.zip) | `Setup.exe` kaasaa. ZIP yoo filattan, galmee guutuu baasuun `Paraglide.exe` banaa. |
+| Linux · x64 · v0.10.0 | [**AppImage**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-linux-x64.tar.gz) | [Meeshaalee deeskitooppii](../linux.md) fe’aa, faayila hiikaatii `./paraglide` kaasaa. AppImage kaasuuf (`chmod +x Paraglide-0.10.0-linux-x64.AppImage && ./Paraglide-0.10.0-linux-x64.AppImage`). |
 
 Paakeejjiin Mac fi Windows mallatteeffaman. Apple sagantaa Mac fi fakkii diskii mirkaneesse. X11 `xdotool` fayyadama. Omarchy irratti qajeelfama Hyprland hordofaa, barruu ol kaasuuf fi furtuu gabaabaa qindeessuuf. Hyprland iskiriinii hojii irra jiru tokko barbaada.
 

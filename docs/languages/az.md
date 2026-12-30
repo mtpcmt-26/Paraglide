@@ -22,13 +22,13 @@
 
 ## Yükləmə
 
-[Paraglide v0.9.18](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.9.18) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Paraglide v0.10.0](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.10.0) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Əməliyyat sistemi | Yükləmə | Quraşdırma |
 | --- | --- | --- |
-| macOS · Apple Silicon · v0.9.18 | [**DMG**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.zip) | DMG-ni açın və Paraglide-ni **Applications** qovluğuna sürükləyin. |
-| Windows · x64 · v0.9.18 | [**EXE**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64.zip) | `Setup.exe` faylını başladın. ZIP üçün bütün qovluğu çıxarın və `Paraglide.exe` faylını açın. |
-| Linux · x64 · v0.9.18 | [**AppImage**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.AppImage) · [**tar.gz**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.tar.gz) | [Masaüstü alətlərini](../linux.md) quraşdırın, arxivi çıxarın və `./paraglide` əmrini icra edin. AppImage-i işə salmaq üçün (`chmod +x Paraglide-0.9.18-linux-x64.AppImage && ./Paraglide-0.9.18-linux-x64.AppImage`). |
+| macOS · Apple Silicon · v0.10.0 | [**DMG**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-mac-arm64.zip) | DMG-ni açın və Paraglide-ni **Applications** qovluğuna sürükləyin. |
+| Windows · x64 · v0.10.0 | [**EXE**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-win-x64.zip) | `Setup.exe` faylını başladın. ZIP üçün bütün qovluğu çıxarın və `Paraglide.exe` faylını açın. |
+| Linux · x64 · v0.10.0 | [**AppImage**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-linux-x64.tar.gz) | [Masaüstü alətlərini](../linux.md) quraşdırın, arxivi çıxarın və `./paraglide` əmrini icra edin. AppImage-i işə salmaq üçün (`chmod +x Paraglide-0.10.0-linux-x64.AppImage && ./Paraglide-0.10.0-linux-x64.AppImage`). |
 
 Mac və Windows paketləri imzalanıb. Apple Mac tətbiqini və disk təsvirini notarial qaydada təsdiqləyib. X11 üçün `xdotool` lazımdır. Omarchy-də paneli üzən pəncərə kimi açmaq və qısayollar təyin etmək üçün Hyprland təlimatına baxın. Hyprland-da yalnız bir ekranı aktiv saxlayın.
 

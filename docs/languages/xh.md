@@ -22,13 +22,13 @@
 
 ## Khuphela
 
-[Paraglide v0.9.18](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.9.18) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Paraglide v0.10.0](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.10.0) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Inkqubo | Khuphela | Ufakelo |
 | --- | --- | --- |
-| macOS · Apple Silicon · v0.9.18 | [**DMG**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.zip) | Vula i-DMG, utsalele i-Paraglide kwifolda ethi **Applications**. |
-| Windows · x64 · v0.9.18 | [**EXE**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64.zip) | Qalisa i-`Setup.exe`. Ukuba ukhethe i-ZIP, khupha yonke ifolda uze uvule i-`Paraglide.exe`. |
-| Linux · x64 · v0.9.18 | [**AppImage**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.AppImage) · [**tar.gz**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.tar.gz) | Faka [izixhobo zedesktop](../linux.md), khupha iifayile uze usebenzise `./paraglide`. Ukuqalisa i-AppImage (`chmod +x Paraglide-0.9.18-linux-x64.AppImage && ./Paraglide-0.9.18-linux-x64.AppImage`). |
+| macOS · Apple Silicon · v0.10.0 | [**DMG**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-mac-arm64.zip) | Vula i-DMG, utsalele i-Paraglide kwifolda ethi **Applications**. |
+| Windows · x64 · v0.10.0 | [**EXE**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-win-x64.zip) | Qalisa i-`Setup.exe`. Ukuba ukhethe i-ZIP, khupha yonke ifolda uze uvule i-`Paraglide.exe`. |
+| Linux · x64 · v0.10.0 | [**AppImage**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-linux-x64.tar.gz) | Faka [izixhobo zedesktop](../linux.md), khupha iifayile uze usebenzise `./paraglide`. Ukuqalisa i-AppImage (`chmod +x Paraglide-0.10.0-linux-x64.AppImage && ./Paraglide-0.10.0-linux-x64.AppImage`). |
 
 Iipakethe zeMac neWindows zisayiniwe. I-Apple iqinisekise usetyenziso lweMac nomfanekiso wediski. I-X11 isebenzisa `xdotool`. Kwi-Omarchy landela isikhokelo seHyprland sokwenza ibha idade nokuseta iindlela ezimfutshane. IHyprland ifuna isikrini esinye esisebenzayo.
 

@@ -22,13 +22,13 @@
 
 ## Letöltés és telepítés
 
-[Paraglide v0.9.18](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.9.18) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/SHA256SUMS) · [Fordítás forráskódból](#build-from-source)
+[Paraglide v0.10.0](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.10.0) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/SHA256SUMS) · [Fordítás forráskódból](#build-from-source)
 
 | Platform | Letöltés | Beépítés |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.zip) | Macen húzd az Paraglidet a DMG-fájlból az **Applications** mappába. |
-| Windows · x64 | [Setup.exe](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64.zip) | Windowson futtasd a `Setup.exe` fájlt. A hordozható ZIP-re, húzza ki az egész mappát és indítsa `Paraglide.exe`. |
-| Linux · x64 | [AppImage](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.AppImage) · [tar.gz](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.tar.gz) | **AppImage** — `chmod +x Paraglide-0.9.18-linux-x64.AppImage` → `./Paraglide-0.9.18-linux-x64.AppImage`. **tar.gz** — Linuxon telepítsd az eszközöket, majd kicsomagolás után futtasd a `./paraglide` parancsot. [Linux útmutató](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-mac-arm64.zip) | Macen húzd az Paraglidet a DMG-fájlból az **Applications** mappába. |
+| Windows · x64 | [Setup.exe](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-win-x64.zip) | Windowson futtasd a `Setup.exe` fájlt. A hordozható ZIP-re, húzza ki az egész mappát és indítsa `Paraglide.exe`. |
+| Linux · x64 | [AppImage](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-linux-x64.AppImage) · [tar.gz](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Paraglide-0.10.0-linux-x64.AppImage` → `./Paraglide-0.10.0-linux-x64.AppImage`. **tar.gz** — Linuxon telepítsd az eszközöket, majd kicsomagolás után futtasd a `./paraglide` parancsot. [Linux útmutató](../linux.md) |
 
 Frissítést a tálcán vagy itt kereshet: **Settings → More → Updates**. Az Paraglide naponta egyszer letölti az új verziókat a GitHubról, és kilépéskor telepíti őket. A `tar.gz` archívumot kézzel kell frissíteni.
 

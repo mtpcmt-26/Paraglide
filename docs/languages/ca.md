@@ -22,13 +22,13 @@
 
 ## Baixada i instal·lació
 
-[Paraglide v0.9.18](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.9.18) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/SHA256SUMS) · [Compilació des del codi font](#build-from-source)
+[Paraglide v0.10.0](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.10.0) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/SHA256SUMS) · [Compilació des del codi font](#build-from-source)
 
 | Plataforma | Descargar | Installació |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.zip) | Al Mac, arrossega l’Paraglide del DMG a **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64.zip) | Al Windows, executa `Setup.exe`. Per a la ZIP portàtil, extraure tota la carpeta i iniciar `Paraglide.exe`. |
-| Linux · x64 | [AppImage](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.AppImage) · [tar.gz](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.tar.gz) | **AppImage** — `chmod +x Paraglide-0.9.18-linux-x64.AppImage` → `./Paraglide-0.9.18-linux-x64.AppImage`. **tar.gz** — Al Linux, instal·la les eines, descomprimeix l’arxiu i executa `./paraglide`. [Guia Linux](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-mac-arm64.zip) | Al Mac, arrossega l’Paraglide del DMG a **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-win-x64.zip) | Al Windows, executa `Setup.exe`. Per a la ZIP portàtil, extraure tota la carpeta i iniciar `Paraglide.exe`. |
+| Linux · x64 | [AppImage](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-linux-x64.AppImage) · [tar.gz](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Paraglide-0.10.0-linux-x64.AppImage` → `./Paraglide-0.10.0-linux-x64.AppImage`. **tar.gz** — Al Linux, instal·la les eines, descomprimeix l’arxiu i executa `./paraglide`. [Guia Linux](../linux.md) |
 
 Busca actualitzacions des de la safata o a **Settings → More → Updates**. Paraglide baixa les versions noves de GitHub un cop al dia i les instal·la quan el tanques. L’arxiu `tar.gz` l’actualitzes tu.
 

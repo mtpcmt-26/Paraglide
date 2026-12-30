@@ -22,15 +22,15 @@
 
 ## Yuklab olish
 
-[Paraglide v0.9.18](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.9.18) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Paraglide v0.10.0](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.10.0) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 Yangilanishlarni tizim panelidan yoki **Settings → More → Updates** bo‘limidan qidiring. Paraglide kuniga bir marta GitHub’dan yangi versiyalarni oladi va uni yopganingizda o‘rnatadi. `tar.gz` arxivini o‘zingiz yangilaysiz.
 
 | OS | Yuklab olish | O‘rnatish |
 | --- | --- | --- |
-| macOS · Apple Silicon · v0.9.18 | [DMG](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.zip) | DMG faylini ochib, Paraglide’ni **Applications** jildiga torting. |
-| Windows · x64 · v0.9.18 | [Setup EXE](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64.zip) | O‘rnatkichni ishga tushiring. ZIP arxivini to‘liq ochib, `Paraglide.exe` faylini ishga tushiring. |
-| Linux · x64 · v0.9.18 | [AppImage](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.AppImage) · [tar.gz](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.tar.gz) | AppImage uchun `chmod +x Paraglide-0.9.18-linux-x64.AppImage && ./Paraglide-0.9.18-linux-x64.AppImage`. **tar.gz** · [Ish stoli vositalarini](../linux.md) o‘rnating, arxivni oching va `./paraglide` buyrug‘ini bajaring. |
+| macOS · Apple Silicon · v0.10.0 | [DMG](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-mac-arm64.zip) | DMG faylini ochib, Paraglide’ni **Applications** jildiga torting. |
+| Windows · x64 · v0.10.0 | [Setup EXE](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-win-x64.zip) | O‘rnatkichni ishga tushiring. ZIP arxivini to‘liq ochib, `Paraglide.exe` faylini ishga tushiring. |
+| Linux · x64 · v0.10.0 | [AppImage](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-linux-x64.AppImage) · [tar.gz](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-linux-x64.tar.gz) | AppImage uchun `chmod +x Paraglide-0.10.0-linux-x64.AppImage && ./Paraglide-0.10.0-linux-x64.AppImage`. **tar.gz** · [Ish stoli vositalarini](../linux.md) o‘rnating, arxivni oching va `./paraglide` buyrug‘ini bajaring. |
 
 Mac va Windows yuklamalari raqamli imzolangan. Apple Mac ilovasi va disk tasvirini notarial tekshiruvdan o‘tkazgan. Omarchy / Hyprland ishlatganda faqat bitta ekranni faol qoldiring. X11 uchun `xdotool` ishlatiladi.
 

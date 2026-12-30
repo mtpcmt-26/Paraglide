@@ -22,15 +22,15 @@
 
 ## డౌన్‌లోడ్
 
-[Paraglide v0.9.18](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.9.18) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Paraglide v0.10.0](https://github.com/mtpcmt-26/Paraglide/releases/tag/v0.10.0) · [SHA-256](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 ట్రే నుండి లేదా **Settings → More → Updates** లో అప్‌డేట్‌ల కోసం చూడండి. Paraglide రోజుకు ఒకసారి GitHub నుండి కొత్త వెర్షన్‌లను తెచ్చి, మీరు దాన్ని మూసినప్పుడు ఇన్‌స్టాల్ చేస్తుంది. `tar.gz` ను మీరే అప్‌డేట్ చేయాలి.
 
 | OS | డౌన్‌లోడ్ | ఇన్‌స్టాల్ చేయండి |
 | --- | --- | --- |
-| macOS · Apple Silicon · v0.9.18 | [DMG](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-mac-arm64.zip) | DMG తెరిచి Paraglideని **Applications** ఫోల్డర్‌లోకి లాగండి. |
-| Windows · x64 · v0.9.18 | [Setup EXE](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-win-x64.zip) | ఇన్‌స్టాలర్ నడపండి. ZIP అయితే ఫోల్డర్ మొత్తాన్ని బయటకు తీసి `Paraglide.exe` తెరవండి. |
-| Linux · x64 · v0.9.18 | [AppImage](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.AppImage) · [tar.gz](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.9.18/Paraglide-0.9.18-linux-x64.tar.gz) | AppImage కోసం `chmod +x Paraglide-0.9.18-linux-x64.AppImage && ./Paraglide-0.9.18-linux-x64.AppImage`. **tar.gz** · [డెస్క్‌టాప్ సాధనాలు](../linux.md) ఇన్‌స్టాల్ చేసి, ఆర్కైవ్‌ను విడదీసి `./paraglide` నడపండి. |
+| macOS · Apple Silicon · v0.10.0 | [DMG](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-mac-arm64.dmg) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-mac-arm64.zip) | DMG తెరిచి Paraglideని **Applications** ఫోల్డర్‌లోకి లాగండి. |
+| Windows · x64 · v0.10.0 | [Setup EXE](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-win-x64-Setup.exe) · [ZIP](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-win-x64.zip) | ఇన్‌స్టాలర్ నడపండి. ZIP అయితే ఫోల్డర్ మొత్తాన్ని బయటకు తీసి `Paraglide.exe` తెరవండి. |
+| Linux · x64 · v0.10.0 | [AppImage](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-linux-x64.AppImage) · [tar.gz](https://github.com/mtpcmt-26/Paraglide/releases/download/v0.10.0/Paraglide-0.10.0-linux-x64.tar.gz) | AppImage కోసం `chmod +x Paraglide-0.10.0-linux-x64.AppImage && ./Paraglide-0.10.0-linux-x64.AppImage`. **tar.gz** · [డెస్క్‌టాప్ సాధనాలు](../linux.md) ఇన్‌స్టాల్ చేసి, ఆర్కైవ్‌ను విడదీసి `./paraglide` నడపండి. |
 
 Mac, Windows డౌన్‌లోడ్‌లకు డిజిటల్ సంతకం ఉంది. Mac యాప్, డిస్క్ ఇమేజ్‌ను Apple నోటరైజ్ చేసింది. Omarchy / Hyprland వాడేటప్పుడు ఒక్క డిస్‌ప్లేను మాత్రమే ఆన్‌లో ఉంచండి. X11 కోసం `xdotool` వాడుతుంది.
 
