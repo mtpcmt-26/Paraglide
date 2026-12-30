@@ -108,3 +108,32 @@ jobs:
               ;;
           esac
           find dist -maxdepth 1 -type f ! -name builder-debug.yml -print0 | xargs -0 gh release upload "$GITHUB_REF_NAME" --clobber
+
+  # Each build leg uploads its own SHA256SUMS and --clobber keeps only the
+  # last one, which fails the checksum checks on the other platforms. This
+  # one pass after the matrix rebuilds the file from the release's digests.
+  # A leg that failed and was re-run needs this by hand afterwards: re-running
+  # failed jobs does not re-run this job.
+  merge-sums:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Replace SHA256SUMS with one covering every asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/releases/tags/$GITHUB_REF_NAME"
+          gh api "$api" > release.json
+          missing=$(jq '[.assets[] | select(.name != "SHA256SUMS" and .name != "builder-debug.yml" and (.digest // "" | startswith("sha256:") | not))] | length' release.json)
+          if [[ "$missing" != "0" ]]; then
+            echo "$missing assets have no sha256 digest yet; re-run this job" >&2
+            exit 1
+          fi
+          jq -r '.assets[] | select(.name != "SHA256SUMS" and .name != "builder-debug.yml") | "\(.digest[7:])  \(.name)"' release.json > SHA256SUMS
+          old=$(jq -r '.assets[] | select(.name == "SHA256SUMS") | .id' release.json)
+          [[ -z "$old" ]] || gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$old"
+          url=$(jq -r '.upload_url' release.json)
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/octet-stream" --data-binary @SHA256SUMS "${url%\{*}?name=SHA256SUMS"
+          echo "SHA256SUMS now covers $(wc -l < SHA256SUMS) assets"
