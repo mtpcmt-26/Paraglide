@@ -102,15 +102,18 @@ jobs:
           # it: verify-downloads runs against a publish-time asset snapshot, so
           # firing it while assets are still missing skips the other platforms'
           # legs. A hand-made release wins (the create 422s, the view passes).
-          # Dispatch runs on branch refs skip this.
+          # A dispatch on a branch ref has no release to attach to, so skip.
           case "$GITHUB_REF_NAME" in
             v*)
               gh release create "$GITHUB_REF_NAME" \
                 --title "Paraglide ${GITHUB_REF_NAME#v}" --generate-notes --draft \
                 || gh release view "$GITHUB_REF_NAME" >/dev/null
+              find dist -maxdepth 1 -type f ! -name builder-debug.yml -print0 | xargs -0 gh release upload "$GITHUB_REF_NAME" --clobber
+              ;;
+            *)
+              echo "not a tag ref; leaving dist/ unuploaded"
               ;;
           esac
-          find dist -maxdepth 1 -type f ! -name builder-debug.yml -print0 | xargs -0 gh release upload "$GITHUB_REF_NAME" --clobber
 
   # Each build leg uploads its own SHA256SUMS and --clobber keeps only the
   # last one, which fails the checksum checks on the other platforms. This
@@ -119,6 +122,7 @@ jobs:
   # failed jobs does not re-run this job.
   merge-sums:
     needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
