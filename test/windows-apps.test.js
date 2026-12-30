@@ -46,7 +46,7 @@ test("paths, extra arguments and Store IDs cannot become launch commands", async
     assert.equal(local("open " + text, "en", "win32"), undefined);
     assert.throws(
       () => validate([{ action: "click" }, { action: "open", text }]),
-      /Unsupported app/,
+      /Unsupported app|Not a file or folder/,
     );
     await assert.rejects(
       openWindowsApp(text, { run: assert.fail }),

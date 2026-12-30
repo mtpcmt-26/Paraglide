@@ -136,6 +136,7 @@ const {
   routineName,
 } = require("./daytoday");
 const { Routines } = require("./agent/routines");
+const { CustomCommands } = require("./custom-commands");
 const hermes = require("./agent/hermes");
 const { checkKey, inspectServer, localServer } = require("./connections");
 const { trouble, unanswered, unsure } = require("./trouble");
@@ -989,6 +990,7 @@ function settings() {
     hears: hearsDirectly() ? "ai" : "here",
     language: languageCode(config.language),
     languages: languageCatalog(),
+    customCommands: shortcuts.custom?.state() ?? null,
     preferences: config.preferences || "",
     slow: !!config.slow,
     translucent: translucentOn(config),
@@ -2724,6 +2726,16 @@ async function openProgram(name) {
   if (folders.includes(name)) {
     const error = await shell.openPath(app.getPath(name));
     if (error) throw Error("Could not open the " + name + " folder.");
+    return;
+  }
+  // A custom command can name any link, file or folder.
+  if (/^(?:https?|file):\/\//i.test(name)) {
+    await shell.openExternal(name);
+    return;
+  }
+  if (/[/\\]/.test(name)) {
+    const error = await shell.openPath(name);
+    if (error) throw Error("Could not open " + name + ".");
     return;
   }
   if (linux) {
@@ -5183,6 +5195,8 @@ else
         console.warn("Could not read preferences. Using defaults.");
       }
     }
+    // Custom commands live in the data folder, next to preferences.json.
+    shortcuts.custom = new CustomCommands(app.getPath("userData"));
     packagedWhisper();
     // Before any window is made, so the first paint is already glass or
     // solid as chosen. Wayland keeps only the language, so glass is on.

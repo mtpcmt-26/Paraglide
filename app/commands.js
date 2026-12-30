@@ -1,3 +1,4 @@
+const fs = require("node:fs");
 const { quickCommand, withoutTrailingPunctuation } = require("./languages");
 const { shortcut } = require("./shortcuts");
 const { windowsApps } = require("./windows-apps");
@@ -250,8 +251,11 @@ function navigation(step) {
 // Resolve a short follow-up only after a successful local scroll. Never infer
 // clicks, target coordinates, or a direction from a model's previous actions.
 class LocalCommands {
-  constructor(now = () => performance.now()) {
+  constructor(now = () => performance.now(), custom = null) {
     this.now = now;
+    // Phrases a person wrote in custom-commands.json. Optional: tests, clients
+    // and headless runs build LocalCommands without one.
+    this.custom = custom;
   }
   reset() {
     this.previous = null;
@@ -276,6 +280,9 @@ class LocalCommands {
           )))
     )
       return { action: "scroll", dy: previous.direction * 200 };
+    // What a person wrote outranks what the app ships with.
+    const custom = this.custom?.match(input);
+    if (custom) return custom;
     // A person who says "Press Next" means a button. These names for Page Down
     // and Page Up are only for a model's shortcuts and saved workflow steps.
     if (/^press (?:next|prior)$/.test(spoken(input))) return;
@@ -499,9 +506,19 @@ function validate(steps) {
       );
     if (a === "open") {
       const name = appName(s.text);
-      if (!appNames.includes(name))
-        throw new UnsupportedCommand("Unsupported app", openHint);
-      s.text = name;
+      if (appNames.includes(name)) s.text = name;
+      else if (/^(?:https?|file):\/\//i.test(s.text)) {
+        // A link keeps its text exactly as written and needs no check:
+        // the OS or the browser opens it, and appName() lowercases it.
+      } else if (/[/\\]/.test(s.text)) {
+        // A full path keeps its text exactly as written, because file names
+        // are case-sensitive.
+        if (!fs.existsSync(s.text))
+          throw new UnsupportedCommand(
+            "Not a file or folder",
+            "Use a listed app or folder name, or a path or link that exists.",
+          );
+      } else throw new UnsupportedCommand("Unsupported app", openHint);
     }
     if (a === "press") {
       s.text = normalizeShortcut(s.text);

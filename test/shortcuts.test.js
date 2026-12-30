@@ -1,5 +1,8 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
 const {
   local,
   LocalCommands,
@@ -65,7 +68,7 @@ test("allow only named folders and apps, including polite spoken requests", () =
   ])
     assert.equal(local(input), undefined, input);
   assert.throws(
-    () => validate([{ action: "open", text: "/tmp" }]),
+    () => validate([{ action: "open", text: "chrome.exe" }]),
     /Unsupported app/,
   );
 });
@@ -576,15 +579,12 @@ test("open accepts listed programs in any case and common aliases", () => {
   }
 });
 
-test("open still rejects web addresses and anything unlisted", () => {
+test("open still rejects unlisted names and odd schemes", () => {
   for (const text of [
     "YouTube",
     "youtube.com",
-    "https://www.youtube.com/",
     "chrome.exe",
-    "/tmp",
     "__proto__",
-    "file:///etc/passwd",
     "javascript:alert(1)",
     "ms-settings:",
     "Constructor",
@@ -594,4 +594,24 @@ test("open still rejects web addresses and anything unlisted", () => {
       /Unsupported app/,
       text,
     );
+});
+
+test("open keeps links as written and accepts paths that exist", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "paraglide-open-"));
+  try {
+    const link = { action: "open", text: "https://Example.com/A" };
+    validate([link]);
+    assert.equal(link.text, "https://Example.com/A");
+    const here = path.join(dir, "MixEd Case");
+    fs.mkdirSync(here);
+    const folder = { action: "open", text: here };
+    validate([folder]);
+    assert.equal(folder.text, here);
+    assert.throws(
+      () => validate([{ action: "open", text: path.join(dir, "nope") }]),
+      /Not a file or folder/,
+    );
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

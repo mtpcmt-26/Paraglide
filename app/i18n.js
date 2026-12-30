@@ -663,6 +663,9 @@ const korean = {
   Updates: "업데이트",
   "Set up again": "다시 설정하기",
   "These happen right away, without your AI.": "AI 없이 바로 실행됩니다.",
+  "Add your own commands in {file}.": "자습 명령어를 {file}에 추가하세요.",
+  "Could not read your custom commands: {problem}":
+    "자습 명령어를 읽을 수 없습니다: {problem}",
   "For example: use metric units, and keep emails short.":
     "예: 미터법을 사용하고 이메일은 짧게 써 주세요.",
   "Sent to {service} with your requests. Don’t put passwords here.":
@@ -1831,6 +1834,9 @@ const simplifiedChinese = {
   Updates: "更新",
   "Set up again": "重新设置",
   "These happen right away, without your AI.": "这些会立即执行，无需 AI。",
+  "Add your own commands in {file}.": "在 {file} 中添加你自己的命令。",
+  "Could not read your custom commands: {problem}":
+    "无法读取你的自定义命令：{problem}",
   "For example: use metric units, and keep emails short.":
     "例如：使用公制单位，邮件尽量简短。",
   "Sent to {service} with your requests. Don’t put passwords here.":
@@ -3044,6 +3050,9 @@ const traditionalChinese = {
   Updates: "更新",
   "Set up again": "重新設定",
   "These happen right away, without your AI.": "這些會立即執行，不需 AI。",
+  "Add your own commands in {file}.": "在 {file} 中加入你自己的命令。",
+  "Could not read your custom commands: {problem}":
+    "無法讀取你的自訂命令：{problem}",
   "For example: use metric units, and keep emails short.":
     "例如：使用公制單位，電子郵件盡量簡短。",
   "Sent to {service} with your requests. Don’t put passwords here.":

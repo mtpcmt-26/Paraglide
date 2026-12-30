@@ -892,6 +892,7 @@ const pages = {
   },
   commands() {
     const own = prefs.languages.find((l) => l.id === prefs.language)?.examples;
+    const custom = prefs.customCommands;
     return [
       h(
         ".cmds",
@@ -908,11 +909,23 @@ const pages = {
           ["“Point to the Search button”", ""],
           ["“Take a screenshot”", "To the clipboard"],
           ["“Record 10”", "Seconds of video"],
+          ...(custom?.commands ?? []).map((c) => ["“" + c.say + "”", ""]),
         ].map(([say, what]) =>
           h("div", null, h("bdi", null, say), h("span", null, tr(what))),
         ),
       ),
-      tip(tr("These happen right away, without your AI.")),
+      custom?.problem
+        ? tip(
+            tr("Could not read your custom commands: {problem}", {
+              problem: custom.problem,
+            }),
+          )
+        : tip(tr("These happen right away, without your AI.")),
+      tip(
+        tr("Add your own commands in {file}.", {
+          file: custom?.file ?? "custom-commands.json",
+        }),
+      ),
     ];
   },
   instructions() {
