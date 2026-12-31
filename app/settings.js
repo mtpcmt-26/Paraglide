@@ -294,15 +294,6 @@ const pages = {
         tr("Scheduled requests and what Paraglide remembers"),
       ),
       section(
-        "phone",
-        tr("Phone"),
-        prefs.detail?.phoneReady
-          ? tr("Ready · {number}", {
-              number: prefs.detail.phoneNumberMasked,
-            })
-          : tr("Call Paraglide, free first"),
-      ),
-      section(
         "access",
         tr("Access"),
         tr(off ? "Something is off" : "Everything is on"),
@@ -987,9 +978,9 @@ const pages = {
   },
 };
 // Detailed Settings pages: models and the provider chain, theme,
-// agent permissions, routines and memory, and phone setup. Secrets
-// never reach this window: key and token rows show only whether one
-// is set and where it comes from, masked.
+// agent permissions, routines and memory. Secrets never reach this
+// window: key and token rows show only whether one is set and where
+// it comes from, masked.
 const detail = () => prefs.detail || {};
 const chainNames = {
   nvidia: "NVIDIA",
@@ -1550,95 +1541,6 @@ pages.routines = function () {
   return [box];
 };
 
-pages.phone = function () {
-  const d = detail();
-  const number = textField(
-    "",
-    d.phoneNumberMasked || tr("+1 555 010 2030"),
-    tr("Phone number"),
-    "tel",
-  );
-  const status = h("div", null);
-  return [
-    tip(
-      tr(
-        "Call Paraglide from your phone. Start free, with no card: a free Cartesia number first, Vapi only if you already use it.",
-      ),
-    ),
-    h(".lab", null, tr("Provider")),
-    choices(
-      tr("Provider"),
-      [
-        {
-          value: "cartesia",
-          title: "Cartesia",
-          detail: tr(
-            "Free plan first. One free number a month; keep the number you have.",
-          ),
-          badge: tr("Suggested"),
-        },
-        {
-          value: "vapi",
-          title: "Vapi",
-          detail: tr("Use it if you already have an account and number."),
-        },
-        {
-          value: "none",
-          title: tr("Not now"),
-          detail: tr("No phone setup. Everything else still works."),
-        },
-      ],
-      d.phoneProvider,
-      attempt((value) => set("phoneProvider", value).then(() => go("phone"))),
-    ),
-    row(
-      tr("Number"),
-      d.phoneNumberMasked
-        ? tr("Saved as {number}", { number: d.phoneNumberMasked })
-        : tr("No number saved yet"),
-      tr(d.phoneReady ? "Ready" : "Not set up"),
-      d.phoneReady ? "ok" : "",
-    ),
-    fieldRow(tr("Your Paraglide number"), number, tr("Save"), async () => {
-      await set("phoneNumber", number.value.trim());
-      number.value = "";
-      number.removeAttribute("data-dirty");
-      go("phone");
-    }),
-    tip(
-      tr(
-        "If you already have a free number, keep it: deleting it can lose that month’s free allowance, and a second free number may not be offered. Paraglide never signs up, pays or deletes a number for you.",
-      ),
-    ),
-    tip(
-      tr(
-        "Set the provider key in its environment variable, point the number at Paraglide’s voice agent, then save the number here. The key is never typed into Settings.",
-      ),
-    ),
-    status,
-    two(
-      btn(
-        "sec",
-        tr("Test call"),
-        quietly(async () => {
-          const result = await sky.invoke("detail", "phoneTest");
-          status.replaceChildren(
-            tip(
-              tr(
-                result?.gated
-                  ? "Test calls are gated for now, so nothing was dialed. Call the number yourself to check it answers."
-                  : "That didn’t work",
-              ),
-              "warn",
-            ),
-          );
-          refresh();
-        }),
-      ),
-    ),
-  ];
-};
-
 const titles = {
   ai: ["Your AI", "main"],
   models: ["More models", "ai"],
@@ -1650,7 +1552,6 @@ const titles = {
   theme: ["Theme", "main"],
   delegation: ["Delegation tokens", "ask"],
   routines: ["Routines and memory", "main"],
-  phone: ["Phone", "main"],
   access: ["Access", "main"],
   checks: ["Computer check", "access"],
   shortcut: ["Shortcut", "main"],
@@ -1876,7 +1777,6 @@ function applyPrefs(next) {
       "theme",
       "voice",
       "routines",
-      "phone",
     ].includes(page)
   )
     return;

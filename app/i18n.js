@@ -995,9 +995,6 @@ const korean = {
   "Routines and memory": "루틴과 메모리",
   "Scheduled requests and what Paraglide remembers":
     "예약된 요청과 Paraglide가 기억하는 것",
-  Phone: "전화",
-  "Ready · {number}": "준비됨 · {number}",
-  "Call Paraglide, free first": "Paraglide에 전화하기, 무료부터",
   "Speech to text": "음성을 텍스트로",
   "Local Whisper. The sound is never saved or sent.":
     "로컬 Whisper. 소리는 저장되거나 전송되지 않습니다.",
@@ -1116,28 +1113,7 @@ const korean = {
     "메모리는 {computer}에 남습니다. 비밀은 저장되지 않고 거부됩니다.",
   "Lessons are mistakes it learned from, recalled so it does not repeat them.":
     "배운 실수가 교훈이며, 다시 반복하지 않도록 불러옵니다.",
-  "Phone number": "전화번호",
-  "Call Paraglide from your phone. Start free, with no card: a free Cartesia number first, Vapi only if you already use it.":
-    "휴대폰으로 Paraglide에 전화하세요. 카드 없이 무료로 시작하세요: 먼저 무료 Cartesia 번호, 이미 사용 중인 경우에만 Vapi.",
-  Provider: "제공자",
-  "Free plan first. One free number a month; keep the number you have.":
-    "무료 요금제부터. 한 달에 무료 번호 하나; 가진 번호를 유지하세요.",
-  "Use it if you already have an account and number.":
-    "이미 계정과 번호가 있으면 사용하세요.",
-  "No phone setup. Everything else still works.":
-    "전화 설정 없음. 다른 모든 것은 여전히 작동합니다.",
   Number: "번호",
-  "Saved as {number}": "{number}(으)로 저장됨",
-  "No number saved yet": "아직 저장된 번호 없음",
-  "Not set up": "설정되지 않음",
-  "Your Paraglide number": "Paraglide 번호",
-  "If you already have a free number, keep it: deleting it can lose that month’s free allowance, and a second free number may not be offered. Paraglide never signs up, pays or deletes a number for you.":
-    "이미 무료 번호가 있으면 유지하세요. 삭제하면 그 달의 무료 한도를 잃을 수 있고, 두 번째 무료 번호가 제공되지 않을 수 있습니다. Paraglide는 대신 가입, 결제, 번호 삭제를 하지 않습니다.",
-  "Set the provider key in its environment variable, point the number at Paraglide’s voice agent, then save the number here. The key is never typed into Settings.":
-    "제공자 키를 환경 변수에 설정하고, 번호를 Paraglide 음성 에이전트로 연결한 뒤, 여기에 번호를 저장하세요. 키는 설정에 입력하지 않습니다.",
-  "Test call": "테스트 통화",
-  "Test calls are gated for now, so nothing was dialed. Call the number yourself to check it answers.":
-    "테스트 통화는 현재 제한되어 있어 아무것도 걸리지 않았습니다. 직접 번호로 전화해 응답하는지 확인하세요.",
   "Search memory": "메모리 검색",
   Search: "검색",
   "Show all memory": "메모리 모두 보기",
@@ -2230,9 +2206,6 @@ const simplifiedChinese = {
   "Routines and memory": "例程与记忆",
   "Scheduled requests and what Paraglide remembers":
     "定时请求以及 Paraglide 记住的内容",
-  Phone: "电话",
-  "Ready · {number}": "就绪 · {number}",
-  "Call Paraglide, free first": "给 Paraglide 打电话，先用免费方案",
   "Speech to text": "语音转文字",
   "Local Whisper. The sound is never saved or sent.":
     "本地 Whisper。声音绝不会被保存或发送。",
@@ -2349,28 +2322,7 @@ const simplifiedChinese = {
     "记忆保留在{computer}上。秘密会被拒绝，不会存储。",
   "Lessons are mistakes it learned from, recalled so it does not repeat them.":
     "教训是从错误中学到的，会再次记起来避免重复。",
-  "Phone number": "电话号码",
-  "Call Paraglide from your phone. Start free, with no card: a free Cartesia number first, Vapi only if you already use it.":
-    "用你的手机给 Paraglide 打电话。免费开始，无需银行卡：先用免费的 Cartesia 号码，只有已在使用时才用 Vapi。",
-  Provider: "提供方",
-  "Free plan first. One free number a month; keep the number you have.":
-    "先用免费方案。每月一个免费号码；保留你已有的号码。",
-  "Use it if you already have an account and number.":
-    "如果你已有账户和号码，就使用它。",
-  "No phone setup. Everything else still works.":
-    "不设置电话。其他一切仍可使用。",
   Number: "号码",
-  "Saved as {number}": "已保存为 {number}",
-  "No number saved yet": "尚未保存号码",
-  "Not set up": "未设置",
-  "Your Paraglide number": "你的 Paraglide 号码",
-  "If you already have a free number, keep it: deleting it can lose that month’s free allowance, and a second free number may not be offered. Paraglide never signs up, pays or deletes a number for you.":
-    "如果你已有免费号码，请保留它：删除可能会失去当月的免费额度，而且可能不会再提供第二个免费号码。Paraglide 绝不会替你注册、付款或删除号码。",
-  "Set the provider key in its environment variable, point the number at Paraglide’s voice agent, then save the number here. The key is never typed into Settings.":
-    "将提供方密钥设置在其环境变量中，把号码指向 Paraglide 的语音智能体，然后在此保存号码。密钥绝不输入到设置中。",
-  "Test call": "测试通话",
-  "Test calls are gated for now, so nothing was dialed. Call the number yourself to check it answers.":
-    "测试通话目前受限，因此没有拨出任何电话。请亲自拨打该号码确认它会接听。",
   "Search memory": "搜索记忆",
   Search: "搜索",
   "Show all memory": "显示全部记忆",
@@ -3459,9 +3411,6 @@ const traditionalChinese = {
   "Routines and memory": "例行程序與記憶",
   "Scheduled requests and what Paraglide remembers":
     "排程請求以及 Paraglide 記住的內容",
-  Phone: "電話",
-  "Ready · {number}": "就緒 · {number}",
-  "Call Paraglide, free first": "打給 Paraglide，先用免費方案",
   "Speech to text": "語音轉文字",
   "Local Whisper. The sound is never saved or sent.":
     "本機 Whisper。聲音絕不會被儲存或傳送。",
@@ -3578,28 +3527,7 @@ const traditionalChinese = {
     "記憶保留在{computer}上。秘密會被拒絕，不會儲存。",
   "Lessons are mistakes it learned from, recalled so it does not repeat them.":
     "教訓是從錯誤中學到的，會再次記起來避免重複。",
-  "Phone number": "電話號碼",
-  "Call Paraglide from your phone. Start free, with no card: a free Cartesia number first, Vapi only if you already use it.":
-    "用你的手機打給 Paraglide。免費開始，無需銀行卡：先用免費的 Cartesia 號碼，只有已在使用時才用 Vapi。",
-  Provider: "提供者",
-  "Free plan first. One free number a month; keep the number you have.":
-    "先用免費方案。每月一個免費號碼；保留你已有的號碼。",
-  "Use it if you already have an account and number.":
-    "如果你已有帳戶和號碼，就使用它。",
-  "No phone setup. Everything else still works.":
-    "不設定電話。其他一切仍可使用。",
   Number: "號碼",
-  "Saved as {number}": "已儲存為 {number}",
-  "No number saved yet": "尚未儲存號碼",
-  "Not set up": "未設定",
-  "Your Paraglide number": "你的 Paraglide 號碼",
-  "If you already have a free number, keep it: deleting it can lose that month’s free allowance, and a second free number may not be offered. Paraglide never signs up, pays or deletes a number for you.":
-    "如果你已有免費號碼，請保留它：刪除可能會失去當月的免費額度，而且可能不會再提供第二個免費號碼。Paraglide 絕不會替你註冊、付款或刪除號碼。",
-  "Set the provider key in its environment variable, point the number at Paraglide’s voice agent, then save the number here. The key is never typed into Settings.":
-    "將提供者金鑰設定在其環境變數中，把號碼指向 Paraglide 的語音代理，然後在此儲存號碼。金鑰絕不輸入到設定中。",
-  "Test call": "測試通話",
-  "Test calls are gated for now, so nothing was dialed. Call the number yourself to check it answers.":
-    "測試通話目前受限，因此沒有撥出任何電話。請親自撥打該號碼確認它會接聽。",
   "Search memory": "搜尋記憶",
   Search: "搜索",
   "Show all memory": "顯示全部記憶",

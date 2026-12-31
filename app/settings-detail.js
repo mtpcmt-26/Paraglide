@@ -1,11 +1,10 @@
-// Detailed Settings preferences: theme, voice, the provider chain,
-// agent gates and phone setup. Pure and shared by the main process
-// (validation, what Settings is told) and tests. Nothing here holds a
-// secret: API keys stay in the environment or the system key store
+// Detailed Settings preferences: theme, voice, the provider chain
+// and agent gates. Pure and shared by the main process (validation,
+// what Settings is told) and tests. Nothing here holds a secret: API
+// keys stay in the environment or the system key store
 // (app/providers.js), delegation tokens stay in the environment
-// (app/delegate/auth.js), and the phone number is only ever handed to
-// a window masked. A fresh copy ships with every value at its default
-// and no personal data.
+// (app/delegate/auth.js). A fresh copy ships with every value at its
+// default and no personal data.
 const { chainIds } = require("./paraglide");
 
 // Translucent variants. "acrylic" is the strongest CSS frost and
@@ -52,11 +51,6 @@ const terminalGates = ["allow", "confirm", "never"];
 // and the realtime clients ignore this either way.
 const agentEngines = ["auto", "builtin"];
 
-// Phone providers, free and no-card first. Setup is guidance plus a
-// saved choice; Paraglide never signs up, pays, deletes a number or
-// places a call from Settings.
-const phoneProviders = ["none", "cartesia", "vapi"];
-
 const defaults = {
   themeMaterial: "acrylic",
   themeAccent: "ember",
@@ -73,8 +67,6 @@ const defaults = {
   modelTimeoutSec: 300,
   terminalGate: "allow",
   agentEngine: "auto",
-  phoneProvider: "none",
-  phoneNumber: "",
 };
 
 const oneOf = (list) => (value) => list.includes(value);
@@ -114,12 +106,6 @@ const validators = {
     Number.isInteger(value) && value >= 30 && value <= 900,
   terminalGate: oneOf(terminalGates),
   agentEngine: oneOf(agentEngines),
-  phoneProvider: oneOf(phoneProviders),
-  // Stored locally so the person can see which number they set up;
-  // only the masked form ever reaches a window.
-  phoneNumber: (value) =>
-    typeof value === "string" &&
-    (value === "" || /^\+?[0-9 ()-]{7,20}$/.test(value)),
 };
 
 // Move one chain entry up or down. Returns a new list, or the same
@@ -131,13 +117,6 @@ function moveInChain(chain, id, step) {
   if (at < 0 || to < 0 || to >= list.length) return list;
   [list[at], list[to]] = [list[to], list[at]];
   return list;
-}
-
-// "••••4412": enough to recognize a number, never the whole thing.
-function maskPhone(value) {
-  const digits = String(value || "").replace(/\D/g, "");
-  if (digits.length < 4) return "";
-  return "••••" + digits.slice(-4);
 }
 
 // What Settings may know about a secret: whether it is set, and where
@@ -177,10 +156,6 @@ function detailPrefs(config = {}, secrets = {}) {
     // Sending email asks first only while confirmSendBuy is on (the
     // Agent permissions toggle); it is not drafts-only.
     emailDraftsOnly: false,
-    phoneProvider: pick("phoneProvider"),
-    phoneNumberMasked: maskPhone(config.phoneNumber),
-    phoneReady:
-      pick("phoneProvider") !== "none" && !!maskPhone(config.phoneNumber),
     delegation: {
       dispatcher: secretState(
         secrets.delegateToken,
@@ -202,10 +177,8 @@ module.exports = {
   voiceSpeeds,
   terminalGates,
   agentEngines,
-  phoneProviders,
   defaults,
   validators,
   moveInChain,
-  maskPhone,
   detailPrefs,
 };

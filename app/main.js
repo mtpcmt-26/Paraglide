@@ -1563,10 +1563,6 @@ handle("detail", async (action, payload = {}) => {
         bar.setBounds(layout.place(primary().workArea, null));
       return { ok: true };
     }
-    case "phoneTest":
-      // Gated by design: Settings never places a call, signs up, pays
-      // or deletes a number. The button explains the gate instead.
-      return { ok: false, gated: true };
     default:
       throw Error(tr("That didn’t work"));
   }

@@ -6,7 +6,6 @@ const path = require("node:path");
 const {
   defaults,
   detailPrefs,
-  maskPhone,
   moveInChain,
   validators,
 } = require("../app/settings-detail");
@@ -26,9 +25,6 @@ test("a fresh copy ships detailed Settings at safe defaults, with no personal da
   assert.equal(detail.terminalGate, "allow");
   assert.equal(detail.agentEngine, "auto");
   assert.equal(detail.emailDraftsOnly, false);
-  assert.equal(detail.phoneProvider, "none");
-  assert.equal(detail.phoneNumberMasked, "");
-  assert.equal(detail.phoneReady, false);
   assert.equal(detail.delegation.dispatcher.set, false);
   // Auto-listen is off until chosen.
   assert.equal(listensOnOpen({}, { voiceHere: true, direct: false }), false);
@@ -46,8 +42,6 @@ test("invalid saved values fall back to defaults instead of reaching a window", 
     modelTimeoutSec: 5,
     terminalGate: "off",
     agentEngine: "magic",
-    phoneProvider: "twilio",
-    phoneNumber: "not a number!!",
   });
   assert.equal(detail.themeMaterial, defaults.themeMaterial);
   assert.equal(detail.themeAccent, defaults.themeAccent);
@@ -59,8 +53,6 @@ test("invalid saved values fall back to defaults instead of reaching a window", 
   assert.equal(detail.modelTimeoutSec, defaults.modelTimeoutSec);
   assert.equal(detail.terminalGate, "allow");
   assert.equal(detail.agentEngine, "auto");
-  assert.equal(detail.phoneProvider, "none");
-  assert.equal(detail.phoneNumberMasked, "");
 });
 
 test("every detailed option is validated before it is stored", () => {
@@ -81,8 +73,6 @@ test("every detailed option is validated before it is stored", () => {
     ["modelTimeoutSec", 600],
     ["terminalGate", "never"],
     ["agentEngine", "builtin"],
-    ["phoneProvider", "cartesia"],
-    ["phoneNumber", "+1 (555) 010-2030"],
   ])
     assert.deepEqual(setOption({}, name, value)[name], value, name);
   for (const [name, value] of [
@@ -105,8 +95,6 @@ test("every detailed option is validated before it is stored", () => {
     ["modelTimeoutSec", 901],
     ["terminalGate", "off"],
     ["agentEngine", "magic"],
-    ["phoneProvider", "skype"],
-    ["phoneNumber", "call-me"],
     // Secrets are never a preference.
     ["apiKey", "sk-example"],
     ["delegateToken", "secret"],
@@ -126,20 +114,11 @@ test("every detailed option is validated before it is stored", () => {
 });
 
 test("secrets cross into Settings only as masked state", () => {
-  const detail = detailPrefs(
-    { phoneProvider: "cartesia", phoneNumber: "+1 (555) 010-4412" },
-    { delegateToken: true, agentToken: false },
-  );
-  assert.equal(detail.phoneNumberMasked, "••••4412");
-  assert.equal(detail.phoneReady, true);
+  const detail = detailPrefs({}, { delegateToken: true, agentToken: false });
   assert.deepEqual(detail.delegation.dispatcher, {
     set: true,
     source: "PARAGLIDE_DELEGATE_TOKEN",
   });
-  const shown = JSON.stringify(detail);
-  assert.ok(!shown.includes("555"));
-  assert.equal(maskPhone("123"), "");
-  assert.equal(maskPhone(""), "");
 });
 
 test("the chain reorders, and decides default preference without rerouting", () => {

@@ -12,7 +12,6 @@ keep their behavior.
 | **Voice** | Voice on/off, language, speech-to-text (on this computer / the provider hears you), speech out and voice style, speaking speed, wake phrase, auto-listen | Local speech, system voice, 1×, "Paraglide", **auto-listen off** |
 | **Agent permissions** | Ask before (only when it matters / every click and keystroke / never), Abliterate, dry run, terminal and Claude Code gate (confirm the exact command / never), Hermes agent engine (on / off), email drafts only (always on), delegation tokens | Matters, Abliterate on, dry run off, confirm, engine on |
 | **Routines and memory** | List, add, enable/disable and remove routines; view, add and forget memory entries | Empty: a fresh copy knows nothing about anyone |
-| **Phone** | Call-Paraglide setup: provider (Cartesia free first / Vapi / not now), saved number (shown masked), gated test call | Not set up |
 
 ## Secrets
 
@@ -28,9 +27,6 @@ keep their behavior.
   (`PARAGLIDE_DELEGATE_TOKEN`, `PARAGLIDE_AGENT_TOKEN`). Rotate by
   changing the environment value and restarting. Dispatching work is
   not approving it: every delegated batch still asks in the bar.
-- The phone number you save is stored in local preferences so you
-  can recognize it; only the masked form (`••••4412`) reaches a
-  window. The provider key is never typed into Settings.
 
 ## Honest limits
 
@@ -56,12 +52,6 @@ keep their behavior.
   answers and nothing is missing. Screen frames are never sent to
   Hermes — its turns are text — and its tool output is treated as
   untrusted. See [SECURITY.md](../SECURITY.md#hermes-agent-runs).
-- Phone setup is guidance plus a saved choice. Paraglide never
-  signs up, pays, deletes a number or places a call from Settings;
-  the test-call button is gated and dials nothing. Free plans
-  usually allow one number a month: if you already have a free
-  Cartesia number, keep it, because deleting it can lose that
-  month's allowance and a second free number may not be offered.
 
 ## Implementation
 
@@ -76,7 +66,7 @@ keep their behavior.
 - `app/main.js` — one narrow `detail` IPC channel (allowlisted
   actions, main-process-only secrets): `testConnection`, routines
   and memory CRUD over `app/agent/routines.js` /
-  `app/agent/memory.js`, and the gated `phoneTest`.
+  `app/agent/memory.js`.
 - `app/glass.js` — acrylic (system material where available),
   frosted (tint and CSS blur) and solid, applied live.
 - `app/agent/hermes.js` — the engine switch: endpoint map, the
