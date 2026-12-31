@@ -481,6 +481,11 @@ const korean = {
   "Stopped. Press Esc again to hide.":
     "중지했습니다. 숨기려면 Esc를 다시 누르세요.",
   "Opening {name}": "{name} 여는 중",
+  "No saved tasks yet.": "저장된 작업이 아직 없습니다.",
+  "Removed task {name}.": "작업 {name}을(를) 삭제했습니다.",
+  "No task named {name}.": "{name}이라는 작업이 없습니다.",
+  "Saved task {name}. Run it with “do {name}”.":
+    "작업 {name}을(를) 저장했습니다. “do {name}”로 실행하세요.",
   "Saved to Movies": "‘동영상’ 폴더에 저장됨",
   "Saved to Videos": "‘비디오’ 폴더에 저장됨",
   "Choose a connection in Settings and save before sharing your screen.":
@@ -1689,6 +1694,11 @@ const simplifiedChinese = {
   "Turn on access": "打开权限",
   "Stopped. Press Esc again to hide.": "已停止。再按一次 Esc 可隐藏。",
   "Opening {name}": "正在打开 {name}",
+  "No saved tasks yet.": "还没有保存的任务。",
+  "Removed task {name}.": "已删除任务 {name}。",
+  "No task named {name}.": "没有名为 {name} 的任务。",
+  "Saved task {name}. Run it with “do {name}”.":
+    "已保存任务 {name}。用“do {name}”运行。",
   "Saved to Movies": "已存储到“影片”文件夹",
   "Saved to Videos": "已保存到“视频”文件夹",
   "Didn’t catch that. Try again?": "没有听清。再说一次？",
@@ -2897,6 +2907,11 @@ const traditionalChinese = {
   "Turn on access": "開啟權限",
   "Stopped. Press Esc again to hide.": "已停止。再按一次 Esc 可隱藏。",
   "Opening {name}": "正在開啟 {name}",
+  "No saved tasks yet.": "還沒有儲存的任務。",
+  "Removed task {name}.": "已刪除任務 {name}。",
+  "No task named {name}.": "沒有名稱為 {name} 的任務。",
+  "Saved task {name}. Run it with “do {name}”.":
+    "已儲存任務 {name}。用“do {name}”執行。",
   "Saved to Movies": "已儲存到「影片」資料夾",
   "Saved to Videos": "已儲存到「影片」資料夾",
   "Didn’t catch that. Try again?": "沒有聽清楚。再說一次？",

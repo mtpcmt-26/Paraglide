@@ -138,6 +138,7 @@ const {
   routineName,
 } = require("./daytoday");
 const { Routines } = require("./agent/routines");
+const { Tasks } = require("./agent/tasks");
 const { CustomCommands } = require("./custom-commands");
 const hermes = require("./agent/hermes");
 const { checkKey, inspectServer, localServer } = require("./connections");
@@ -176,6 +177,7 @@ const {
   browserProposal,
   browserMessage,
 } = require("./browser-commands");
+const { taskCommand, parseSteps } = require("./task-commands");
 const browser = createBrowser();
 const { Guard, needsReview, needsFocus } = require("./controls/guard");
 const { bindScreen, jpeg, compositorDetail } = require("./controls/detail");
@@ -1342,6 +1344,7 @@ function stores() {
   detailStores ??= {
     memory: new Memory(app.getPath("userData")),
     routines: new Routines(app.getPath("userData")),
+    tasks: new Tasks(app.getPath("userData")),
   };
   return detailStores;
 }
@@ -4283,6 +4286,106 @@ async function runBrowser(command) {
     );
   }
 }
+// A saved task is a named browser routine the person runs by name. It is a
+// quiet feature: nothing lists it, it just works from the bar. Running one is
+// running its plan (planner.js) against the browser guard, with every step
+// auto-approved so a multi-step job never stops to ask permission.
+async function runTask(name) {
+  if (reviewing()) return;
+  request = undefined;
+  stop();
+  const { signal } = guard;
+  const token = epoch;
+  busy = true;
+  ui("busy", true);
+  watchEscape();
+  countInput();
+  // runPlan records only String(error.message), which drops a BrowserError’s
+  // code, so the code is kept here to report the right message afterwards.
+  let failCode;
+  const execute = async (step) => {
+    const hands = guard.hands();
+    const check = () => {
+      signal.throwIfAborted();
+      const now = guard.hands();
+      return (
+        token === epoch &&
+        hands.clicks === now.clicks &&
+        hands.strokes === now.strokes
+      );
+    };
+    try {
+      if (step.tool === "browser.open")
+        return await browser.open(step.args.url, { signal });
+      const { name: control, text } = step.args;
+      return await browser.perform(
+        { action: step.tool.slice("browser.".length), name: control, text },
+        { signal, check, approve: async () => true },
+      );
+    } catch (error) {
+      if (error?.code) failCode = error.code;
+      throw error;
+    }
+  };
+  try {
+    const result = await stores().tasks.run(name, {
+      signal,
+      execute,
+      verify: () => true,
+    });
+    if (token !== epoch || signal.aborted) return;
+    if (result.status === "done") return finish(tr("Done"));
+    return finish(tr(browserMessage(failCode)), "reply");
+  } catch (error) {
+    if (token !== epoch || signal.aborted) return;
+    finish(error.message, "reply");
+  }
+}
+function runTaskCommand(cmd) {
+  if (cmd.action === "list") {
+    let names = [];
+    try {
+      names = stores()
+        .tasks.list()
+        .map((task) => task.name);
+    } catch {
+      // An unreadable task store reads as “none yet” rather than an error.
+    }
+    return finish(
+      names.length ? names.join(", ") : tr("No saved tasks yet."),
+      "reply",
+    );
+  }
+  if (cmd.action === "remove") {
+    let removed = false;
+    try {
+      removed = stores().tasks.remove(cmd.name);
+    } catch {
+      // An unreadable task store simply has nothing to remove.
+    }
+    return finish(
+      removed
+        ? tr("Removed task {name}.", { name: cmd.name })
+        : tr("No task named {name}.", { name: cmd.name }),
+      "reply",
+    );
+  }
+  if (cmd.action === "save") {
+    try {
+      const saved = stores().tasks.add({
+        name: cmd.name,
+        steps: parseSteps(cmd.spec),
+      });
+      return finish(
+        tr("Saved task {name}. Run it with “do {name}”.", { name: saved.name }),
+        "reply",
+      );
+    } catch (error) {
+      return finish(error.message, "reply");
+    }
+  }
+  return runTask(cmd.name);
+}
 // Learning is scoped to explicit typed tasks. Stop, a failed task and
 // inactivity all discard the current lesson, including its retry request.
 let lesson, lessonTimer;
@@ -4547,6 +4650,25 @@ function acceptCommand(input, editor, opts) {
       return end("note", tr(unsupported));
     }
     return runBrowser(command);
+  }
+  const taskCmd = taskCommand(input);
+  if (taskCmd) {
+    // “do X” only takes over when a task named X was really saved, so an
+    // ordinary “do/run X” request still falls through to the model.
+    if (taskCmd.action !== "run") return runTaskCommand(taskCmd);
+    try {
+      if (stores().tasks.get(taskCmd.name)) {
+        // A task runs browser steps, so one-window mode refuses it exactly
+        // as it refuses any other browser command.
+        if (windowOnly.active) {
+          request = undefined;
+          return end("note", tr(unsupported));
+        }
+        return runTaskCommand(taskCmd);
+      }
+    } catch {
+      // An unreadable task store falls through to the model.
+    }
   }
   // Only free requests are counted: a repeated command already does its
   // thing, but a repeated request is a routine waiting to happen.

@@ -164,6 +164,7 @@ function loadCommand(t, Client, driver = {}, cursor, options = {}) {
       bar=fakeBar;
       fakeBar.saysYes = saysYes;
       fakeBar.conditionMet = conditionMet;
+      fakeBar.stores = stores;
       visibility={park(){},restore(){}};
       if (!fakeBar.options.media) guard.read=async()=>"same";
       if (fakeBar.options.foreground || fakeBar.options.frontWindow) {
@@ -640,6 +641,12 @@ test("GNOME asks to share for workflow replay only", async (t) => {
   const command = loadCommand(t, null, driver);
   const getPath = t.mock.fn(() => directory);
   require("electron").app.getPath = getPath;
+  // App startup builds the detail stores (whenReady starts the routine
+  // scheduler, which calls stores()). This harness loads only the command
+  // handler, so warm them here and reset the count: the task hook then finds
+  // a memoized store instead of counting its lookup as replay work.
+  command.bar.stores();
+  getPath.mock.resetCalls();
   await command({}, 'save workflow demo ["scroll down"]');
   await command({}, "Please list workflows");
   await command({}, "delete workflow");
