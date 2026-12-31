@@ -51,6 +51,15 @@ test("the local model privacy label uses the selected Chinese script", () => {
   assert.equal(translate("zh-Hant", label), "在{computer}上執行，保有隱私");
 });
 
+test("placeholders with digits or capitals are substituted too", () => {
+  // The parity test keeps every {\w+} placeholder, so translate() must
+  // substitute them as well — not just the {[a-z]+} ones.
+  assert.equal(translate("en", "Hi {name1}", { name1: "ada" }), "Hi ada");
+  assert.equal(translate("en", "User {UserID}", { UserID: "bob" }), "User bob");
+  // A placeholder with no matching value is left literal, as before.
+  assert.equal(translate("en", "Hi {name1}", {}), "Hi {name1}");
+});
+
 test("a missing GNOME keyboard layout explains the pause in each language", () => {
   const message = "Paused · GNOME couldn’t confirm your keyboard layout.";
   for (const [locale, label] of [

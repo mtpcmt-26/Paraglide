@@ -20,7 +20,12 @@ class Queue {
     this.tasks = [];
     this.outbox = [];
     if (file && fs.existsSync(file)) {
-      const saved = JSON.parse(fs.readFileSync(file, "utf8"));
+      let saved = {};
+      try {
+        saved = JSON.parse(fs.readFileSync(file, "utf8"));
+      } catch {
+        // A corrupt or hand-edited file must not stop startup; begin fresh.
+      }
       this.tasks = Array.isArray(saved.tasks) ? saved.tasks : [];
       this.outbox = Array.isArray(saved.outbox) ? saved.outbox : [];
       // A task left "running" by a crash/restart did not finish; requeue it

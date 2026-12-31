@@ -1213,6 +1213,41 @@ const korean = {
     "꺼짐. 연결할 수 없는 클라우드 제공자는 로컬로 다시 시도하지 않고 문제를 보고합니다.",
   "Answered by your local model.": "로컬 모델이 응답했습니다.",
   "Used {tools} to answer.": "{tools}을(를) 사용해서 응답했습니다.",
+  "Enter a base URL like https://gateway.example.com/v1 without credentials, a query or a fragment.":
+    "인증 정보, 쿼리 또는 프래그먼트 없이 https://gateway.example.com/v1과 같은 기본 URL을 입력하세요.",
+  "Enter the base URL without repeated /chat/completions paths.":
+    "/chat/completions 경로가 반복되지 않게 기본 URL을 입력하세요.",
+  "Install a local vision model in Ollama.":
+    "Ollama에 로컬 비전 모델을 설치하세요.",
+  "Start Ollama to list installed models.":
+    "설치된 모델을 보려면 Ollama를 시작하세요.",
+  "This Studio model can’t see the screen. For Qwen4, choose 10 GB Memory Saver or turn it off.":
+    "이 Studio 모델은 화면을 볼 수 없습니다. Qwen4에서는 Memory Saver를 10 GB로 선택하거나 끄세요.",
+  "Paused · You took control": "일시 중지 · 제어를 가져왔습니다",
+  "Paused · Another action is pending.":
+    "일시 중지 · 다른 작업이 대기 중입니다.",
+  "Paused · The pointer moved off target":
+    "일시 중지 · 포인터가 대상에서 벗어났습니다",
+  "Stop (Esc)": "중지 (Esc)",
+  "Unknown connection.": "알 수 없는 연결입니다.",
+  "Use a locally installed model.": "로컬에 설치된 모델을 사용하세요.",
+  "Select a supported Gemini Live model.":
+    "지원되는 Gemini Live 모델을 선택하세요.",
+  "Choose Vercel AI Gateway for this key.":
+    "이 키에는 Vercel AI Gateway를 선택하세요.",
+  "Use a Vercel AI Gateway API key.": "Vercel AI Gateway API 키를 사용하세요.",
+  "Choose OpenRouter for this key.": "이 키에는 OpenRouter를 선택하세요.",
+  "Use an OpenRouter key beginning with sk-or-.":
+    "sk-or-로 시작하는 OpenRouter 키를 사용하세요.",
+  "Use a Gemini API key from Google AI Studio.":
+    "Google AI Studio의 Gemini API 키를 사용하세요.",
+  "Unlock the system key store or set both OPENSKY_CUSTOM_BASE_URL and OPENSKY_CUSTOM_API_KEY.":
+    "시스템 키 저장소를 잠금 해제하거나 OPENSKY_CUSTOM_BASE_URL과 OPENSKY_CUSTOM_API_KEY를 모두 설정하세요.",
+  "Unexpected sign-in location.": "예상치 못한 로그인 위치입니다.",
+  "Microphone access is restricted by this Mac’s policy.":
+    "이 Mac의 정책으로 인해 마이크 접근이 제한되었습니다.",
+  "Turn on Paraglide in System Settings → Privacy & Security → Microphone. Then quit and reopen Paraglide.":
+    "시스템 설정 → 개인정보 보호 및 보안 → 마이크에서 Paraglide를 켜세요. 그런 다음 Paraglide를 종료했다가 다시 여세요.",
 };
 
 const simplifiedChinese = {
@@ -2122,6 +2157,9 @@ const simplifiedChinese = {
   "Looking…": "正在查找…",
 
   "Paused · You took control": "已暂停 · 你已接管操作",
+  "Paused · Another action is pending.": "已暂停 · 另一个操作正在等待。",
+  "Paused · The pointer moved off target": "已暂停 · 指针移出了目标",
+  "Stop (Esc)": "停止 (Esc)",
 
   Later: "稍后",
   OK: "确定",
@@ -3327,6 +3365,9 @@ const traditionalChinese = {
   "Looking…": "正在尋找…",
 
   "Paused · You took control": "已暫停 · 你已接手操作",
+  "Paused · Another action is pending.": "已暫停 · 另一個操作正在等候。",
+  "Paused · The pointer moved off target": "已暫停 · 指針移出了目標",
+  "Stop (Esc)": "停止 (Esc)",
 
   Later: "稍後",
   OK: "確定",
@@ -3646,7 +3687,7 @@ function translate(locale, text, values = {}) {
   const messages = translations[locale];
   const message =
     messages && Object.hasOwn(messages, text) ? messages[text] : text;
-  return message.replace(/\{([a-z]+)\}/g, (token, key) =>
+  return message.replace(/\{(\w+)\}/g, (token, key) =>
     Object.hasOwn(values, key) ? String(values[key]) : token,
   );
 }

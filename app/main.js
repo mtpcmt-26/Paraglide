@@ -3837,7 +3837,7 @@ function connect(as) {
         !retry ||
         retry.phase !== "cloud" ||
         retry.epoch !== epoch ||
-        !offlineNetwork(message)
+        !offlineNetwork(message, originals)
       )
         return stop(message);
       return fallbackToLocal(retry);

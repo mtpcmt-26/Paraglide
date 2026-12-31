@@ -132,6 +132,16 @@ test("queue persists, dedupes, requeues crashed work, hides typed text", () => {
   fs.rmSync(dir, { recursive: true });
 });
 
+test("a corrupt queue file starts empty instead of crashing startup", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "paraglide-delegate-"));
+  const file = path.join(dir, "queue.json");
+  fs.writeFileSync(file, "{ this is not json");
+  const queue = new Queue(file);
+  assert.deepEqual(queue.tasks, []);
+  assert.deepEqual(queue.outbox, []);
+  fs.rmSync(dir, { recursive: true });
+});
+
 async function withServer(execute, run) {
   const queue = new Queue();
   const app = createServer({ tokens, queue, execute });

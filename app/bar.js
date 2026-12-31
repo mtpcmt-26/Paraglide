@@ -84,6 +84,11 @@ document.addEventListener("pointerdown", (e) => {
 });
 document.addEventListener("pointermove", (e) => {
   if (!dragStart) return;
+  // A pointerup outside the window leaves dragStart stale; no button ends it.
+  if (!(e.buttons & 1)) {
+    dragStart = null;
+    return;
+  }
   const dx = e.screenX - dragStart.x;
   const dy = e.screenY - dragStart.y;
   if (!dragStart.moved && Math.hypot(dx, dy) < 5) return;

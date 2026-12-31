@@ -9,6 +9,7 @@ const { translate } = require("../app/i18n");
 function loadBar(options = {}) {
   const elements = new Map();
   const sent = [];
+  const listeners = {};
   const processors = [];
   let emit;
   function element(id, children = []) {
@@ -76,7 +77,9 @@ function loadBar(options = {}) {
   };
   const sandbox = {
     document: {
-      addEventListener() {},
+      addEventListener(type, fn) {
+        (listeners[type] ||= []).push(fn);
+      },
       getElementById: get,
       querySelector: () => null,
       createElement: (tag) =>
@@ -162,6 +165,8 @@ function loadBar(options = {}) {
     ui: (name, data) => emit(name, data),
     key: (event) => sandbox.document.onkeydown(event),
     submit: () => get("command").onsubmit({ preventDefault() {} }),
+    pointer: (type, event) =>
+      (listeners[type] || []).forEach((fn) => fn(event)),
   };
 }
 
@@ -1333,4 +1338,36 @@ test("pointing at the bar shows Settings without moving the microphone", async (
   get("prompt").value = "scroll down";
   get("prompt").oninput();
   assert.equal(bar.style.width, "320px");
+});
+
+test("a drag released outside the bar does not jump it on the next hover", () => {
+  const { sent, pointer } = loadBar();
+  // Only #command and .head drag; a press over a button never does.
+  const target = { closest: (sel) => (sel.includes("#command") ? {} : null) };
+  const down = (x) =>
+    pointer("pointerdown", {
+      button: 0,
+      screenX: x,
+      screenY: 0,
+      buttons: 1,
+      target,
+    });
+  const move = (x, buttons) =>
+    pointer("pointermove", { screenX: x, screenY: 0, buttons, target });
+  // A held drag moves the bar.
+  down(0);
+  move(40, 1);
+  assert.ok(
+    sent.some((m) => m[0] === "drag-bar"),
+    "a held drag moved the bar",
+  );
+  // Press again, then release outside the window: pointerup never fires here,
+  // so dragStart is left stale. Merely hovering with no button must not drag.
+  down(0);
+  sent.length = 0;
+  move(200, 0);
+  assert.ok(
+    !sent.some((m) => m[0] === "drag-bar"),
+    "a stale drag jumped the bar",
+  );
 });

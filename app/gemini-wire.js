@@ -186,11 +186,21 @@ function router(key, model, preferences, tool = baseTool, abliterate = false) {
           );
           if (!calls?.length) return { done: true };
           return {
-            calls: calls.map((c) => ({
-              id: c.call_id,
-              name: c.name,
-              args: c.status === "completed" ? JSON.parse(c.arguments) : null,
-            })),
+            calls: calls.map((c) => {
+              // One malformed argument string must not kill the whole Live
+              // session: gemini.js turns any read() throw into a fatal
+              // "Invalid Gemini Live message". Degrade just this call, the
+              // same way an incomplete one already yields no arguments.
+              let args = null;
+              if (c.status === "completed") {
+                try {
+                  args = JSON.parse(c.arguments);
+                } catch {
+                  args = null;
+                }
+              }
+              return { id: c.call_id, name: c.name, args };
+            }),
           };
         }
         case "error":

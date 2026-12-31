@@ -26,6 +26,26 @@ test("connection failures retry on the local model", () => {
     assert.ok(offlineNetwork(message), message);
 });
 
+// Regression: failure messages reach the fallback check translated, but the
+// regex is English — Korean and Chinese silently disabled the local-model
+// retry. main.js keeps a translated→English map; the check resolves through it.
+test("translated connection failures still retry on the local model", () => {
+  // Real ko/zh-Hans renderings of "{provider} timed out. Try again." —
+  // neither contains a keyword the English regex knows.
+  const ko = "ChatGPT 응답 시간이 초과되었습니다. 다시 시도하세요.";
+  const zh = "ChatGPT 响应超时。请重试。";
+  const originals = new Map([
+    [ko, "{provider} timed out. Try again."],
+    [zh, "{provider} timed out. Try again."],
+  ]);
+  assert.ok(offlineNetwork(ko, originals), ko);
+  assert.ok(offlineNetwork(zh, originals), zh);
+  // Raw errors that never passed through translation still match directly.
+  assert.ok(offlineNetwork("fetch failed"));
+  // A translated message with no English original on file stays untranslated.
+  assert.ok(!offlineNetwork("OpenAI가 반환한 응답입니다.", originals));
+});
+
 // Keys, credits, model choices and answers are not the network's fault.
 test("everything else does not retry", () => {
   for (const message of [

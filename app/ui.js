@@ -176,5 +176,9 @@ const caps = (keys, kind) =>
     ...keys.map((k) => h("b", null, k)),
   );
 // Errors cross from the main process with a technical prefix.
+// codex rejects some requests with a plain { error: { message } }, not an Error.
 const reason = (error) =>
-  error.message.replace(/^Error invoking remote method '[^']+': Error: /, "");
+  String(error?.message ?? error?.error?.message ?? error ?? "").replace(
+    /^Error invoking remote method '[^']+': Error: /,
+    "",
+  );
