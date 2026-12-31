@@ -123,6 +123,19 @@ test("OpenAI replies that stop early, fail or ask for two actions never act", as
   }
 });
 
+test("a reply cut off by the token limit is reported as a cutoff, not a failure", async () => {
+  const { bot, log } = client(async () =>
+    stream(
+      { type: "response.output_text.delta", delta: "Half a" },
+      { type: "response.incomplete" },
+    ),
+  );
+  await bot.ask("Do it");
+  assert.equal(log.errors.length, 1);
+  assert.match(log.errors[0], /stopped before it finished/);
+  assert.deepEqual(log.done, []);
+});
+
 test("Stop during an OpenAI reply drops the action", async () => {
   let release;
   const { bot, log } = client(

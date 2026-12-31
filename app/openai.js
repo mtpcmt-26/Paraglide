@@ -40,9 +40,9 @@ async function readResponse(response, signal, onText) {
       text += event.delta;
       onText?.(text);
     }
-    if (
-      ["response.failed", "response.incomplete", "error"].includes(event?.type)
-    )
+    if (event?.type === "response.incomplete")
+      throw Error("The model stopped before it finished.");
+    if (["response.failed", "error"].includes(event?.type))
       throw Error("The model stream failed.");
     if (event?.type !== "response.completed") continue;
     const output = event.response?.output;
