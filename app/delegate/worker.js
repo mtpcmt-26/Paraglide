@@ -18,6 +18,7 @@ function createWorker({ queue, execute, onError = () => {} }) {
     const controller = new AbortController();
     running = { id: task.id, cancel: () => controller.abort() };
     let timer;
+    let timedOut = false;
     try {
       const result = await Promise.race([
         execute(queue.task(task.id), {
@@ -27,6 +28,7 @@ function createWorker({ queue, execute, onError = () => {} }) {
         }),
         new Promise((_, reject) => {
           timer = setTimeout(() => {
+            timedOut = true;
             controller.abort();
             reject(Error(`Timed out after ${task.timeoutMs}ms.`));
           }, task.timeoutMs);
@@ -60,7 +62,9 @@ function createWorker({ queue, execute, onError = () => {} }) {
         finishedAt: new Date().toISOString(),
       });
     } catch (error) {
-      const cancelled = controller.signal.aborted;
+      // A timeout aborts the controller too, so aborted alone cannot tell a
+      // timeout from a human cancel.
+      const cancelled = !timedOut && controller.signal.aborted;
       return queue.updateTask(task.id, {
         status: cancelled ? "cancelled" : "failed",
         error: cancelled ? "Cancelled." : String(error?.message ?? error),

@@ -73,6 +73,40 @@ test("policy fixes safety terms and refuses credentials or opt-outs", () => {
   assert.equal(helpQuestion("all done"), null);
 });
 
+test("policy refuses credential fields by whole word, not by substring", () => {
+  for (const key of [
+    "password",
+    "passcode",
+    "secret",
+    "token",
+    "tokens",
+    "api_key",
+    "apiKey",
+    "otp",
+    "one_time",
+    "credential",
+    "credentials",
+    "credit_card",
+    "cvv",
+    "ssn",
+    "pin",
+  ])
+    assert.throws(
+      () => normalizeTask({ instruction: "x", [key]: "v" }),
+      /credentials are never accepted/,
+      key,
+    );
+  // These merely contain a credential substring; none of them is a credential.
+  for (const key of [
+    "bypassCache",
+    "compass",
+    "discard",
+    "cardinal",
+    "tokenizer",
+  ])
+    normalizeTask({ instruction: "x", [key]: "v" });
+});
+
 test("queue persists, dedupes, requeues crashed work, hides typed text", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "paraglide-delegate-"));
   const file = path.join(dir, "queue.json");
@@ -242,6 +276,35 @@ test("cancel stops queued work and aborts running work", async () => {
   await new Promise((resolve) => setTimeout(resolve, 10));
   assert.equal(queue.task(a.id).status, "cancelled");
   release?.({ text: "late" });
+});
+
+test("a timed-out task is failed with its reason, not recorded as cancelled", async () => {
+  const queue = new Queue();
+  const worker = createWorker({
+    queue,
+    execute: () => new Promise(() => {}), // hangs; only the timeout ends it
+  });
+  const { task } = queue.addTask(
+    normalizeTask({ instruction: "hang", timeoutMs: 1000 }),
+  );
+  worker.kick();
+  await new Promise((resolve) => setTimeout(resolve, 1200));
+  const done = queue.task(task.id);
+  assert.equal(done.status, "failed");
+  assert.match(done.error, /Timed out after 1000ms/);
+});
+
+test("listen rejects when the port is already taken", async () => {
+  const queue = new Queue();
+  const execute = async () => ({ text: "ok" });
+  const first = createServer({ tokens, queue, execute });
+  const port = await first.listen(0);
+  const second = createServer({ tokens, queue, execute });
+  await assert.rejects(
+    second.listen(port),
+    /EADDRINUSE|address already in use/i,
+  );
+  await first.close();
 });
 
 test("executor failure becomes a failed task, not a crash", async () => {

@@ -158,9 +158,10 @@ function createServer({
     worker: run,
     server,
     listen(port = 0) {
-      return new Promise((resolve) =>
-        server.listen(port, "127.0.0.1", () => resolve(server.address().port)),
-      );
+      return new Promise((resolve, reject) => {
+        server.once("error", reject);
+        server.listen(port, "127.0.0.1", () => resolve(server.address().port));
+      });
     },
     close() {
       return new Promise((resolve) => server.close(resolve));

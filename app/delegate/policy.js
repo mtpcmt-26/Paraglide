@@ -11,9 +11,11 @@ const MAX_CONTEXT = 4000;
 
 // Field names that must never ride along in a dispatch. Paraglide does not
 // enter, carry or store credentials, one-time codes or payment details;
-// those fields belong to the human (see app/paraglide.js gates).
+// those fields belong to the human (see app/paraglide.js gates). Matched as
+// whole words so a field that merely contains a substring (bypass, compass,
+// discard) is not refused.
 const SECRET_FIELD =
-  /pass(word|code)?|secret|token|api[_-]?key|otp|one[_-]?time|credential|card|cvv|cvc|ssn|pin$/i;
+  /(?<![A-Za-z0-9])(?:pass(?:word|code)?|secret|token|api[_-]?key|otp|one[_-]?time|credential|card|cvv|cvc|ssn|pin)s?(?![A-Za-z0-9])/i;
 
 const bad = (message) => Object.assign(Error(message), { status: 400 });
 
