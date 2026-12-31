@@ -378,6 +378,9 @@ class Updates {
     verifyManifest(check.updateInfo, update);
     this.getting = update.version;
     this.report(0);
+    // No per-arch override needed: electron-updater’s findFile picks the
+    // manifest entry whose name contains this machine’s architecture, so the
+    // download is the ~190 MB per-arch installer, not the combined 375 MB.
     await engine.downloadUpdate();
     this.progress("");
   }
