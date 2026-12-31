@@ -47,6 +47,17 @@ async function recording() {
     }
 }
 
+// A single slow inference must not fail the whole job. The timeout shortens
+// audio_ctx for the next request, so an immediate retry usually fits.
+async function transcribeRetry(run, clip, fetch, signal, lang) {
+  for (let attempt = 1; ; attempt++)
+    try {
+      return await run(clip, fetch, signal, lang);
+    } catch (error) {
+      if (attempt === 2 || error?.cause?.name !== "TimeoutError") throw error;
+    }
+}
+
 async function main() {
   const data = await recording();
   const clip = "data:audio/wav;base64," + data.toString("base64");
@@ -68,7 +79,7 @@ async function main() {
       for (const name of ["health", "inference", "load"])
         assert.equal((await fetch(new URL(name, root))).status, 404);
       start = performance.now();
-      const text = await transcribe(clip, fetch, signal, "en");
+      const text = await transcribeRetry(transcribe, clip, fetch, signal, "en");
       const elapsed = Math.round(performance.now() - start);
       assert.match(text, /ask not what your country can do for you/i);
       console.log(
@@ -77,7 +88,10 @@ async function main() {
       const child = server.child;
       child.kill();
       while (server.url) await delay(20);
-      assert.match(await transcribe(clip, fetch, signal, "en"), /ask not/i);
+      assert.match(
+        await transcribeRetry(transcribe, clip, fetch, signal, "en"),
+        /ask not/i,
+      );
       assert.notEqual(server.child.pid, child.pid);
       // Replay both commands in full and with less padding for slow CPUs.
       // Exercise each path with the real server on every host.
@@ -132,7 +146,10 @@ async function parent() {
   process.send(server.child.pid);
   setInterval(() => {}, 1000);
 }
-(process.env.OPENSKY_WHISPER_PARENT ? parent() : main()).catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+module.exports = { transcribeRetry };
+if (require.main === module) {
+  (process.env.OPENSKY_WHISPER_PARENT ? parent() : main()).catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

@@ -130,6 +130,10 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: ./test/verify-windows.ps1
+      - name: Test Windows signature checks under Windows PowerShell 5.1
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: ./test/verify-windows.ps1
       - name: Package and inspect application
         run: npm run pack -- --publish never
       - name: Build the NSIS installer to catch packaging regressions

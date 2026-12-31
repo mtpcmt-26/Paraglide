@@ -13,7 +13,7 @@ function Get-AuthenticodeSignature([string]$LiteralPath) {
   $signer | Add-Member ScriptMethod GetNameInfo { $this.Subject }
   [pscustomobject]@{
     SignerCertificate = $signer
-    TimeStamperCertificate = if ($kind -ne 'Untimed') { $signer }
+    TimeStamperCertificate = $(if ($kind -ne 'Untimed') { $signer })
     Status = if ($kind -eq 'Unsigned') { 'NotSigned' } else { 'Valid' }
     StatusMessage = $kind
   }
@@ -101,7 +101,7 @@ try {
   & $verify -Path $fixture
   & $verify -Path (Join-Path $fixture 'Paraglide.exe')
   Test-Launch 'Ready'
-  if ($IsWindows) {
+  if ($env:OS -eq 'Windows_NT') {
     Test-Launch 'BriefLock'
     Test-Launch 'HeldLock' 'Trust Tokens'
   }
