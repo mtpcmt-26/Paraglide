@@ -6,6 +6,7 @@ const { runPlan, formFillPlan } = require("./planner");
 const { listTools, describeTools } = require("./tools");
 const { Memory, looksLikeSecret } = require("./memory");
 const { Routines } = require("./routines");
+const { Tasks } = require("./tasks");
 const terminal = require("./terminal");
 const { voiceStatus } = require("./voice-status");
 
@@ -17,11 +18,13 @@ function createStandaloneAgent({ directory, execute, verify, retryCap } = {}) {
     );
   const memory = new Memory(directory);
   const routines = new Routines(directory);
+  const tasks = new Tasks(directory);
   return {
     memory,
     // Bounded, injection-safe recall for a system prompt; "" when empty.
     memoryPromptBlock: (query) => memory.promptBlock(query),
     routines,
+    tasks,
     tools: (options) => listTools(options),
     describeTools,
     voiceStatus,
@@ -60,6 +63,7 @@ module.exports = {
   Memory,
   looksLikeSecret,
   Routines,
+  Tasks,
   terminal,
   voiceStatus,
 };
