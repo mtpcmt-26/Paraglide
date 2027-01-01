@@ -1195,10 +1195,17 @@ const korean = {
   "On. No moralizing or refusals except downright-illegal requests. Credentials and Stop stay on.":
     "켜짐. 명백히 불법인 요청을 제외하고 설교나 거부가 없습니다. 자격 증명 보호와 중지는 그대로 켜져 있습니다.",
   "Hermes agent": "Hermes 에이전트",
-  "On. With the Hermes agent installed, cloud requests run through it: its own tools, a remembered session, the same chat. Without it, the built-in engine answers.":
-    "켜짐. Hermes 에이전트가 설치되어 있으면 클라우드 요청이 이를 통해 실행됩니다: 자체 도구, 기억되는 세션, 같은 채팅. 설치되지 않으면 내장 엔진이 응답합니다.",
-  "Off. Cloud requests use Paraglide’s built-in engine; the Hermes agent is not used.":
-    "꺼짐. 클라우드 요청은 Paraglide의 내장 엔진을 사용하며 Hermes 에이전트는 사용되지 않습니다.",
+  "AI agent engine": "AI 에이전트 엔진",
+  "Try the Hermes agent, then OpenClaw, then Paraglide’s built-in engine. Installs the chosen one on first use.":
+    "Hermes 에이전트, OpenClaw, Paraglide 내장 엔진 순서로 시도합니다. 선택한 것을 처음 사용할 때 설치합니다.",
+  "Cloud requests run through the Hermes agent: its own tools, a remembered session, the same chat. Falls back to the built-in engine if Hermes is not installed.":
+    "클라우드 요청은 Hermes 에이전트를 통해 실행됩니다: 자체 도구, 기억되는 세션, 같은 채팅. Hermes가 설치되지 않으면 내장 엔진으로 대체됩니다.",
+  "OpenClaw agent": "OpenClaw 에이전트",
+  "Cloud requests run through the OpenClaw agent. Falls back to the built-in engine if OpenClaw is not installed.":
+    "클라우드 요청은 OpenClaw 에이전트를 통해 실행됩니다. OpenClaw가 설치되지 않으면 내장 엔진으로 대체됩니다.",
+  "Built-in engine": "내장 엔진",
+  "Cloud requests use Paraglide’s built-in engine; no agent is used.":
+    "클라우드 요청은 Paraglide 내장 엔진을 사용하며 에이전트는 사용되지 않습니다.",
   "Use {name}": "{name} 사용",
   "Using {name}": "{name} 사용 중",
   "Run without asking": "묻지 않고 실행",
@@ -2443,10 +2450,17 @@ const simplifiedChinese = {
   "On. No moralizing or refusals except downright-illegal requests. Credentials and Stop stay on.":
     "开。除明显违法的请求外，不说教、不拒绝。凭据保护和停止保持开启。",
   "Hermes agent": "Hermes 智能体",
-  "On. With the Hermes agent installed, cloud requests run through it: its own tools, a remembered session, the same chat. Without it, the built-in engine answers.":
-    "开。安装 Hermes 智能体后，云端请求将通过它运行：自带工具、可记住的会话、同一个聊天。未安装时由内置引擎应答。",
-  "Off. Cloud requests use Paraglide’s built-in engine; the Hermes agent is not used.":
-    "关。云端请求使用 Paraglide 的内置引擎；不使用 Hermes 智能体。",
+  "AI agent engine": "AI 代理引擎",
+  "Try the Hermes agent, then OpenClaw, then Paraglide’s built-in engine. Installs the chosen one on first use.":
+    "按顺序尝试 Hermes 代理、OpenClaw、Paraglide 内置引擎。首次使用所选项时进行安装。",
+  "Cloud requests run through the Hermes agent: its own tools, a remembered session, the same chat. Falls back to the built-in engine if Hermes is not installed.":
+    "云端请求将通过 Hermes 代理运行：自带工具、可记住的会话、同一个聊天。未安装 Hermes 时由内置引擎应答。",
+  "OpenClaw agent": "OpenClaw 代理",
+  "Cloud requests run through the OpenClaw agent. Falls back to the built-in engine if OpenClaw is not installed.":
+    "云端请求将通过 OpenClaw 代理运行。未安装 OpenClaw 时由内置引擎应答。",
+  "Built-in engine": "内置引擎",
+  "Cloud requests use Paraglide’s built-in engine; no agent is used.":
+    "云端请求使用 Paraglide 的内置引擎；不使用代理。",
   "Use {name}": "使用 {name}",
   "Using {name}": "正在使用 {name}",
   "Run without asking": "不询问直接运行",
@@ -3656,10 +3670,17 @@ const traditionalChinese = {
   "On. No moralizing or refusals except downright-illegal requests. Credentials and Stop stay on.":
     "開。除明顯違法的請求外，不說教、不拒絕。憑據保護和停止保持开启。",
   "Hermes agent": "Hermes 代理",
-  "On. With the Hermes agent installed, cloud requests run through it: its own tools, a remembered session, the same chat. Without it, the built-in engine answers.":
-    "開。安裝 Hermes 代理後，雲端請求將通過它執行：自帶工具、可記憶的工作階段、同一個聊天。未安裝時由內建引擎回應。",
-  "Off. Cloud requests use Paraglide’s built-in engine; the Hermes agent is not used.":
-    "關。雲端請求使用 Paraglide 的內建引擎；不使用 Hermes 代理。",
+  "AI agent engine": "AI 代理引擎",
+  "Try the Hermes agent, then OpenClaw, then Paraglide’s built-in engine. Installs the chosen one on first use.":
+    "按順序嘗試 Hermes 代理、OpenClaw、Paraglide 內建引擎。首次使用所選項時進行安裝。",
+  "Cloud requests run through the Hermes agent: its own tools, a remembered session, the same chat. Falls back to the built-in engine if Hermes is not installed.":
+    "雲端請求將通過 Hermes 代理執行：自帶工具、可記憶的工作階段、同一個聊天。未安裝 Hermes 時由內建引擎回應。",
+  "OpenClaw agent": "OpenClaw 代理",
+  "Cloud requests run through the OpenClaw agent. Falls back to the built-in engine if OpenClaw is not installed.":
+    "雲端請求將通過 OpenClaw 代理執行。未安裝 OpenClaw 時由內建引擎回應。",
+  "Built-in engine": "內建引擎",
+  "Cloud requests use Paraglide’s built-in engine; no agent is used.":
+    "雲端請求使用 Paraglide 的內建引擎；不使用代理。",
   "Use {name}": "使用 {name}",
   "Using {name}": "正在使用 {name}",
   "Run without asking": "不詢問直接運行",

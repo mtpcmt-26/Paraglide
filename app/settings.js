@@ -698,15 +698,42 @@ const pages = {
         prefs.offlineFallback !== false,
         attempt((on) => set("offlineFallback", on)),
       ),
-      toggles(
-        tr("Hermes agent"),
-        tr(
-          prefs.detail?.agentEngine !== "builtin"
-            ? "On. With the Hermes agent installed, cloud requests run through it: its own tools, a remembered session, the same chat. Without it, the built-in engine answers."
-            : "Off. Cloud requests use Paraglide’s built-in engine; the Hermes agent is not used.",
-        ),
-        prefs.detail?.agentEngine !== "builtin",
-        attempt((on) => set("agentEngine", on ? "auto" : "builtin")),
+      h(".lab", null, tr("AI agent engine")),
+      choices(
+        tr("AI agent engine"),
+        [
+          {
+            value: "auto",
+            title: tr("Automatic"),
+            detail: tr(
+              "Try the Hermes agent, then OpenClaw, then Paraglide’s built-in engine. Installs the chosen one on first use.",
+            ),
+            badge: tr("Suggested"),
+          },
+          {
+            value: "hermes",
+            title: tr("Hermes agent"),
+            detail: tr(
+              "Cloud requests run through the Hermes agent: its own tools, a remembered session, the same chat. Falls back to the built-in engine if Hermes is not installed.",
+            ),
+          },
+          {
+            value: "openclaw",
+            title: tr("OpenClaw agent"),
+            detail: tr(
+              "Cloud requests run through the OpenClaw agent. Falls back to the built-in engine if OpenClaw is not installed.",
+            ),
+          },
+          {
+            value: "builtin",
+            title: tr("Built-in engine"),
+            detail: tr(
+              "Cloud requests use Paraglide’s built-in engine; no agent is used.",
+            ),
+          },
+        ],
+        prefs.detail?.agentEngine || "auto",
+        attempt((value) => set("agentEngine", value)),
       ),
       h(".lab", null, tr("Terminal and Claude Code")),
       choices(

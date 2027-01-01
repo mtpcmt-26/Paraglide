@@ -46,10 +46,11 @@ const voiceSpeeds = [0.75, 0.9, 1, 1.1, 1.25, 1.5];
 // or off entirely.
 const terminalGates = ["allow", "confirm", "never"];
 
-// Which engine answers cloud requests: "auto" runs them through the
-// Hermes agent when it is installed, "builtin" never does. Local modes
-// and the realtime clients ignore this either way.
-const agentEngines = ["auto", "builtin"];
+// Which engine answers cloud requests: "auto" runs them through Hermes,
+// then OpenClaw, then falls back to built-in; "hermes" or "openclaw" use
+// that engine when available; "builtin" never does. Local modes and the
+// realtime clients ignore this either way.
+const agentEngines = ["auto", "builtin", "hermes", "openclaw"];
 
 const defaults = {
   themeMaterial: "acrylic",

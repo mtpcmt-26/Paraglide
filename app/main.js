@@ -141,6 +141,7 @@ const { Routines } = require("./agent/routines");
 const { Tasks } = require("./agent/tasks");
 const { CustomCommands } = require("./custom-commands");
 const hermes = require("./agent/hermes");
+const openclaw = require("./agent/openclaw");
 const { checkKey, inspectServer, localServer } = require("./connections");
 const { trouble, unanswered, unsure } = require("./trouble");
 const { serviceName, isLive } = require("./ai");
@@ -1145,6 +1146,18 @@ handle("setup", async (action, value) => {
     hermes.reset();
     return result;
   }
+  if (action === "openclaw") return { installed: await openclaw.detect() };
+  if (action === "openclawInstall") {
+    const result = await openclaw.install({
+      dir: path.join(app.getPath("userData"), "openclaw-agent"),
+      onStage: (stage) => setup.send("openclaw", { stage }),
+    });
+    const bins = process.env.PATH.split(path.delimiter);
+    if (result.bin && !bins.includes(result.bin))
+      process.env.PATH = result.bin + path.delimiter + process.env.PATH;
+    openclaw.reset();
+    return result;
+  }
   if (action === "quiet") return setup.stopTrial();
   if (action === "showBar") return show();
   if (action === "finish") {
@@ -1395,8 +1408,26 @@ function saveHermesSession(sessionId) {
     saveFile(hermesSessionPath(), JSON.stringify({ sessionId }));
   } catch {}
 }
+// The OpenClaw session id, so consecutive turns keep one agent memory.
+const openclawSessionPath = () =>
+  path.join(app.getPath("userData"), "openclaw-session.json");
+function loadOpenClawSession() {
+  try {
+    const saved = JSON.parse(fs.readFileSync(openclawSessionPath()));
+    return typeof saved?.sessionId === "string" ? saved.sessionId : "";
+  } catch {
+    return "";
+  }
+}
+function saveOpenClawSession(sessionId) {
+  try {
+    saveFile(openclawSessionPath(), JSON.stringify({ sessionId }));
+  } catch {}
+}
 // The Hermes turn in flight, so Stop, Escape and a new command kill it.
 let hermesRun;
+// The OpenClaw turn in flight, so Stop, Escape and a new command kill it.
+let openclawRun;
 // Memory is baked into a live client's system prompt at connect(), so a
 // change in Settings (or a remembered fact) only reaches the model when
 // the session restarts. Close an idle live client so the next request
@@ -2295,6 +2326,8 @@ function cancel({ keepWarm = true } = {}) {
   browser.cancel();
   hermesRun?.kill();
   hermesRun = undefined;
+  openclawRun?.kill();
+  openclawRun = undefined;
   // Words can interrupt before we know the whole command.
   guard.reset(numbers.active, { keepWarm });
   disarm();
@@ -4691,7 +4724,10 @@ ipcMain.on("chatClear", (event) => {
   // The Hermes session goes with the thread; a cleared chat begins a new one.
   hermesRun?.kill();
   hermesRun = undefined;
+  openclawRun?.kill();
+  openclawRun = undefined;
   fs.rmSync(hermesSessionPath(), { force: true });
+  fs.rmSync(openclawSessionPath(), { force: true });
 });
 // Buttons in the bar only name a step. They never carry a request or approve.
 let confirmUpdate;
@@ -5077,6 +5113,8 @@ async function run(input, command, opts) {
   // must die here too, or it would run on and save its session late.
   hermesRun?.kill();
   hermesRun = undefined;
+  openclawRun?.kill();
+  openclawRun = undefined;
   watchEscape();
   clearTimeout(idleTimer);
   const token = epoch;
@@ -5165,26 +5203,22 @@ async function run(input, command, opts) {
         finish(tr("Couldn’t find that on your screen."), "reply");
         return;
       }
-      const hermesMode = provider();
-      const hermesBase = hermes.endpoint(hermesMode, config);
+      const agentEngine = config.agentEngine; // "auto" | "builtin" | "hermes" | "openclaw"
+      const wantHermes = agentEngine === "auto" || agentEngine === "hermes";
+      const wantOpenClaw = agentEngine === "auto" || agentEngine === "openclaw";
+      const mode = provider();
+      const base = hermes.endpoint(mode, config);
       // Ollama has no key to hand over; its OpenAI endpoint still
       // needs one present, so it travels with a placeholder.
-      const hermesKey = hermesBase
-        ? apiKey() || (hermesMode === "ollama" ? "ollama" : "")
-        : "";
-      if (
-        hermesBase &&
-        hermesKey &&
-        config.agentEngine !== "builtin" &&
-        (await hermes.detect())
-      ) {
+      const key = base ? apiKey() || (mode === "ollama" ? "ollama" : "") : "";
+      if (wantHermes && base && key && (await hermes.detect())) {
         if (token !== epoch) return;
         // Which tools the agent reached for, in order — the reply shows it.
         const usedTools = [];
         const turn = hermes.ask({
-          baseUrl: hermesBase,
-          model: modelSettings(config, providerEnv)[hermesMode],
-          key: hermesKey,
+          baseUrl: base,
+          model: modelSettings(config, providerEnv)[mode],
+          key: key,
           prompt: input,
           // The preferences connect() bakes into a live client, plus
           // the persona the built-in clients carry themselves.
@@ -5222,6 +5256,43 @@ async function run(input, command, opts) {
           ? tr("Used {tools} to answer.", { tools: usedTools.join(", ") })
           : "";
         finish(trail ? answer + "\n\n" + trail : answer, "reply");
+        return;
+      }
+      if (wantOpenClaw && base && key && (await openclaw.detect())) {
+        if (token !== epoch) return;
+        const turn = openclaw.ask({
+          baseUrl: base,
+          model: modelSettings(config, providerEnv)[mode],
+          key: key,
+          prompt: input,
+          preamble: [
+            personaFor(config.assistantName),
+            abliterateOn(config) && abliterateBlock,
+            languageInstructions(config.language),
+            config.preferences,
+            memoryPromptBlock(),
+          ]
+            .filter(Boolean)
+            .join("\n\n"),
+          sessionId: loadOpenClawSession(),
+          onText: (text) => {
+            if (token === epoch) ui("answering", text);
+          },
+          onTool: (name) => {
+            if (token === epoch) status(tr("Using {name}", { name }));
+          },
+        });
+        openclawRun = turn;
+        let result;
+        try {
+          result = await turn.promise;
+        } finally {
+          if (openclawRun === turn) openclawRun = undefined;
+        }
+        if (token !== epoch) return;
+        if (result.sessionId) saveOpenClawSession(result.sessionId);
+        const answer = result.text?.trim() || tr("Done");
+        finish(answer, "reply");
         return;
       }
       const client = connect();
@@ -5266,13 +5337,21 @@ async function conditionMet(condition) {
     const base = hermes.endpoint(mode, config);
     // Ollama has no key to hand over; its endpoint still travels with one.
     const key = base ? apiKey() || (mode === "ollama" ? "ollama" : "") : "";
-    if (
-      base &&
-      key &&
-      config.agentEngine !== "builtin" &&
-      (await hermes.detect())
-    ) {
+    const agentEngine = config.agentEngine;
+    const wantHermes = agentEngine === "auto" || agentEngine === "hermes";
+    const wantOpenClaw = agentEngine === "auto" || agentEngine === "openclaw";
+    if (base && key && wantHermes && (await hermes.detect())) {
       const result = await hermes.ask({
+        baseUrl: base,
+        model: modelSettings(config, providerEnv)[mode],
+        key,
+        prompt,
+        preamble: personaFor(config.assistantName),
+      }).promise;
+      return saysYes(result?.text);
+    }
+    if (base && key && wantOpenClaw && (await openclaw.detect())) {
+      const result = await openclaw.ask({
         baseUrl: base,
         model: modelSettings(config, providerEnv)[mode],
         key,
@@ -5408,6 +5487,8 @@ else
     // Warm the one-time "is the Hermes agent installed" probe in the
     // background, so the first cloud turn never waits for it.
     hermes.detect();
+    // Warm the one-time "is the OpenClaw agent installed" probe too.
+    openclaw.detect();
     configPath = path.join(app.getPath("userData"), "preferences.json");
     if (driver.gnome) {
       const file = path.join(app.getPath("userData"), "gnome-session");
